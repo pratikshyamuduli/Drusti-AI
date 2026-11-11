@@ -1,0 +1,30 @@
+
+# Python virtual environments
+.venv/
+**/.venv/
+
+# Python cache files
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Firebase private credentials
+*service-account*.json
+*service_account*.json
+firebase-admin-key.json
+credentials/
+secrets/
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
