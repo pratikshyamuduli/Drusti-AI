@@ -1,0 +1,20 @@
+# Python environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+
+# Raw datasets
+data/raw/
+
+# Trained SMS model
+ai/sms/*.joblib
