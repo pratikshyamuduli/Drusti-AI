@@ -1,0 +1,103 @@
+
+# ==========================================
+# Drusti AI — Root .gitignore
+# Flutter | Kotlin | Firebase | FastAPI | ML
+# ==========================================
+
+# 1. Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Firebase Admin credentials
+*service-account*.json
+*serviceAccountKey*.json
+*adminsdk*.json
+firebase-adminsdk*.json
+
+# 2. Local editor and system files
+.vscode/.history/
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 3. Flutter / Dart generated files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Keep Flutter dependency lockfiles tracked
+!pubspec.lock
+!**/pubspec.lock
+
+# 4. Android / Gradle generated files
+.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/captures/
+*.apk
+*.aab
+
+# 5. Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.egg-info/
+
+# 6. Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# 7. Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.cache/
+
+# 8. Private datasets and test content
+data/private/
+**/data/private/
+
+# 9. Local operating-system files
+$RECYCLE.BIN/
+System Volume Information/
+
+# ==========================================
+# IMPORTANT — Files to keep in Git
+# ==========================================
+# mobile/pubspec.yaml
+# mobile/pubspec.lock
+# mobile/lib/
+# mobile/android/ source and configuration
+# mobile/lib/firebase_options.dart
+# mobile/android/app/google-services.json
+# backend/ source files
+# ai/ source files
+# docs/
+# README.md
+# .env.example
+#
+# Never commit Firebase Admin private keys,
+# real passwords, personal SMS/email data,
+# or production signing credentials.
+# ==========================================
