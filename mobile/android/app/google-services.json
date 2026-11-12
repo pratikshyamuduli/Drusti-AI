@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "711920520136",
+    "project_id": "drusti-ai-4444",
+    "storage_bucket": "drusti-ai-4444.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:711920520136:android:5ee8e9b938f5a6097b0efd",
+        "android_client_info": {
+          "package_name": "org.drustiai.mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "711920520136-4a91vp4irmgv7ruqjkg9mhr1busidb4u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.drustiai.mobile",
+            "certificate_hash": "11deef20a455edad3e4af0863a54f924d6b1efcd"
+          }
+        },
+        {
+          "client_id": "711920520136-i7k58a6cbfe7befusdttvovppnrklhok.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASumm_mDdKdSWRr4XdQ9CdEwua5iVikY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "711920520136-i7k58a6cbfe7befusdttvovppnrklhok.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
