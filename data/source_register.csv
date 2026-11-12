@@ -1,0 +1,2 @@
+source_id,title,publisher,url,downloaded_on,label_definition,license_or_terms,use_in_project,limitations
+S1,SMS Spam Collection,UCI Machine Learning Repository,https://archive.ics.uci.edu/dataset/228/sms%2Bspam%2Bcollection,2026-11-11,ham=ordinary; spam=unwanted,Review required,English SMS classification baseline,English-only and spam is not verified fraud
