@@ -1,0 +1,21 @@
+
+id,channel,language,text,label,theme,source_id,template_group
+E001,sms,en,"Urgent KYC update required. Visit bank-check.example immediately.",suspected_scam,possible_kyc,S4,kyc_A
+E002,sms,en,"Your bank account statement is available in your official banking app.",ordinary,none,S4,bank_notice_A
+E003,sms,en,"Share the OTP you received to avoid suspension of your account.",suspected_scam,possible_otp_theft,S4,otp_A
+E004,sms,en,"Your one-time code was requested. Do not share it with anyone.",ordinary,none,S4,otp_notice_A
+E005,sms,en,"Congratulations! Pay a processing fee to claim your surprise prize.",suspected_scam,possible_prize,S4,prize_A
+E006,sms,en,"You won first place in the school competition. Certificates are available tomorrow.",ordinary,none,S4,school_A
+E007,sms,en,"Your parcel is held. Pay the clearance fee at parcel-check.example now.",suspected_scam,possible_courier,S4,courier_A
+E008,sms,en,"Your parcel is ready for collection at the office.",ordinary,none,S4,courier_notice_A
+E009,sms,en,"Power will be disconnected in one hour. Pay at power-check.example.",suspected_scam,possible_electricity,S4,electricity_A
+E010,sms,en,"Scheduled maintenance may interrupt electricity service tomorrow.",ordinary,none,S4,maintenance_A
+E011,sms,en,"Police have placed you under digital arrest. Transfer money to close the case.",suspected_scam,possible_digital_arrest,S4,arrest_A
+E012,sms,en,"Your document verification appointment is scheduled for Monday.",ordinary,none,S4,appointment_A
+E013,sms,en,"Pay a registration fee immediately to secure your guaranteed job.",suspected_scam,possible_job,S4,job_A
+E014,sms,en,"Your interview is scheduled for Tuesday at 11 AM.",ordinary,none,S4,interview_A
+
+O001,sms,or,"ତୁରନ୍ତ KYC ଅପଡେଟ୍ କରନ୍ତୁ। ନହେଲେ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବନ୍ଦ ହେବ।",suspected_scam,possible_kyc,S4,odia_kyc_A
+O002,sms,or,"ଆସନ୍ତାକାଲି ସକାଳ ୧୦ଟାରେ ଆପଣଙ୍କ କ୍ଲାସ୍ ଆରମ୍ଭ ହେବ।",ordinary,none,S4,odia_class_A
+O003,sms,or,"ପୁରସ୍କାର ପାଇବା ପାଇଁ ତୁରନ୍ତ ପ୍ରୋସେସିଂ ଫି ଦିଅନ୍ତୁ।",suspected_scam,possible_prize,S4,odia_prize_A
+O004,sms,or,"ଆସନ୍ତା ସୋମବାର ଆପଣଙ୍କ ସାକ୍ଷାତକାର ନିର୍ଦ୍ଧାରିତ ହୋଇଛି।",ordinary,none,S4,odia_interview_A
