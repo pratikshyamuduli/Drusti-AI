@@ -1,0 +1,21 @@
+Model version: sms-baseline-v0.1
+Cleaned examples: 5157
+Training examples: 4125
+Testing examples: 1032
+
+Accuracy: 0.9797
+
+Classification report:
+              precision    recall  f1-score   support
+
+         ham       0.99      0.99      0.99       904
+        spam       0.90      0.94      0.92       128
+
+    accuracy                           0.98      1032
+   macro avg       0.95      0.96      0.95      1032
+weighted avg       0.98      0.98      0.98      1032
+
+
+Confusion matrix [ham, spam]:
+[[891  13]
+ [  8 120]]
