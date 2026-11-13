@@ -87,3 +87,79 @@ independent verification that did not occur.
 Srusti should review the detection signals,
 risk thresholds and output compatibility
 before backend integration.
+
+## November 12 - Evidence Mapping Rules
+
+### Purpose
+
+The Drusti AI URL detector must explain only
+the warning indicators actually observed.
+
+### Required mapping
+
+Every signal must have one explanation.
+
+The order of explanations must match the
+order of signal identifiers in the result.
+
+The detector must not add explanations for
+signals that did not trigger.
+
+### Verification policy
+
+Official-domain verification is not implemented
+in the Day 2 URL detector.
+
+The team must not claim:
+- A website is owned by a particular bank.
+- A domain is on an official blacklist.
+- A destination is a confirmed impersonation.
+- The URL is guaranteed safe.
+
+Srusti is responsible for the independently
+verified official-domain directory.
+
+Only after verified official records are supplied
+and reviewed may a specific official-domain
+comparison be introduced.
+
+### Risk scores
+
+Low means no defined warning signals were detected.
+
+Medium means some structural caution indicators
+were observed.
+
+High means multiple weighted heuristic indicators
+were observed.
+
+These are not calibrated probabilities.
+
+### Privacy
+
+The detector does not send URLs to third-party
+services or download website content.
+
+No real personal SMS or email messages are used
+as test fixtures.
+
+### Sender-domain comparison
+
+A sender-versus-link hostname mismatch may be
+reported as an unverified clue.
+
+Pasted sender addresses are not authenticated.
+
+SPF, DKIM and DMARC are not validated by this
+offline comparison.
+
+A legitimate email may contain links to a
+different domain, including a service provider.
+
+### Review requirement
+
+Srusti must approve:
+- New evidence signals
+- Risk threshold changes
+- Shared API output changes
+- Official-domain matching behavior

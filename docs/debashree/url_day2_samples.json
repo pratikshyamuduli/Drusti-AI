@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-12",
+  "owner": "Debashree Behera",
+  "branch": "ai-de",
+  "notes": "Synthetic offline examples. Risk levels are heuristic concern bands, not proof of fraud.",
+  "url_endpoint_examples": [
+    {
+      "case": "ordinary_url",
+      "request": {
+        "source": "manual",
+        "url": "https://example.com/about"
+      },
+      "response": {
+        "risk_level": "low",
+        "scam_type": "unknown",
+        "signals": [],
+        "reasons": [],
+        "safe_actions": [
+          "Do not enter passwords, OTPs or payment details until you independently verify the destination.",
+          "Use an official app or independently verified website instead of trusting a message link."
+        ],
+        "limitations": "URL structure provides indicators only. Results do not prove fraud or guarantee safety. Website content, reputation and ownership were not checked."
+      }
+    },
+    {
+      "case": "multiple_warning_signals",
+      "request": {
+        "source": "manual",
+        "url": "https://user@192.0.2.10/urgent/verify"
+      },
+      "response": {
+        "risk_level": "high",
+        "scam_type": "unknown",
+        "signals": [
+          "ip_address_host",
+          "userinfo_present",
+          "credential_or_urgency_words"
+        ],
+        "reasons": [
+          "The destination uses a numeric IP address instead of a normal domain name.",
+          "The URL contains user information before @, which may confuse the visible destination.",
+          "The URL path or query contains terms associated with verification, urgency or account credentials."
+        ],
+        "safe_actions": [
+          "Do not enter passwords, OTPs or payment details until you independently verify the destination.",
+          "Use an official app or independently verified website instead of trusting a message link."
+        ],
+        "limitations": "URL structure provides indicators only. Results do not prove fraud or guarantee safety. Website content, reputation and ownership were not checked."
+      }
+    },
+    {
+      "case": "invalid_port",
+      "request": {
+        "source": "manual",
+        "url": "https://example.com:99999"
+      },
+      "response": {
+        "risk_level": "unable_to_assess",
+        "scam_type": "unknown",
+        "signals": [],
+        "reasons": [],
+        "safe_actions": [
+          "Do not enter passwords, OTPs or payment details until you independently verify the destination.",
+          "Use an official app or independently verified website instead of trusting a message link."
+        ],
+        "limitations": "URL structure provides indicators only. Results do not prove fraud or guarantee safety. Website content, reputation and ownership were not checked."
+      }
+    }
+  ],
+  "local_helper_examples": [
+    {
+      "case": "sender_domain_clue",
+      "sender": "alerts@bank.example",
+      "url": "https://verify.other.example",
+      "result": {
+        "risk_level": "medium",
+        "scam_type": "unknown",
+        "signals": [
+          "sender_domain_mismatch"
+        ],
+        "reasons": [
+          "The linked destination hostname is not the same as, or a subdomain of, the pasted sender domain. This is an unverified clue, not proof of email spoofing."
+        ],
+        "safe_actions": [
+          "Do not enter passwords, OTPs or payment details until you independently verify the destination.",
+          "Use an official app or independently verified website instead of trusting a message link."
+        ],
+        "limitations": "URL structure provides indicators only. Results do not prove fraud or guarantee safety. Website content, reputation and ownership were not checked. The sender address was pasted by the user and has not been authenticated. Legitimate messages may contain third-party links."
+      }
+    },
+    {
+      "case": "sms_link_extraction",
+      "text": "Verify at https://bank.example/urgent/verify",
+      "results": [
+        {
+          "url": "https://bank.example/urgent/verify",
+          "analysis": {
+            "risk_level": "medium",
+            "scam_type": "unknown",
+            "signals": [
+              "credential_or_urgency_words"
+            ],
+            "reasons": [
+              "The URL path or query contains terms associated with verification, urgency or account credentials."
+            ],
+            "safe_actions": [
+              "Do not enter passwords, OTPs or payment details until you independently verify the destination.",
+              "Use an official app or independently verified website instead of trusting a message link."
+            ],
+            "limitations": "URL structure provides indicators only. Results do not prove fraud or guarantee safety. Website content, reputation and ownership were not checked."
+          }
+        }
+      ]
+    }
+  ]
+}
