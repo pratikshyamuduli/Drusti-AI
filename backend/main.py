@@ -203,27 +203,19 @@ def health():
     response_model=AnalysisResponse,
 )
 @limiter.limit("20/minute")
+
 def analyze_text(
     request: Request,
     payload: TextRequest,
     user: dict = Depends(verify_firebase_user),
 ):
-    # Shakti's real model is integrated later.
-    # Never fabricate risk signals.
-    return AnalysisResponse(
-        risk_level="unable_to_assess",
-        scam_type="unknown",
-        signals=[],
-        reasons=[],
-        safe_actions=[
-            "Do not share OTPs or passwords.",
-            "Verify important claims independently.",
-        ],
-        limitations=(
-            "Demo placeholder only. "
-            "Text detector is not integrated yet."
-        ),
+    result = analyze_text_payload(
+        text=payload.text,
+        source=payload.source,
+        subject=payload.subject,
     )
+
+    return AnalysisResponse(**result)
 
 
 # --------------------------------------
@@ -235,27 +227,15 @@ def analyze_text(
     response_model=AnalysisResponse,
 )
 @limiter.limit("20/minute")
+
 def analyze_url(
     request: Request,
     payload: URLRequest,
     user: dict = Depends(verify_firebase_user),
 ):
-    # Debashree's real detector is integrated later.
-    # This endpoint never opens or fetches the URL.
-    return AnalysisResponse(
-        risk_level="unable_to_assess",
-        scam_type="unknown",
-        signals=[],
-        reasons=[],
-        safe_actions=[
-            "Do not enter passwords into unknown websites.",
-            "Use an independently verified official site.",
-        ],
-        limitations=(
-            "Demo placeholder only. "
-            "URL detector is not integrated yet."
-        ),
-    )
+    result = analyze_url_payload(payload.url)
+
+    return AnalysisResponse(**result)
 
 
 # --------------------------------------
@@ -279,3 +259,8 @@ def get_verification(
             "Official directory curation is pending."
         ),
     )
+
+from detector_adapter import (
+    analyze_text_payload,
+    analyze_url_payload,
+)
