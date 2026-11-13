@@ -2,13 +2,16 @@
 """
 Drusti AI — SMS and Email Text Detector
 Developer: Shakti
-Date: November 12, 2026
+Updated: November 13, 2026
 
 Uses:
 1. Existing TF-IDF + Logistic Regression model
 2. Explainable, India-relevant scam warning patterns
+3. Context-aware handling of selected false positives
 
-Returns the fields required by Srusti's API contract.
+Returns the six fields required by Srusti's API contract.
+
+This is an MVP warning system, not proof of fraud.
 """
 
 from functools import lru_cache
@@ -33,73 +36,133 @@ SAFE_ACTIONS = [
     "Do not open or pay through suspicious links.",
 ]
 
-# These patterns are initial rules, not a validated fraud dataset.
-# Each rule has a machine-readable signal, scam category,
-# explanation, and severity.
+
+# --------------------------------------------------
+# Scam warning rules
+# --------------------------------------------------
+
 SCAM_RULES = [
     {
         "signal": "otp_request",
-        "pattern": r"\b(?:share|send|tell|provide|give|reply)\b.{0,70}\b(?:otp|one.time.password|pin)\b",
+        "pattern": (
+            r"\b(?:share|send|tell|provide|give|reply"
+            r"|submit|enter)\b"
+            r".{0,70}?"
+            r"\b(?:otp|one.time.password|pin)\b"
+        ),
         "scam_type": "credential_theft",
-        "reason": "The message asks the recipient to disclose an OTP or PIN.",
+        "reason": (
+            "The message asks the recipient to disclose "
+            "an OTP or PIN."
+        ),
         "severity": "high",
     },
     {
         "signal": "kyc_account_threat",
-        "pattern": r"\bkyc\b.{0,100}\b(?:block|blocked|suspend|suspended|freeze|frozen|deactivat\w*)\b|\b(?:block|suspend|freeze)\w*\b.{0,100}\bkyc\b",
+        "pattern": (
+            r"\bkyc\b.{0,100}"
+            r"\b(?:block|blocked|suspend|suspended|"
+            r"freeze|frozen|deactivat\w*)\b"
+            r"|"
+            r"\b(?:block|suspend|freeze)\w*\b"
+            r".{0,100}\bkyc\b"
+        ),
         "scam_type": "bank_impersonation",
-        "reason": "The message links KYC verification to a threat of account restriction.",
+        "reason": (
+            "The message links KYC verification to "
+            "a threat of account restriction."
+        ),
         "severity": "high",
     },
     {
         "signal": "digital_arrest_claim",
-        "pattern": r"\b(?:digital arrest|virtual arrest|online arrest)\b",
+        "pattern": (
+            r"\b(?:digital arrest|virtual arrest|"
+            r"online arrest)\b"
+        ),
         "scam_type": "authority_impersonation",
-        "reason": "The message makes a suspicious digital-arrest claim.",
+        "reason": (
+            "The message makes a suspicious "
+            "digital-arrest claim."
+        ),
         "severity": "high",
     },
-
-{
-    "signal": "electricity_disconnection_threat",
-    "pattern": (
-        r"\b(?:electricity|power|bijli)\b"
-        r".{0,120}"
-        r"\b(?:disconnect(?:ed|ion)?|cut off|payment now|pay immediately)\b"
-    ),
-    "scam_type": "utility_impersonation",
-    "reason": "The message threatens electricity disconnection or immediate payment.",
-    "severity": "high",
-},
+    {
+        "signal": "electricity_disconnection_threat",
+        "pattern": (
+            r"\b(?:electricity|power|bijli)\b"
+            r".{0,120}"
+            r"\b(?:disconnect(?:ed|ion)?|cut off|"
+            r"payment now|pay immediately)\b"
+        ),
+        "scam_type": "utility_impersonation",
+        "reason": (
+            "The message threatens electricity "
+            "disconnection or immediate payment."
+        ),
+        "severity": "high",
+    },
     {
         "signal": "job_advance_fee",
-        "pattern": r"\b(?:job|recruitment|employment)\b.{0,120}\b(?:registration fee|processing fee|advance payment|pay to join)\b",
+        "pattern": (
+            r"\b(?:job|recruitment|employment)\b"
+            r".{0,120}"
+            r"\b(?:registration fee|processing fee|"
+            r"advance payment|pay to join)\b"
+        ),
         "scam_type": "job_scam",
-        "reason": "The message links a job opportunity to an upfront fee.",
+        "reason": (
+            "The message links a job opportunity "
+            "to an upfront fee."
+        ),
         "severity": "high",
     },
     {
         "signal": "courier_payment_demand",
-        "pattern": r"\b(?:courier|parcel|package)\b.{0,120}\b(?:pay|payment|fee|fine)\b",
+        "pattern": (
+            r"\b(?:courier|parcel|package)\b"
+            r".{0,120}"
+            r"\b(?:pay|payment|fee|fine)\b"
+        ),
         "scam_type": "courier_impersonation",
-        "reason": "The message links a parcel or courier claim to a payment demand.",
+        "reason": (
+            "The message links a parcel or courier "
+            "claim to a payment demand."
+        ),
         "severity": "medium",
     },
     {
         "signal": "prize_fee_demand",
-        "pattern": r"\b(?:prize|lottery|reward)\b.{0,120}\b(?:pay|fee|charge|deposit)\b",
+        "pattern": (
+            r"\b(?:prize|lottery|reward)\b"
+            r".{0,120}"
+            r"\b(?:pay|fee|charge|deposit)\b"
+        ),
         "scam_type": "prize_scam",
-        "reason": "The message links a prize or reward to an upfront payment.",
+        "reason": (
+            "The message links a prize or reward "
+            "to an upfront payment."
+        ),
         "severity": "medium",
     },
     {
         "signal": "urgency_pressure",
-        "pattern": r"\b(?:act now|immediately|within 10 minutes|final warning|last chance)\b",
+        "pattern": (
+            r"\b(?:act now|immediately|within 10 minutes|"
+            r"final warning|last chance)\b"
+        ),
         "scam_type": "unknown",
-        "reason": "The message uses pressure or urgent language.",
+        "reason": (
+            "The message uses pressure or urgent language."
+        ),
         "severity": "medium",
     },
 ]
 
+
+# --------------------------------------------------
+# Load the existing trusted ML model
+# --------------------------------------------------
 
 @lru_cache(maxsize=1)
 def _load_model():
@@ -118,39 +181,160 @@ def _load_model():
         return None
 
 
+# --------------------------------------------------
+# Language detection
+# --------------------------------------------------
+
 def _contains_odia(text):
     """Detect Odia Unicode characters."""
     return bool(re.search(r"[\u0B00-\u0B7F]", text))
 
 
+# --------------------------------------------------
+# False-positive handling
+# --------------------------------------------------
+
+def _is_otp_safety_advice(message, match):
+    """
+    Identify an OTP disclosure phrase preceded by
+    a nearby explicit prohibition.
+
+    The check is applied separately to every regex
+    match, allowing a later genuine request to remain.
+
+    This is a narrow English-language heuristic.
+    """
+
+    prefix = message[
+        max(0, match.start() - 35):
+        match.start()
+    ]
+
+    return bool(
+        re.search(
+            r"\b(?:never|do\s+not|don't)\s*$",
+            prefix,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
+def _is_scheduled_maintenance_notice(message):
+    """
+    Identify a possible legitimate scheduled
+    electricity maintenance notice.
+
+    Do not suppress the warning if an immediate
+    payment demand is also detected.
+
+    This exception is limited to the configured
+    English maintenance and payment phrases.
+    """
+
+    maintenance = re.search(
+        r"\b(?:scheduled|planned)\s+maintenance\b",
+        message,
+        flags=re.IGNORECASE,
+    )
+
+    payment_demand = re.search(
+        (
+            r"\b(?:pay\s+(?:now|immediately)|"
+            r"payment\s+(?:now|immediately)|"
+            r"urgent\s+payment|"
+            r"pay\s+to\s+avoid|"
+            r"pay\s+before)\b"
+        ),
+        message,
+        flags=re.IGNORECASE,
+    )
+
+    return bool(maintenance and not payment_demand)
+
+
+# --------------------------------------------------
+# Explainable rule matching
+# --------------------------------------------------
+
 def _matched_rules(message):
-    """Find matching scam-warning rules."""
+    """
+    Find applicable scam-warning rules.
+
+    Each rule can have multiple regex matches.
+    The OTP rule evaluates every occurrence
+    separately rather than rejecting the entire
+    message after finding one safety instruction.
+    """
+
     matches = []
 
     for rule in SCAM_RULES:
-        if re.search(
-            rule["pattern"],
-            message,
-            flags=re.IGNORECASE,
-        ):
-            matches.append(rule)
+        found = list(
+            re.finditer(
+                rule["pattern"],
+                message,
+                flags=re.IGNORECASE,
+            )
+        )
+
+        if not found:
+            continue
+
+        signal = rule["signal"]
+
+        # Ignore only OTP matches covered by
+        # an explicit nearby safety prohibition.
+        if signal == "otp_request":
+            valid_matches = [
+                match
+                for match in found
+                if not _is_otp_safety_advice(
+                    message,
+                    match,
+                )
+            ]
+
+            if not valid_matches:
+                continue
+
+        # Scheduled maintenance alone is not
+        # sufficient evidence of a scam threat.
+        if signal == "electricity_disconnection_threat":
+            if _is_scheduled_maintenance_notice(message):
+                continue
+
+        matches.append(rule)
 
     return matches
 
 
+# --------------------------------------------------
+# ML spam probability
+# --------------------------------------------------
+
 def _spam_probability(model, message):
     """Return estimated spam probability or None."""
+
     if model is None:
         return None
 
     try:
         classes = list(model.classes_)
         spam_index = classes.index(1)
-        probabilities = model.predict_proba([message])[0]
+
+        probabilities = model.predict_proba(
+            [message]
+        )[0]
+
         return float(probabilities[spam_index])
+
     except Exception:
         return None
 
+
+# --------------------------------------------------
+# Standard API response
+# --------------------------------------------------
 
 def _result(
     risk_level,
@@ -161,11 +345,16 @@ def _result(
     limitations=LIMITATIONS,
 ):
     """Build the exact API-compatible response."""
+
     return {
         "risk_level": risk_level,
         "scam_type": scam_type,
-        "signals": signals if signals is not None else [],
-        "reasons": reasons if reasons is not None else [],
+        "signals": (
+            signals if signals is not None else []
+        ),
+        "reasons": (
+            reasons if reasons is not None else []
+        ),
         "safe_actions": (
             safe_actions
             if safe_actions is not None
@@ -175,9 +364,13 @@ def _result(
     }
 
 
+# --------------------------------------------------
+# Main SMS and email analysis function
+# --------------------------------------------------
+
 def analyze_text(text, source, subject=""):
     """
-    Analyze pasted SMS or email content.
+    Analyze SMS or email content.
 
     Args:
         text: Message body.
@@ -185,116 +378,170 @@ def analyze_text(text, source, subject=""):
         subject: Optional email subject.
 
     Returns:
-        Dictionary compatible with backend AnalysisResponse.
+        Dictionary compatible with backend
+        AnalysisResponse.
     """
 
-    # Validate function inputs.
+    # Validate input source.
     if source not in ("sms", "email"):
-        raise ValueError("source must be 'sms' or 'email'")
+        raise ValueError(
+            "source must be 'sms' or 'email'"
+        )
 
+    # Validate input types.
     if not isinstance(text, str):
-        raise ValueError("text must be a string")
+        raise ValueError(
+            "text must be a string"
+        )
 
     if not isinstance(subject, str):
-        raise ValueError("subject must be a string")
+        raise ValueError(
+            "subject must be a string"
+        )
 
+    # Enforce input length limits.
     if len(text) > 5000:
-        raise ValueError("text exceeds 5000 characters")
+        raise ValueError(
+            "text exceeds 5000 characters"
+        )
 
     if len(subject) > 300:
-        raise ValueError("subject exceeds 300 characters")
+        raise ValueError(
+            "subject exceeds 300 characters"
+        )
 
+    # Empty input cannot be reliably assessed.
     if not text.strip():
         return _result(
             "unable_to_assess",
-            reasons=["The message body is empty."],
+            reasons=[
+                "The message body is empty."
+            ],
         )
 
-    # Email subjects can contain warning signs too.
+    # Email subjects can contain warning signs.
+    # SMS ignores the subject argument.
     message = (
         f"{subject.strip()} {text.strip()}".strip()
         if source == "email"
         else text.strip()
     )
 
+    # Find explainable warning signals.
     matches = _matched_rules(message)
 
-    signals = [item["signal"] for item in matches]
-    reasons = [item["reason"] for item in matches]
+    signals = [
+        item["signal"]
+        for item in matches
+    ]
+
+    reasons = [
+        item["reason"]
+        for item in matches
+    ]
 
     high_matches = [
-        item for item in matches
+        item
+        for item in matches
         if item["severity"] == "high"
     ]
 
     medium_matches = [
-        item for item in matches
+        item
+        for item in matches
         if item["severity"] == "medium"
     ]
 
-    # Choose the strongest specific rule category.
+    # Prefer a specific scam category.
     specific_matches = [
-        item for item in matches
+        item
+        for item in matches
         if item["scam_type"] != "unknown"
     ]
 
     if high_matches:
         scam_type = high_matches[0]["scam_type"]
+
     elif specific_matches:
         scam_type = specific_matches[0]["scam_type"]
+
     else:
         scam_type = "unknown"
 
-    # English SMS spam model is not validated for Odia.
+    # The English ML model has not been
+    # validated for Odia-language messages.
     contains_odia = _contains_odia(message)
 
     if contains_odia:
         probability = None
+
         model_note = (
             "Odia text detected. The English ML model "
             "was not applied."
         )
+
     else:
         model = _load_model()
-        probability = _spam_probability(model, message)
+
+        probability = _spam_probability(
+            model,
+            message,
+        )
+
         model_note = (
-            "English ML model unavailable or unable to predict."
+            "English ML model unavailable or "
+            "unable to predict."
             if probability is None
             else "English spam model applied."
         )
 
-    # Strong explicit warning patterns receive high concern.
+    # Strong warning rules take priority.
     if high_matches:
         risk = "high"
 
-    # Weaker indicators indicate medium concern.
+    # Weaker warning rules indicate
+    # medium concern.
     elif medium_matches:
         risk = "medium"
 
-    # A strong English spam score is only a warning.
-    elif probability is not None and probability >= 0.80:
+    # High English spam score is a warning,
+    # not proof of fraud.
+    elif (
+        probability is not None
+        and probability >= 0.80
+    ):
         risk = "medium"
-        signals.append("ml_spam_pattern")
-        reasons.append(
-            "The English spam classifier found patterns "
-            "similar to spam in its training data."
+
+        signals.append(
+            "ml_spam_pattern"
         )
 
-    # Low concern is allowed only with a working model,
-    # no matched rules, and a low spam probability.
-    elif probability is not None and probability <= 0.35:
-        risk = "low"
         reasons.append(
-            "No configured scam rules matched, and the "
-            "English spam model found limited spam-like "
-            "patterns."
+            "The English spam classifier found "
+            "patterns similar to spam in its "
+            "training data."
+        )
+
+    # Low concern requires a working model
+    # and limited spam-like evidence.
+    elif (
+        probability is not None
+        and probability <= 0.35
+    ):
+        risk = "low"
+
+        reasons.append(
+            "No configured scam rules matched, "
+            "and the English spam model found "
+            "limited spam-like patterns."
         )
 
     else:
         risk = "unable_to_assess"
+
         reasons.append(
-            "Available evidence is insufficient for a "
-            "reliable warning level."
+            "Available evidence is insufficient "
+            "for a reliable warning level."
         )
 
     return _result(
@@ -302,5 +549,7 @@ def analyze_text(text, source, subject=""):
         scam_type=scam_type,
         signals=signals,
         reasons=reasons,
-        limitations=f"{LIMITATIONS} {model_note}",
+        limitations=(
+            f"{LIMITATIONS} {model_note}"
+        ),
     )

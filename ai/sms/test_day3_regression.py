@@ -163,3 +163,103 @@ def test_odia_mixed_with_english_rule(monkeypatch):
     assert "otp_request" in result["signals"]
     assert "Odia text detected" in result["limitations"]
     assert "English spam model applied" not in result["limitations"]
+    # ----------------------------------------
+# Day 3 — False-positive regression tests
+# ----------------------------------------
+
+
+def test_otp_safety_advice_not_flagged(fake_model):
+    result = text_detector.analyze_text(
+        "Never share your OTP with anyone.",
+        "sms",
+    )
+
+    assert "otp_request" not in result["signals"]
+    assert result["risk_level"] != "high"
+
+
+def test_do_not_share_otp_not_flagged(fake_model):
+    result = text_detector.analyze_text(
+        "Do not share your OTP with anyone.",
+        "sms",
+    )
+
+    assert "otp_request" not in result["signals"]
+
+
+def test_real_otp_request_still_flagged(fake_model):
+    result = text_detector.analyze_text(
+        "Please share your OTP immediately.",
+        "sms",
+    )
+
+    assert result["risk_level"] == "high"
+    assert "otp_request" in result["signals"]
+
+
+def test_otp_safety_advice_with_actual_request(fake_model):
+    result = text_detector.analyze_text(
+        (
+            "Never share your OTP with anyone. "
+            "However, send your OTP to this number now."
+        ),
+        "sms",
+    )
+
+    assert result["risk_level"] == "high"
+    assert "otp_request" in result["signals"]
+
+
+def test_scheduled_electricity_maintenance_not_flagged(
+    fake_model,
+):
+    result = text_detector.analyze_text(
+        (
+            "Electricity will be disconnected for "
+            "scheduled maintenance tomorrow."
+        ),
+        "sms",
+    )
+
+    assert (
+        "electricity_disconnection_threat"
+        not in result["signals"]
+    )
+    assert result["risk_level"] != "high"
+
+
+def test_electricity_payment_threat_still_flagged(
+    fake_model,
+):
+    result = text_detector.analyze_text(
+        (
+            "Electricity will be disconnected tonight. "
+            "Pay immediately to avoid disconnection."
+        ),
+        "sms",
+    )
+
+    assert result["risk_level"] == "high"
+    assert (
+        "electricity_disconnection_threat"
+        in result["signals"]
+    )
+
+
+def test_maintenance_with_payment_threat_still_flagged(
+    fake_model,
+):
+    result = text_detector.analyze_text(
+        (
+            "Scheduled electricity maintenance tomorrow. "
+            "Pay immediately to avoid disconnection."
+        ),
+        "sms",
+    )
+
+    assert result["risk_level"] == "high"
+    assert (
+        "electricity_disconnection_threat"
+        in result["signals"]
+    )
+
