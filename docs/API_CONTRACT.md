@@ -130,18 +130,72 @@ Low risk does not guarantee safety.
 
 GET /api/verification
 
-Example response:
+Requires a verified Firebase user ID token.
+
+Response:
 
 {
-  "services": [],
-  "limitations": "Official directory curation is pending."
+  "services": [
+    {
+      "name": "National Cyber Crime Reporting Portal",
+      "official_url": "https://cybercrime.gov.in/",
+      "purpose": "Government of India cybercrime reporting.",
+      "checked_on": "2026-11-13"
+    },
+    {
+      "name": "Reserve Bank of India - Complaint Management System",
+      "official_url": "https://cms.rbi.org.in/",
+      "purpose": "Eligible complaints involving RBI-regulated institutions.",
+      "checked_on": "2026-11-13"
+    }
+  ],
+  "limitations": "Manually curated directory; check current official instructions."
 }
 
-Future verified entries will contain:
-- name
-- official_url
-- purpose
-- checked_on
+The actual purpose and limitations strings may be longer.
+
+The directory is not a live website-reputation checker.
+
+## 5A. Embedded Link Analysis
+
+POST /api/analyze/text
+
+The existing request fields remain:
+
+- source
+- text
+- subject
+- sender
+
+For SMS and email messages, the backend extracts
+HTTP/HTTPS URLs and analyzes embedded links offline.
+
+For email, the optional sender address is compared
+with each extracted link hostname.
+
+A mismatch can generate:
+
+sender_domain_mismatch
+
+This is an unverified warning indicator, not proof
+that the sender is fraudulent.
+
+Up to 10 extracted links contribute to the combined
+assessment. If more links are present, the response
+limitations explain that only the first 10 were used.
+
+The response retains exactly six fields:
+
+- risk_level
+- scam_type
+- signals
+- reasons
+- safe_actions
+- limitations
+
+There is no new public API field.
+
+The backend does not automatically open suspicious URLs.
 
 ## 6. Error Responses
 

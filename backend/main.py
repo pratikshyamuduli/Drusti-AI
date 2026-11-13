@@ -15,7 +15,10 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-
+from detector_adapter import (
+    analyze_text_payload,
+    analyze_url_payload,
+)
 # --------------------------------------
 # 1. App configuration
 # --------------------------------------
@@ -210,11 +213,12 @@ def analyze_text(
     user: dict = Depends(verify_firebase_user),
 ):
     result = analyze_text_payload(
-        text=payload.text,
-        source=payload.source,
-        subject=payload.subject,
-    )
-
+    text=payload.text,
+    source=payload.source,
+    subject=payload.subject,
+    sender=payload.sender,
+)
+    
     return AnalysisResponse(**result)
 
 
@@ -238,9 +242,35 @@ def analyze_url(
     return AnalysisResponse(**result)
 
 
+
 # --------------------------------------
 # 10. Official verification directory
 # --------------------------------------
+
+OFFICIAL_SERVICES = [
+    {
+        "name": "National Cyber Crime Reporting Portal",
+        "official_url": "https://cybercrime.gov.in/",
+        "purpose": (
+            "Government of India portal for reporting "
+            "cybercrime, including online financial fraud. "
+            "For urgent financial cyber fraud assistance, "
+            "call 1930."
+        ),
+        "checked_on": "2026-11-13",
+    },
+    {
+        "name": "Reserve Bank of India - Complaint Management System",
+        "official_url": "https://cms.rbi.org.in/",
+        "purpose": (
+            "Submit or track eligible complaints concerning "
+            "RBI-regulated financial institutions under "
+            "the applicable RBI grievance process."
+        ),
+        "checked_on": "2026-11-13",
+    },
+]
+
 
 @app.get(
     "/api/verification",
@@ -251,16 +281,17 @@ def get_verification(
     request: Request,
     user: dict = Depends(verify_firebase_user),
 ):
-    # Official directory entries will be
-    # researched, checked and added on Day 3.
     return VerificationResponse(
-        services=[],
+        services=[
+            VerificationEntry(**service)
+            for service in OFFICIAL_SERVICES
+        ],
         limitations=(
-            "Official directory curation is pending."
+            "This is a small manually curated directory. "
+            "It does not verify the ownership of URLs "
+            "submitted for scam analysis. "
+            "Services and reporting procedures may change. "
+            "Always confirm current instructions on the "
+            "official website."
         ),
     )
-
-from detector_adapter import (
-    analyze_text_payload,
-    analyze_url_payload,
-)
