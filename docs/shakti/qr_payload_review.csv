@@ -1,0 +1,7 @@
+id,payload_type,payload,expected_handling,owner
+QR01,https_url,https://example.com/about,route_to_url_detector,Debashree
+QR02,https_url,https://verify.other.example/login,route_to_url_detector,Debashree
+QR03,plain_text,Welcome to Drusti AI,show_text_type_and_limitation,Pratikshya
+QR04,upi_uri,upi://pay?pa=demo@upi&pn=Demo,show_upi_type_without_safety_claim,Pratikshya
+QR05,malformed_url,https://,unable_to_assess_as_url,Debashree
+QR06,non_http_uri,mailto:demo@example.com,show_non_web_type,Pratikshya
