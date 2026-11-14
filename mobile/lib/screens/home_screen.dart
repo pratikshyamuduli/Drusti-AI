@@ -1,6 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
 import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
 
@@ -327,6 +331,94 @@ class _EmailTabState extends State<_EmailTab> {
 class _SettingsTab extends StatelessWidget {
   const _SettingsTab();
 
+  Future<void> _testBackendVerification(BuildContext context) async {
+    void showResult(String message) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), duration: const Duration(seconds: 8)),
+      );
+    }
+
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) {
+      showResult('Please sign in first.');
+      return;
+    }
+
+    try {
+      await user.reload();
+
+      final refreshedUser = FirebaseAuth.instance.currentUser;
+
+      if (refreshedUser == null) {
+        showResult('Please sign in again.');
+        return;
+      }
+
+      if (!refreshedUser.emailVerified) {
+        showResult('Email is not verified. Verify it first.');
+        return;
+      }
+
+      // Retrieve the token in memory only.
+      // Never print, save or display it.
+      final token = await refreshedUser.getIdToken(true);
+
+      if (token == null || token.isEmpty) {
+        showResult('Could not retrieve Firebase token.');
+        return;
+      }
+
+      final response = await http
+          .get(
+            Uri.parse(
+              'https://drusti-ai-backend.onrender.com'
+              '/api/verification',
+            ),
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Accept': 'application/json',
+            },
+          )
+          .timeout(const Duration(seconds: 60));
+
+      bool directoryReturned = false;
+      int serviceCount = 0;
+
+      if (response.statusCode == 200) {
+        try {
+          final decoded = jsonDecode(response.body);
+
+          if (decoded is Map<String, dynamic>) {
+            final services = decoded['services'];
+
+            if (services is List) {
+              serviceCount = services.length;
+              directoryReturned = services.isNotEmpty;
+            }
+          }
+        } catch (_) {
+          // Do not display response contents.
+          directoryReturned = false;
+        }
+      }
+
+      showResult(
+        'HTTP ${response.statusCode} | '
+        'Directory returned: $directoryReturned | '
+        'Services: $serviceCount',
+      );
+    } catch (_) {
+      // Do not expose exception details or credentials.
+      showResult(
+        'Request failed. Check internet, '
+        'login and backend availability.',
+      );
+    }
+  }
+
   Future<void> _signOut(BuildContext context) async {
     try {
       await GoogleAuthService.instance.signOut();
@@ -377,6 +469,17 @@ class _SettingsTab extends StatelessWidget {
           title: Text('About Drusti AI'),
           subtitle: Text('Digital safety MVP'),
         ),
+
+        const SizedBox(height: 20),
+
+        FilledButton.icon(
+          onPressed: () => _testBackendVerification(context),
+          icon: const Icon(Icons.verified_user_outlined),
+          label: const Text('Test protected backend verification'),
+        ),
+
+        const SizedBox(height: 12),
+
         const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: () => _signOut(context),

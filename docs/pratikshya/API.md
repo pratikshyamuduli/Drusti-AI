@@ -83,3 +83,73 @@ Flutter should get ID token from current verified Firebase user, attach bearer h
 
 ## 10. API change control
 Only Srusti owns backend wire-schema changes. Shakti/Debashree send detector output and tests for review. Pratikshya integrates against agreed keys. Update both `API_CONTRACT.md` and `API.md` on a reviewed PR, then update API tests and mobile parsing together.
+
+---
+
+---
+
+## November 14, 2026 — Deployed Backend Integration Update
+
+### Backend Deployment
+
+**Backend owner:** Srusti  
+**Production-style test deployment:** https://drusti-ai-backend.onrender.com  
+**Public health endpoint:** `GET /health`  
+**Protected verification endpoint:** `GET /api/verification`  
+**Protected text analysis endpoint:** `POST /api/analyze/text`  
+**Protected URL analysis endpoint:** `POST /api/analyze/url`
+
+The hosted HTTPS base URL replaces the earlier statement that no hosted URL had been assigned. The original November 11 contract remains documented above for historical reference.
+
+### Firebase Authentication Requirement
+
+All protected endpoints require a valid Firebase ID token for a user whose email address has been verified.
+
+The Flutter app obtains the token from the current Firebase Authentication session and includes it in the Authorization header:
+
+`Authorization: Bearer <Firebase ID token>`
+
+This header format is documentation only. No real token is stored in the repository.
+
+### Protected Verification Test
+
+The Flutter frontend uses the existing email-verified Firebase test account to test:
+
+`GET https://drusti-ai-backend.onrender.com/api/verification`
+
+A successful authorized request should return HTTP 200. Whether the official verification directory is populated must be determined by inspecting the returned `services` collection.
+
+Record actual HTTP status and directory presence in the frontend testing report after execution.
+
+Do not print or share the Firebase token.
+
+### Backend Failure Handling
+
+- HTTP 401: Authentication token missing, invalid or rejected.
+- HTTP 403: User is not authorized, including unverified email where enforced.
+- Network unavailable: Show a request-failed message.
+- HTTP 200 with an empty directory: Authentication may succeed while directory content remains incomplete.
+- Unexpected response: Do not invent missing official services.
+- Failed analysis request: Never display a false "Safe" result.
+
+### Shared AI Analysis Contract
+
+The existing six-field response contract must be preserved:
+
+1. `risk_level`
+2. `scam_type`
+3. `signals`
+4. `reasons`
+5. `safe_actions`
+6. `limitations`
+
+URL format validation and email text preparation in the initial Flutter screens are local interface functions and do not independently establish that the AI analysis endpoints are integrated.
+
+### Integration Ownership
+
+- **Srusti:** FastAPI backend, authentication and API coordination.
+- **Shakti:** SMS and email analysis module.
+- **Debashree:** URL and QR-decoded URL analysis module.
+- **Pratikshya:** Flutter interface, Android notification integration and client-side API connectivity.
+
+Backend wire-contract changes require coordination with Srusti before modifying Flutter request or response handling.
