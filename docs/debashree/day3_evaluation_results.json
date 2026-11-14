@@ -1,0 +1,234 @@
+[
+  {
+    "id": "B01",
+    "category": "benign_style",
+    "url": "https://example.com/about",
+    "note": "Ordinary informational page.",
+    "risk_level": "low",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "B02",
+    "category": "benign_style",
+    "url": "https://example.com/contact",
+    "note": "Ordinary contact page.",
+    "risk_level": "low",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "B03",
+    "category": "benign_style",
+    "url": "https://docs.example.com/guide",
+    "note": "Documentation subdomain.",
+    "risk_level": "low",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "B04",
+    "category": "benign_style",
+    "url": "https://example.com/products",
+    "note": "Ordinary product listing.",
+    "risk_level": "low",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "B05",
+    "category": "benign_style",
+    "url": "https://example.com/verify",
+    "note": "Legitimate-style verification path.",
+    "risk_level": "medium",
+    "signals": [
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "B06",
+    "category": "benign_style",
+    "url": "https://example.com/password",
+    "note": "Legitimate-style password help path.",
+    "risk_level": "medium",
+    "signals": [
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "B07",
+    "category": "benign_style",
+    "url": "https://a.b.c.d.example.com/help",
+    "note": "Deep but possibly legitimate subdomains.",
+    "risk_level": "medium",
+    "signals": [
+      "many_subdomains"
+    ],
+    "reasons": [
+      "The hostname contains many subdomain levels."
+    ]
+  },
+  {
+    "id": "B08",
+    "category": "benign_style",
+    "url": "https://example.com/%61%62%63",
+    "note": "Encoded characters can occur legitimately.",
+    "risk_level": "medium",
+    "signals": [
+      "multiple_encoded_characters"
+    ],
+    "reasons": [
+      "The URL contains several percent-encoded characters, making it harder to inspect."
+    ]
+  },
+  {
+    "id": "S01",
+    "category": "suspicious_style",
+    "url": "http://192.0.2.10/urgent/verify",
+    "note": "IP-host and urgency indicators.",
+    "risk_level": "high",
+    "signals": [
+      "ip_address_host",
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The destination uses a numeric IP address instead of a normal domain name.",
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "suspicious_style",
+    "url": "https://user@other.example/login",
+    "note": "User information before @.",
+    "risk_level": "medium",
+    "signals": [
+      "userinfo_present"
+    ],
+    "reasons": [
+      "The URL contains user information before @, which may confuse the visible destination."
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "suspicious_style",
+    "url": "https://account--security.example/verify",
+    "note": "Repeated hyphens and lure words.",
+    "risk_level": "medium",
+    "signals": [
+      "repeated_hyphens",
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The hostname contains repeated hyphens.",
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "suspicious_style",
+    "url": "https://xn--pay-6ma.example/login",
+    "note": "Encoded international hostname.",
+    "risk_level": "medium",
+    "signals": [
+      "punycode_hostname"
+    ],
+    "reasons": [
+      "The hostname contains encoded international domain characters that deserve inspection."
+    ]
+  },
+  {
+    "id": "S05",
+    "category": "suspicious_style",
+    "url": "https://a.b.c.d.example.com/urgent",
+    "note": "Multiple subdomains and urgency word.",
+    "risk_level": "medium",
+    "signals": [
+      "many_subdomains",
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The hostname contains many subdomain levels.",
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "S06",
+    "category": "suspicious_style",
+    "url": "https://other.example/claim-prize",
+    "note": "Prize-related URL path.",
+    "risk_level": "medium",
+    "signals": [
+      "credential_or_urgency_words"
+    ],
+    "reasons": [
+      "The URL path or query contains terms associated with verification, urgency or account credentials."
+    ]
+  },
+  {
+    "id": "S07",
+    "category": "suspicious_style",
+    "url": "https://other.example/%61%62%63/verify",
+    "note": "Encoding and lure-word indicators.",
+    "risk_level": "medium",
+    "signals": [
+      "credential_or_urgency_words",
+      "multiple_encoded_characters"
+    ],
+    "reasons": [
+      "The URL path or query contains terms associated with verification, urgency or account credentials.",
+      "The URL contains several percent-encoded characters, making it harder to inspect."
+    ]
+  },
+  {
+    "id": "S08",
+    "category": "suspicious_style",
+    "url": "https://example.com",
+    "note": "Deliberate no-signal counterexample.",
+    "risk_level": "low",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "I01",
+    "category": "invalid",
+    "url": "https://",
+    "note": "Missing hostname.",
+    "risk_level": "unable_to_assess",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "I02",
+    "category": "invalid",
+    "url": "ftp://example.com",
+    "note": "Unsupported scheme.",
+    "risk_level": "unable_to_assess",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "I03",
+    "category": "invalid",
+    "url": "https://bad host.example",
+    "note": "Embedded space.",
+    "risk_level": "unable_to_assess",
+    "signals": [],
+    "reasons": []
+  },
+  {
+    "id": "I04",
+    "category": "invalid",
+    "url": "https://example.com:99999",
+    "note": "Invalid port.",
+    "risk_level": "unable_to_assess",
+    "signals": [],
+    "reasons": []
+  }
+]
