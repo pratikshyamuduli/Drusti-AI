@@ -1,0 +1,21 @@
+id,category,source,url,risk_level,signals,reasons,contract_ok,review_flag
+D01,ordinary,manual,https://example.com/about,low,[],[],True,none
+D02,ordinary,manual,https://example.com/contact,low,[],[],True,none
+D03,ordinary,manual,https://docs.example.com/guide,low,[],[],True,none
+D04,ordinary,manual,https://example.com/verify,medium,"[""credential_or_urgency_words""]","[""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,possible_false_positive
+D05,ordinary,manual,https://example.com/password,medium,"[""credential_or_urgency_words""]","[""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,possible_false_positive
+D06,ordinary,manual,https://a.b.c.d.example.com/help,medium,"[""many_subdomains""]","[""The hostname contains many subdomain levels.""]",True,possible_false_positive
+D07,ordinary,manual,https://example.com/%61%62%63,medium,"[""multiple_encoded_characters""]","[""The URL contains several percent-encoded characters, making it harder to inspect.""]",True,possible_false_positive
+D08,ordinary,manual,https://example.com/faq,low,[],[],True,none
+D09,suspicious_style,manual,http://192.0.2.10/urgent/verify,high,"[""ip_address_host"", ""credential_or_urgency_words""]","[""The destination uses a numeric IP address instead of a normal domain name."", ""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,none
+D10,suspicious_style,manual,https://user@other.example/login,medium,"[""userinfo_present""]","[""The URL contains user information before @, which may confuse the visible destination.""]",True,none
+D11,suspicious_style,manual,https://account--security.example/verify,medium,"[""repeated_hyphens"", ""credential_or_urgency_words""]","[""The hostname contains repeated hyphens."", ""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,none
+D12,suspicious_style,manual,https://xn--pay-6ma.example/login,medium,"[""punycode_hostname""]","[""The hostname contains encoded international domain characters that deserve inspection.""]",True,none
+D13,suspicious_style,manual,https://a.b.c.d.example.com/urgent,medium,"[""many_subdomains"", ""credential_or_urgency_words""]","[""The hostname contains many subdomain levels."", ""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,none
+D14,suspicious_style,manual,https://other.example/claim-prize,medium,"[""credential_or_urgency_words""]","[""The URL path or query contains terms associated with verification, urgency or account credentials.""]",True,none
+D15,invalid,manual,https://,unable_to_assess,[],[],True,none
+D16,invalid,manual,ftp://example.com,unable_to_assess,[],[],True,none
+D17,invalid,manual,https://bad host.example,unable_to_assess,[],[],True,none
+D18,invalid,manual,https://example.com:99999,unable_to_assess,[],[],True,none
+D19,ordinary,qr,https://example.com/help,low,[],[],True,none
+D20,suspicious_style,email,https://verify.other.example/urgent,medium,"[""credential_or_urgency_words"", ""sender_domain_mismatch""]","[""The URL path or query contains terms associated with verification, urgency or account credentials."", ""The linked destination hostname is not the same as, or a subdomain of, the pasted sender domain. This is an unverified clue, not proof of email spoofing.""]",True,none
