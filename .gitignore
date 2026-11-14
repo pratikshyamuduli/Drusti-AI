@@ -31,3 +31,6 @@ Thumbs.db
 
 # Shakti's trained SMS model - keep private
 ai/sms/*.joblib
+
+# Downloaded training datasets
+data/raw/
