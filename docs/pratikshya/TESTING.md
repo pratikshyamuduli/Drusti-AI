@@ -146,7 +146,7 @@ Do not mark an untested task as passed.
 
 ---
 
-# November 14, 2026 — Frontend Android, Firebase and Offline Testing
+# November 12, 2026 — Frontend Android, Firebase and Offline Testing
 
 **Project:** Drusti AI
 **Developer:** Pratikshya Muduli
@@ -345,3 +345,117 @@ The existing Flutter frontend, Firebase authentication, main navigation, Android
 Android notification redaction remains an operating-system limitation. The completion of local frontend tests does not imply that automatic SMS warnings, QR scanning or full AI backend integration have been demonstrated.
 
 Final Flutter analysis, automated tests, debug APK compilation and GitHub verification are performed after documentation updates.
+
+---
+
+---
+
+# November 13, 2026 — Frontend Integration Testing Update
+
+**Developer:** Pratikshya Muduli  
+**Branch:** `app-frontend`  
+**Status:** Development and integration progressed; final Day 3 acceptance remains partially pending.
+
+## 1. Integration Environment
+
+- Flutter Android application: Drusti AI
+- Android application ID: `org.drustiai.mobile`
+- Development device: Android emulator (`emulator-5554`)
+- Authentication: Firebase Authentication
+- Backend: `https://drusti-ai-backend.onrender.com`
+- API protection: Firebase ID-token authentication
+
+## 2. Confirmed Live API Evidence
+
+### SMS Analysis
+
+- Endpoint: `POST /api/analyze/text`
+- Source: `sms`
+- Synthetic input: `Your bank KYC will be blocked. Share your OTP immediately.`
+- HTTP result: 200
+- Returned risk: High
+- Scam type: `credential_theft`
+- Observed signals: `otp_request`, `kyc_account_threat`, `urgency_pressure`
+- Six-field response contract: PASS
+- Flutter parsing: PASS
+- Flutter result display: PASS
+
+### URL Analysis
+
+- Endpoint: `POST /api/analyze/url`
+- Source: `manual`
+- Synthetic input: `https://example.com/verify`
+- HTTP result: 200
+- Returned risk: Medium
+- Scam type: `unknown`
+- Observed signal: `credential_or_urgency_words`
+- Six-field response contract: PASS
+- Flutter parsing: PASS
+- Flutter result display: PASS
+
+### Protected Verification
+
+- Endpoint: `GET /api/verification`
+- HTTP result: 200
+- Authentication: PASS
+- Official directory content and individual link acceptance: separately tested where evidence is available
+
+## 3. Six-Field Response Contract
+
+Verified fields:
+
+1. `risk_level`
+2. `scam_type`
+3. `signals`
+4. `reasons`
+5. `safe_actions`
+6. `limitations`
+
+The tested live SMS and manual URL responses contained these six fields, and Flutter parsed and displayed their results.
+
+## 4. Frontend Acceptance Matrix
+
+| Test | Result | Notes |
+|---|---|---|
+| Five-tab application navigation | Previously verified | Home, Link, QR, Email, Settings |
+| Firebase authentication | Previously verified | Verified test account |
+| Protected verification API | PASS | HTTP 200 |
+| Developer live SMS analysis API | PASS | HTTP 200, six fields |
+| Developer live URL analysis API | PASS | HTTP 200, six fields |
+| Normal Link-tab analysis | NOT YET RECORDED | Record results of latest user-facing test |
+| Invalid URL handling | NOT YET RECORDED | Record latest test |
+| Normal Email-tab analysis | NOT YET RECORDED | Record latest test |
+| Safety Center and official links | NOT YET RECORDED | Record latest navigation and link results |
+| Feedback email draft | NOT YET RECORDED | Record latest test |
+| English/Odia acceptance | NOT YET RECORDED | Record actual reviewed coverage |
+| Help/privacy/accessibility | NOT YET RECORDED | Record actual test results |
+| QR camera scanning | PENDING | Intentionally deferred |
+| QR URL analysis | PENDING | Intentionally deferred |
+| QR non-URL handling | PENDING | Intentionally deferred |
+| QR camera permission tests | PENDING | Intentionally deferred |
+| Automatic SMS warning from readable notification | NOT VERIFIED | Google Messages redaction/empty text issue |
+| Physical Samsung APK installation | BLOCKED | Google Play Protect warning |
+
+## 5. Automated Flutter Checks
+
+Record actual terminal results in:
+
+- `docs/pratikshya/nov13_flutter_analyze.txt`
+- `docs/pratikshya/nov13_flutter_test.txt`
+- `docs/pratikshya/nov13_test_results.txt`
+
+Do not claim the commands passed until the actual outputs have been reviewed.
+
+## 6. Known Issues and Limitations
+
+1. QR camera and QR analysis testing are deferred.
+2. Google Play Protect has blocked installation of the release APK on a Samsung phone.
+3. The Android notification listener receives SMS-app callbacks, but automatic warnings based on readable Google Messages notifications are not yet verified.
+4. Backend API success does not prove that all normal user-facing submission screens work.
+5. A signed APK does not guarantee Play Protect approval.
+6. URL indicators are cautionary signals, not proof of fraud.
+7. No raw personal messages or Firebase ID tokens are included in testing evidence.
+
+## 7. Day 3 Status
+
+**Partially completed.** Authenticated SMS/URL API integration and six-field parsing are verified. QR testing is intentionally pending, and other acceptance items must retain their actual statuses. Documentation and development work may be committed without claiming full end-to-end feature acceptance.

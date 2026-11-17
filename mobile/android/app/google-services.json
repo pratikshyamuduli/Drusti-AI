@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "711920520136-npaavostrtijdifo18spabg1hld6m6lj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.drustiai.mobile",
+            "certificate_hash": "eb962820f5ef6ba9dd82886fefb987525a08fb64"
+          }
+        },
+        {
           "client_id": "711920520136-i7k58a6cbfe7befusdttvovppnrklhok.apps.googleusercontent.com",
           "client_type": 3
         }

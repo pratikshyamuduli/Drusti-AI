@@ -1,12 +1,15 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-
 import 'dart:convert';
 
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import '../services/drusti_api_service.dart';
 import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
+import 'analysis_result_screen.dart';
+import 'qr_scan_screen.dart';
+import 'safety_hub_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,6 +20,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+  bool _isOdia = false;
 
   static const _titles = [
     'Home',
@@ -26,14 +30,25 @@ class _HomeScreenState extends State<HomeScreen> {
     'Settings',
   ];
 
+  void _openSafety() {
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const SafetyHubScreen()));
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const _HomeTab(),
-      const _LinkTab(),
-      const _QrTab(),
-      const _EmailTab(),
-      const _SettingsTab(),
+      _HomeTab(onSafety: _openSafety),
+      _LinkTab(isOdia: _isOdia),
+      _QrTab(isOdia: _isOdia),
+      _EmailTab(isOdia: _isOdia),
+      _SettingsTab(
+        isOdia: _isOdia,
+        onLanguageChanged: (value) {
+          setState(() => _isOdia = value);
+        },
+        onSafety: _openSafety,
+      ),
     ];
 
     return Scaffold(
@@ -65,8 +80,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+// ============================================================
+// HOME TAB
+// ============================================================
+
 class _HomeTab extends StatelessWidget {
-  const _HomeTab();
+  const _HomeTab({required this.onSafety});
+
+  final VoidCallback onSafety;
 
   @override
   Widget build(BuildContext context) {
@@ -102,8 +123,9 @@ class _HomeTab extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Explore tools for checking suspicious '
-                  'links, QR codes and email messages.',
+                  'Your digital eyes against fraud.\n\n'
+                  'Check suspicious links, scan QR codes, '
+                  'and analyze pasted email messages.',
                 ),
               ],
             ),
@@ -115,22 +137,40 @@ class _HomeTab extends StatelessWidget {
         const _FeatureCard(
           icon: Icons.link,
           title: 'Link analysis',
-          description: 'Prepare a suspicious URL for a future security check.',
+          description:
+              'Submit a suspicious URL for authenticated '
+              'backend risk analysis.',
         ),
         const _FeatureCard(
           icon: Icons.qr_code_scanner,
           title: 'QR code safety',
-          description: 'QR scanning and URL extraction are planned.',
+          description:
+              'Scan QR codes and review their content '
+              'before requesting URL analysis.',
         ),
         const _FeatureCard(
           icon: Icons.mail_outline,
           title: 'Email safety',
-          description: 'Prepare suspicious email text for analysis.',
+          description:
+              'Analyze pasted email text and view '
+              'explainable warning indicators.',
+        ),
+        const SizedBox(height: 20),
+        FilledButton.icon(
+          onPressed: onSafety,
+          icon: const Icon(Icons.shield_outlined),
+          label: const Text('Safety, verification and help'),
         ),
         const SizedBox(height: 20),
         const Text(
           'Never share passwords, OTPs or payment PINs '
           'with anyone claiming to provide security support.',
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'SMS notification monitoring requires Android '
+          'notification access and readable message content. '
+          'Protected or hidden notifications may not be analyzed.',
         ),
       ],
     );
@@ -160,8 +200,14 @@ class _FeatureCard extends StatelessWidget {
   }
 }
 
+// ============================================================
+// LINK ANALYSIS TAB
+// ============================================================
+
 class _LinkTab extends StatefulWidget {
-  const _LinkTab();
+  const _LinkTab({required this.isOdia});
+
+  final bool isOdia;
 
   @override
   State<_LinkTab> createState() => _LinkTabState();
@@ -169,6 +215,9 @@ class _LinkTab extends StatefulWidget {
 
 class _LinkTabState extends State<_LinkTab> {
   final _controller = TextEditingController();
+
+  bool _consent = false;
+  bool _loading = false;
   String? _message;
 
   @override
@@ -177,12 +226,17 @@ class _LinkTabState extends State<_LinkTab> {
     super.dispose();
   }
 
-  void _prepareLink() {
+  Future<void> _analyzeLink() async {
+    if (_loading) return;
+
     final value = _controller.text.trim();
     final uri = Uri.tryParse(value);
 
-    if (uri == null ||
+    if (value.isEmpty ||
+        value.length > 2048 ||
+        uri == null ||
         !uri.hasAuthority ||
+        uri.host.isEmpty ||
         (uri.scheme != 'http' && uri.scheme != 'https')) {
       setState(() {
         _message = 'Enter a valid http:// or https:// URL.';
@@ -190,11 +244,50 @@ class _LinkTabState extends State<_LinkTab> {
       return;
     }
 
+    if (!_consent) {
+      setState(() {
+        _message = 'Approve sending this URL for online analysis first.';
+      });
+      return;
+    }
+
     setState(() {
-      _message =
-          'URL format accepted. AI analysis is not yet '
-          'connected. No safety assessment has been performed.';
+      _loading = true;
+      _message = null;
     });
+
+    try {
+      final result = await DrustiApiService.analyzeUrl(
+        url: value,
+        source: 'manual',
+      );
+
+      if (!mounted) return;
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AnalysisResultScreen(
+            result: result,
+            sourceLabel: 'Manual URL check',
+            isOdia: widget.isOdia,
+          ),
+        ),
+      );
+    } on DrustiApiException catch (error) {
+      if (mounted) {
+        setState(() => _message = error.message);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _message = 'Unable to assess now. Please try again later.';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
   }
 
   @override
@@ -208,81 +301,347 @@ class _LinkTabState extends State<_LinkTab> {
         ),
         const SizedBox(height: 12),
         const Text(
-          'Paste a link. This initial screen validates its '
-          'format only; it does not determine whether it is safe.',
+          'Paste a website URL. Drusti AI will check '
+          'its warning indicators through the backend '
+          'without opening the website.',
         ),
         const SizedBox(height: 20),
         TextField(
           controller: _controller,
+          maxLength: 2048,
           keyboardType: TextInputType.url,
+          enabled: !_loading,
           decoration: const InputDecoration(
             labelText: 'Website URL',
             hintText: 'https://example.com',
             prefixIcon: Icon(Icons.link),
           ),
         ),
+        CheckboxListTile(
+          value: _consent,
+          onChanged: _loading
+              ? null
+              : (value) {
+                  setState(() {
+                    _consent = value ?? false;
+                  });
+                },
+          title: const Text(
+            'I agree to send this URL to the '
+            'Drusti AI backend for analysis.',
+          ),
+          controlAffinity: ListTileControlAffinity.leading,
+        ),
         const SizedBox(height: 16),
         FilledButton.icon(
-          onPressed: _prepareLink,
+          onPressed: _loading ? null : _analyzeLink,
           icon: const Icon(Icons.fact_check_outlined),
-          label: const Text('Validate URL format'),
+          label: Text(_loading ? 'Analyzing...' : 'Analyze URL'),
         ),
-        if (_message != null) ...[const SizedBox(height: 20), Text(_message!)],
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+        if (_message != null) ...[
+          const SizedBox(height: 20),
+          Text(
+            _message!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+        const SizedBox(height: 24),
+        const Text(
+          'Important: A low-risk result is not '
+          'a guarantee that a website is safe.',
+        ),
       ],
     );
   }
 }
 
-class _QrTab extends StatelessWidget {
-  const _QrTab();
+// ============================================================
+// QR ANALYSIS TAB
+// ============================================================
+
+class _QrTab extends StatefulWidget {
+  const _QrTab({required this.isOdia});
+
+  final bool isOdia;
+
+  @override
+  State<_QrTab> createState() => _QrTabState();
+}
+
+class _QrTabState extends State<_QrTab> {
+  String? _payload;
+  String? _message;
+
+  bool _consent = false;
+  bool _loading = false;
+
+  bool get _isWebUrl {
+    final value = _payload;
+
+    if (value == null) return false;
+
+    final uri = Uri.tryParse(value);
+
+    return uri != null &&
+        uri.hasAuthority &&
+        uri.host.isNotEmpty &&
+        (uri.scheme == 'http' || uri.scheme == 'https');
+  }
+
+  Future<void> _scanQr() async {
+    if (_loading) return;
+
+    final value = await Navigator.of(context)
+        .push<String>(MaterialPageRoute(builder: (_) => const QrScanScreen()));
+
+    if (!mounted || value == null) return;
+
+    setState(() {
+      _payload = value;
+      _consent = false;
+      _message = null;
+    });
+  }
+
+  Future<void> _analyzeQr() async {
+    if (_loading) return;
+
+    if (!_isWebUrl) {
+      setState(() {
+        _message =
+            'This QR content is not an HTTP/HTTPS website URL. '
+            'Website risk cannot be assessed.';
+      });
+      return;
+    }
+
+    if (!_consent) {
+      setState(() {
+        _message = 'Approve sending this QR URL for analysis first.';
+      });
+      return;
+    }
+
+    setState(() {
+      _loading = true;
+      _message = null;
+    });
+
+    try {
+      final result = await DrustiApiService.analyzeUrl(
+        url: _payload!,
+        source: 'qr',
+      );
+
+      if (!mounted) return;
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AnalysisResultScreen(
+            result: result,
+            sourceLabel: 'QR URL check',
+            isOdia: widget.isOdia,
+          ),
+        ),
+      );
+    } on DrustiApiException catch (error) {
+      if (mounted) {
+        setState(() => _message = error.message);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _message = 'Unable to assess now. Please try again later.';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.qr_code_scanner,
-              size: 90,
-              color: Theme.of(context).colorScheme.primary,
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Center(
+          child: Icon(
+            Icons.qr_code_scanner,
+            size: 85,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          'QR Code Safety',
+          style: Theme.of(context).textTheme.headlineSmall,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Scan a QR code to review its decoded content. '
+          'No website will be opened automatically.',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 24),
+        FilledButton.icon(
+          onPressed: _loading ? null : _scanQr,
+          icon: const Icon(Icons.qr_code_scanner),
+          label: const Text('Open QR camera'),
+        ),
+        if (_payload != null) ...[
+          const SizedBox(height: 24),
+          Text(
+            'Decoded QR content',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: SelectableText(_payload!),
             ),
-            const SizedBox(height: 20),
-            Text(
-              'QR Code Safety',
-              style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _isWebUrl
+                ? 'Website URL detected.'
+                : 'Non-web content. Not assessed as a website URL.',
+          ),
+          if (_isWebUrl) ...[
+            const SizedBox(height: 12),
+            CheckboxListTile(
+              value: _consent,
+              onChanged: _loading
+                  ? null
+                  : (value) {
+                      setState(() {
+                        _consent = value ?? false;
+                      });
+                    },
+              title: const Text(
+                'I agree to send this QR URL '
+                'to the backend for analysis.',
+              ),
+              controlAffinity: ListTileControlAffinity.leading,
             ),
             const SizedBox(height: 12),
-            const Text(
-              'QR scanning is planned for the next '
-              'implementation stage. Do not open unknown '
-              'QR-code links without checking their destination.',
-              textAlign: TextAlign.center,
+            FilledButton.icon(
+              onPressed: _loading ? null : _analyzeQr,
+              icon: const Icon(Icons.shield_outlined),
+              label: Text(_loading ? 'Analyzing...' : 'Analyze QR URL'),
             ),
           ],
-        ),
-      ),
+        ],
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+        if (_message != null) ...[
+          const SizedBox(height: 16),
+          Text(
+            _message!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+      ],
     );
   }
 }
 
+// ============================================================
+// EMAIL ANALYSIS TAB
+// ============================================================
+
 class _EmailTab extends StatefulWidget {
-  const _EmailTab();
+  const _EmailTab({required this.isOdia});
+
+  final bool isOdia;
 
   @override
   State<_EmailTab> createState() => _EmailTabState();
 }
 
 class _EmailTabState extends State<_EmailTab> {
-  final _controller = TextEditingController();
+  final _subject = TextEditingController();
+  final _sender = TextEditingController();
+  final _body = TextEditingController();
+
+  bool _consent = false;
+  bool _loading = false;
   String? _message;
 
   @override
   void dispose() {
-    _controller.dispose();
+    _subject.dispose();
+    _sender.dispose();
+    _body.dispose();
     super.dispose();
+  }
+
+  Future<void> _analyzeEmail() async {
+    if (_loading) return;
+
+    if (_body.text.trim().isEmpty) {
+      setState(() {
+        _message = 'Enter some email text first.';
+      });
+      return;
+    }
+
+    if (!_consent) {
+      setState(() {
+        _message = 'Approve sending this email text for analysis first.';
+      });
+      return;
+    }
+
+    setState(() {
+      _loading = true;
+      _message = null;
+    });
+
+    try {
+      final result = await DrustiApiService.analyzeEmail(
+        subject: _subject.text,
+        sender: _sender.text,
+        body: _body.text,
+      );
+
+      if (!mounted) return;
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AnalysisResultScreen(
+            result: result,
+            sourceLabel: 'Pasted email check',
+            isOdia: widget.isOdia,
+          ),
+        ),
+      );
+    } on DrustiApiException catch (error) {
+      if (mounted) {
+        setState(() => _message = error.message);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _message = 'Unable to assess now. Please try again later.';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
   }
 
   @override
@@ -291,46 +650,283 @@ class _EmailTabState extends State<_EmailTab> {
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'Check an email',
+          'Check a suspicious email',
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 12),
         const Text(
-          'Paste the message text. Remove passwords, '
-          'OTP codes and unnecessary personal details first.',
+          'Paste the email content you want to check. '
+          'Remove passwords, OTPs and unnecessary '
+          'personal details first.',
         ),
         const SizedBox(height: 20),
         TextField(
-          controller: _controller,
+          controller: _subject,
+          enabled: !_loading,
+          maxLength: 300,
+          decoration: const InputDecoration(labelText: 'Subject (optional)'),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _sender,
+          enabled: !_loading,
+          maxLength: 320,
+          decoration: const InputDecoration(
+            labelText: 'Claimed sender (optional)',
+            hintText: 'alerts@example.com',
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _body,
+          enabled: !_loading,
           minLines: 5,
           maxLines: 9,
+          maxLength: 5000,
           decoration: const InputDecoration(
             labelText: 'Email message text',
             alignLabelWithHint: true,
           ),
         ),
         const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: () {
-            setState(() {
-              _message = _controller.text.trim().isEmpty
-                  ? 'Enter some email text first.'
-                  : 'Text received locally. AI analysis '
-                        'is not yet connected.';
-            });
-          },
-          icon: const Icon(Icons.text_snippet_outlined),
-          label: const Text('Prepare email text'),
+        CheckboxListTile(
+          value: _consent,
+          onChanged: _loading
+              ? null
+              : (value) {
+                  setState(() {
+                    _consent = value ?? false;
+                  });
+                },
+          title: const Text(
+            'I agree to send this email content '
+            'to the Drusti AI backend for analysis.',
+          ),
+          controlAffinity: ListTileControlAffinity.leading,
         ),
-        if (_message != null) ...[const SizedBox(height: 20), Text(_message!)],
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: _loading ? null : _analyzeEmail,
+          icon: const Icon(Icons.mark_email_read_outlined),
+          label: Text(_loading ? 'Analyzing...' : 'Analyze email'),
+        ),
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+        if (_message != null) ...[
+          const SizedBox(height: 20),
+          Text(
+            _message!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+        const SizedBox(height: 24),
+        const Text(
+          'An email sender address alone does not prove '
+          'who actually sent a message.',
+        ),
       ],
     );
   }
 }
 
-class _SettingsTab extends StatelessWidget {
-  const _SettingsTab();
+// ============================================================
+// SETTINGS TAB
+// ============================================================
 
+class _SettingsTab extends StatelessWidget {
+  const _SettingsTab({
+    required this.isOdia,
+    required this.onLanguageChanged,
+    required this.onSafety,
+  });
+
+  final bool isOdia;
+  final ValueChanged<bool> onLanguageChanged;
+  final VoidCallback onSafety;
+
+  Future<void> _runLiveApiTest(
+    BuildContext context, {
+    required bool smsTest,
+  }) async {
+    final title = smsTest ? 'Live SMS API test' : 'Live URL API test';
+
+    final endpoint = smsTest ? '/api/analyze/text' : '/api/analyze/url';
+
+    final payload = smsTest
+        ? <String, String>{
+            'source': 'sms',
+            'text':
+                'Your bank KYC will be blocked. '
+                'Share your OTP immediately.',
+            'subject': '',
+            'sender': '',
+          }
+        : <String, String>{
+            'source': 'manual',
+            'url': 'https://example.com/verify',
+          };
+
+    void showFailure(String message) {
+      if (!context.mounted) return;
+
+      showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(title),
+          content: SelectableText(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) {
+      showFailure('Please sign in first.');
+      return;
+    }
+
+    try {
+      await user.reload();
+
+      final refreshedUser = FirebaseAuth.instance.currentUser;
+
+      if (refreshedUser == null || !refreshedUser.emailVerified) {
+        showFailure('Please sign in with a verified Firebase account.');
+        return;
+      }
+
+      // Keep the Firebase ID token only in memory.
+      // Never print, save, or display it.
+      final token = await refreshedUser.getIdToken(true);
+
+      if (token == null || token.isEmpty) {
+        showFailure('Could not obtain Firebase ID token.');
+        return;
+      }
+
+      final response = await http
+          .post(
+            Uri.parse(
+              'https://drusti-ai-backend.onrender.com'
+              '$endpoint',
+            ),
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: jsonEncode(payload),
+          )
+          .timeout(const Duration(seconds: 60));
+
+      Map<String, dynamic>? body;
+
+      try {
+        final decoded = jsonDecode(response.body);
+
+        if (decoded is Map<String, dynamic>) {
+          body = decoded;
+        }
+      } catch (_) {
+        body = null;
+      }
+
+      const requiredFields = [
+        'risk_level',
+        'scam_type',
+        'signals',
+        'reasons',
+        'safe_actions',
+        'limitations',
+      ];
+
+      final sixFieldsPresent =
+          body != null && requiredFields.every(body.containsKey);
+
+      final exactlySixFields = sixFieldsPresent && body.length == 6;
+
+      DrustiAnalysisResult? parsedResult;
+
+      if (response.statusCode == 200 && exactlySixFields) {
+        try {
+          parsedResult = DrustiAnalysisResult.fromJson(body);
+        } catch (_) {
+          parsedResult = null;
+        }
+      }
+
+      if (!context.mounted) return;
+
+      final result = parsedResult;
+
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(title),
+          content: SingleChildScrollView(
+            child: SelectableText(
+              'Endpoint: $endpoint\n'
+              'HTTP status: ${response.statusCode}\n'
+              'All six required fields: '
+              '${sixFieldsPresent ? "YES" : "NO"}\n'
+              'Exactly six fields: '
+              '${exactlySixFields ? "YES" : "NO"}\n'
+              'Response parsing: '
+              '${result != null ? "PASS" : "FAIL"}\n'
+              'Authentication/API error: '
+              '${response.statusCode == 200 ? "NONE REPORTED" : "HTTP ${response.statusCode}"}\n'
+              'Risk: ${result?.riskLevel ?? "Not available"}\n\n'
+              'Tap View Flutter Result to verify '
+              'the result screen.',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Close'),
+            ),
+            if (result != null)
+              FilledButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => AnalysisResultScreen(
+                        result: result,
+                        sourceLabel: title,
+                        isOdia: isOdia,
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('View Flutter Result'),
+              ),
+          ],
+        ),
+      );
+    } catch (_) {
+      showFailure(
+        'Request failed before a usable HTTP response '
+        'was received.\n'
+        'HTTP status: NOT AVAILABLE\n'
+        'Check internet, Firebase authentication, '
+        'and backend availability. '
+        'No token or private information was displayed.',
+      );
+    }
+  }
+
+  // Preserved from your existing November 12 home screen.
   Future<void> _testBackendVerification(BuildContext context) async {
     void showResult(String message) {
       if (!context.mounted) return;
@@ -362,8 +958,8 @@ class _SettingsTab extends StatelessWidget {
         return;
       }
 
-      // Retrieve the token in memory only.
-      // Never print, save or display it.
+      // Retrieve token in memory only.
+      // Never print, save or display the token.
       final token = await refreshedUser.getIdToken(true);
 
       if (token == null || token.isEmpty) {
@@ -400,7 +996,6 @@ class _SettingsTab extends StatelessWidget {
             }
           }
         } catch (_) {
-          // Do not display response contents.
           directoryReturned = false;
         }
       }
@@ -411,7 +1006,6 @@ class _SettingsTab extends StatelessWidget {
         'Services: $serviceCount',
       );
     } catch (_) {
-      // Do not expose exception details or credentials.
       showResult(
         'Request failed. Check internet, '
         'login and backend availability.',
@@ -459,17 +1053,64 @@ class _SettingsTab extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        const ListTile(
-          leading: Icon(Icons.notifications_outlined),
-          title: Text('Notification monitoring'),
-          subtitle: Text('Not enabled in this version'),
+        Text('Language', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        SegmentedButton<bool>(
+          selected: {isOdia},
+          segments: const [
+            ButtonSegment(value: false, label: Text('English')),
+            ButtonSegment(value: true, label: Text('ଓଡ଼ିଆ')),
+          ],
+          onSelectionChanged: (values) {
+            onLanguageChanged(values.first);
+          },
         ),
-        const ListTile(
-          leading: Icon(Icons.info_outline),
-          title: Text('About Drusti AI'),
-          subtitle: Text('Digital safety MVP'),
+        const SizedBox(height: 12),
+        const Text(
+          'Odia interface headings are preliminary. '
+          'Detailed backend explanations use English '
+          'fallback until reviewed translations are integrated.',
         ),
+        const SizedBox(height: 24),
+        ListTile(
+          leading: const Icon(Icons.notifications_outlined),
+          title: const Text('Notification monitoring'),
+          subtitle: const Text(
+            'Managed through Android notification access. '
+            'Protected notification text may be unavailable.',
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: onSafety,
+          icon: const Icon(Icons.shield_outlined),
+          label: const Text('Safety, help and official links'),
+        ),
+        const SizedBox(height: 16),
 
+        const SizedBox(height: 20),
+        Text(
+          'Live backend integration tests',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Developer-only synthetic test requests. '
+          'Run each test once and record the actual '
+          'HTTP and Flutter results.',
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => _runLiveApiTest(context, smsTest: true),
+          icon: const Icon(Icons.sms_outlined),
+          label: const Text('Test live SMS API'),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => _runLiveApiTest(context, smsTest: false),
+          icon: const Icon(Icons.link_outlined),
+          label: const Text('Test live URL API'),
+        ),
         const SizedBox(height: 20),
 
         FilledButton.icon(
@@ -477,10 +1118,7 @@ class _SettingsTab extends StatelessWidget {
           icon: const Icon(Icons.verified_user_outlined),
           label: const Text('Test protected backend verification'),
         ),
-
-        const SizedBox(height: 12),
-
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
         OutlinedButton.icon(
           onPressed: () => _signOut(context),
           icon: const Icon(Icons.logout),

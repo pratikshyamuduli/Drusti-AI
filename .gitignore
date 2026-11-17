@@ -101,3 +101,6 @@ System Volume Information/
 # real passwords, personal SMS/email data,
 # or production signing credentials.
 # ==========================================
+**/key.properties
+**/*.jks
+**/*.keystore
