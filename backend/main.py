@@ -55,8 +55,12 @@ async def rate_limit_error(request, exc):
 # 3. Request size protection
 # --------------------------------------
 
+
+
 @app.middleware("http")
 async def check_request_size(request: Request, call_next):
+    """Reject requests larger than the configured byte limit."""
+
     length = request.headers.get("content-length")
 
     if length is not None:
@@ -68,11 +72,25 @@ async def check_request_size(request: Request, call_next):
                 content={"detail": "Invalid Content-Length"},
             )
 
+        if size < 0:
+            return JSONResponse(
+                status_code=400,
+                content={"detail": "Invalid Content-Length"},
+            )
+
         if size > MAX_BODY_BYTES:
             return JSONResponse(
                 status_code=413,
                 content={"detail": "Request body too large"},
             )
+
+    body = await request.body()
+
+    if len(body) > MAX_BODY_BYTES:
+        return JSONResponse(
+            status_code=413,
+            content={"detail": "Request body too large"},
+        )
 
     return await call_next(request)
 

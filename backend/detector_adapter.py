@@ -23,12 +23,28 @@ import sys
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    
 URL_DETECTOR_PATH = (
     PROJECT_ROOT / "ai" / "url" / "url_detector.py"
 )
 
+LOOKALIKE_REFERENCE_PATH = (
+    PROJECT_ROOT / "ai" / "url" / "lookalike_reference.py"
+)
+
+CURATED_OFFICIAL_HOSTS = (
+    "cybercrime.gov.in",
+    "cms.rbi.org.in",
+)
+
 TEXT_DETECTOR_PATH = (
     PROJECT_ROOT / "ai" / "sms" / "text_detector.py"
+)
+
+ODIA_DETECTOR_PATH = (
+    PROJECT_ROOT / "ai" / "sms" / "odia_rules.py"
 )
 
 LINK_ANALYSIS_PATH = (
@@ -137,6 +153,15 @@ def load_url_analyzer():
         "analyze_url",
     )
 
+@lru_cache(maxsize=1)
+def load_lookalike_comparator():
+    """Load Debashree's lookalike-domain reference."""
+
+    return load_python_function(
+        LOOKALIKE_REFERENCE_PATH,
+        "drusti_lookalike_reference",
+        "compare_with_curated_domain",
+    )
 
 @lru_cache(maxsize=1)
 def load_text_analyzer():
@@ -148,6 +173,15 @@ def load_text_analyzer():
         "analyze_text",
     )
 
+@lru_cache(maxsize=1)
+def load_odia_analyzer():
+    """Load Shakti's November 16 Odia detector."""
+
+    return load_python_function(
+        ODIA_DETECTOR_PATH,
+        "drusti_odia_detector",
+        "analyze_odia",
+    )
 
 @lru_cache(maxsize=1)
 def load_message_link_analyzer():
@@ -180,6 +214,35 @@ def load_sms_model():
 
     return joblib.load(SMS_MODEL_PATH)
 
+def add_lookalike_evidence(url, result):
+    """Add conservative lookalike evidence without changing risk."""
+
+    comparator = load_lookalike_comparator()
+
+    for official_host in CURATED_OFFICIAL_HOSTS:
+        comparison = comparator(url, official_host)
+
+        if comparison.get("status") != "review":
+            continue
+
+        signal = comparison.get("signal")
+        reason = comparison.get("reason")
+
+        if signal and signal not in result["signals"]:
+            result["signals"].append(signal)
+
+        if reason and reason not in result["reasons"]:
+            result["reasons"].append(reason)
+
+        action = (
+            "Verify the destination through an independently "
+            "located official website."
+        )
+
+        if action not in result["safe_actions"]:
+            result["safe_actions"].append(action)
+
+    return validate_result(result)
 
 def analyze_url_payload(url):
     """Analyze a single URL without visiting it."""
@@ -187,6 +250,9 @@ def analyze_url_payload(url):
     try:
         detector = load_url_analyzer()
         result = detector(url)
+
+        result = add_lookalike_evidence(url, result)
+
         return validate_result(result)
 
     except Exception:
@@ -194,7 +260,6 @@ def analyze_url_payload(url):
             "URL analysis is currently unavailable. "
             "Verify the destination independently."
         )
-
 
 def stronger_risk(first, second):
     """Keep the stronger valid risk level."""
@@ -296,23 +361,57 @@ def analyze_text_payload(text, source, subject="", sender=""):
     Output always uses the agreed six-field structure.
     """
 
-    try:
-        detector = load_text_analyzer()
+        # Select the conservative Odia detector when
+    # Odia-script characters are present.
+    combined_input = (
+        f"{subject}\n{text}"
+        if source == "email" and subject
+        else text
+    )
 
-        text_result = validate_result(
-            detector(
-                text=text,
-                source=source,
-                subject=subject,
+    has_odia_script = any(
+        "\u0B00" <= character <= "\u0B7F"
+        for character in combined_input
+    )
+
+    if has_odia_script:
+        try:
+            detector = load_odia_analyzer()
+
+            text_result = validate_result(
+                detector(
+                    text=combined_input,
+                    source=source,
+                )
             )
-        )
 
-    except Exception:
-        return unavailable_result(
-            "SMS/email analysis is currently unavailable. "
-            "Verify important claims independently."
-        )
+        except Exception:
+            return unavailable_result(
+                "Odia risk analysis is currently "
+                "unavailable. The message was not "
+                "classified as safe. Verify important "
+                "claims independently."
+            )
 
+    else:
+        try:
+            detector = load_text_analyzer()
+
+            text_result = validate_result(
+                detector(
+                    text=text,
+                    source=source,
+                    subject=subject,
+                )
+            )
+
+        except Exception:
+            return unavailable_result(
+                "SMS/email analysis is currently "
+                "unavailable. Verify important "
+                "claims independently."
+            )
+        
     try:
         link_analyzer = load_message_link_analyzer()
 
