@@ -9,6 +9,7 @@ import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
 import 'analysis_result_screen.dart';
 import 'qr_scan_screen.dart';
+import 'domain_history_preview_screen.dart';
 import 'safety_hub_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -1080,6 +1081,28 @@ class _SettingsTab extends StatelessWidget {
             'Protected notification text may be unavailable.',
           ),
         ),
+
+        const SizedBox(height: 12),
+
+        OutlinedButton.icon(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const DomainHistoryPreviewScreen(),
+              ),
+            );
+          },
+          icon: const Icon(Icons.history_outlined),
+          label: const Text('Domain matching preview'),
+        ),
+
+        const SizedBox(height: 8),
+
+        const Text(
+          'Prototype only: uses synthetic in-memory examples. '
+          'No real scan history or fingerprints are saved.',
+        ),
+
         const SizedBox(height: 12),
         FilledButton.icon(
           onPressed: onSafety,
