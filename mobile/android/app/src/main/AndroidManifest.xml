@@ -5,16 +5,16 @@
     <uses-permission
         android:name="android.permission.INTERNET" />
 
-    <!-- Camera access only when the user starts QR scanning. -->
+    <!-- Camera access for user-initiated QR scanning. -->
     <uses-permission
         android:name="android.permission.CAMERA" />
 
-    <!-- Drusti AI can work on devices without a camera. -->
+    <!-- Allow installation on devices without a camera. -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
 
-    <!-- Permission to display Drusti AI alerts on Android 13+. -->
+    <!-- Permission to display app notifications on Android 13+. -->
     <uses-permission
         android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -34,13 +34,16 @@
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
 
+            <!-- Flutter normal theme. -->
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme" />
 
+            <!-- App launcher entry point. -->
             <intent-filter>
                 <action
                     android:name="android.intent.action.MAIN" />
+
                 <category
                     android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
@@ -49,8 +52,12 @@
 
         <!--
             Android SMS notification listener.
-            The user must explicitly grant notification access.
-            This does not provide access to the complete SMS inbox.
+
+            Requires explicit notification-access permission
+            granted by the user in Android Settings.
+
+            Reads eligible notification content only.
+            Does not provide access to the complete SMS inbox.
         -->
         <service
             android:name=".DrustiNotificationListener"
@@ -77,6 +84,7 @@
         <intent>
             <action
                 android:name="android.intent.action.PROCESS_TEXT" />
+
             <data
                 android:mimeType="text/plain" />
         </intent>

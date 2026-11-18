@@ -459,3 +459,410 @@ Do not claim the commands passed until the actual outputs have been reviewed.
 ## 7. Day 3 Status
 
 **Partially completed.** Authenticated SMS/URL API integration and six-field parsing are verified. QR testing is intentionally pending, and other acceptance items must retain their actual statuses. Documentation and development work may be committed without claiming full end-to-end feature acceptance.
+
+---
+
+---
+
+# November 14, 2026 — Android Release and Frontend Acceptance Report
+
+**Developer:** Pratikshya Muduli  
+**Role:** Team Lead — Flutter Frontend and Android Integration  
+**GitHub Branch:** `app-frontend`  
+**Status:** November 14 carryover documented; full APK release acceptance remains blocked  
+**Execution evidence:** November 14–18, 2026
+
+## 1. Testing Environment
+
+- Project: Drusti AI
+- Android application ID: `org.drustiai.mobile`
+- Flutter project: `mobile/`
+- Emulator: Android emulator (`emulator-5554`)
+- Physical device: Samsung Android phone
+- Authentication: Firebase Authentication
+- Backend: `https://drusti-ai-backend.onrender.com`
+- Full build: Signed release APK with Android notification listener
+- Temporary build: `Drusti-AI-Temporary-Test.apk`, without notification-listener registration
+
+The temporary build is a reduced-functionality installation and QR demonstration build. Its successful installation does not establish that the full-featured APK is installable.
+
+## 2. Release Signing Verification
+
+Previously confirmed:
+
+- Android release signing keystore created: PASS
+- Release-signing configuration completed: PASS
+- Incorrect Windows keystore path corrected: PASS
+- Full release APK generated: PASS
+- APK Signature Scheme v2 verification: PASS
+- Number of signers: 1
+- Original notification-listener declaration packaged: PASS
+
+The full-featured APK was inspected and found to contain:
+
+- `DrustiNotificationListener`
+- `android.permission.BIND_NOTIFICATION_LISTENER_SERVICE`
+
+The inspected full-featured APK did not request direct `READ_SMS` or `RECEIVE_SMS` permissions.
+
+A later signature-verification attempt encountered an unset PowerShell `$apksigner` variable. That error does not establish an APK-signing failure. Fresh signature evidence should be recorded when the verification command is rerun successfully.
+
+## 3. Full-Featured APK
+
+**APK SHA-256:**
+
+`A8A60E938EF8C94760A2ED600ED3C9BC2D502FC039D210E6A7648342DB55BEE8`
+
+- Notification listener: PRESENT
+- APK hash calculated: PASS
+- Packaged listener declaration inspected: PASS
+- VirusTotal analysis: 0/67 security vendors flagged the file
+- Samsung installation: BLOCKED in earlier Google Play Protect attempts
+- Automatic SMS monitoring on physical Samsung device: NOT VERIFIED
+
+VirusTotal's zero-detection result does not guarantee that an APK is safe or that Google Play Protect will permit installation.
+
+## 4. Temporary APK — Samsung Installation
+
+**Filename:** `Drusti-AI-Temporary-Test.apk`
+
+**SHA-256:**
+
+`999F07A068E809328F532AF68B4FF31D3C3E9B54A416815124C24421DD6391D1`
+
+Results confirmed by developer:
+
+- Signed release build: PASS
+- APK signature verification: PASS
+- Notification listener excluded: Confirmed for temporary build
+- Samsung installation: PASS
+- Firebase sign-in: PASS
+- Home screen: PASS
+- Home navigation: PASS
+- Link tab navigation: PASS
+- Email tab navigation: PASS
+- Settings navigation: PASS
+- Automatic SMS notification monitoring: DISABLED IN THIS BUILD
+
+The temporary APK demonstrated successful installation and operation of supported non-SMS-monitoring features on a physical Samsung device.
+
+## 5. QR Feature — Samsung Physical-Device Testing
+
+**Build:** Temporary signed APK without notification-listener registration
+
+### Test A — Website QR Code
+
+Input:
+
+`https://example.com/verify`
+
+Results:
+
+- QR camera scanning: PASS
+- URL decoded successfully: PASS
+- Website URL identification: PASS
+- Decoded URL displayed: PASS
+- QR analysis result screen displayed: PASS
+
+Observed analysis output:
+
+- Risk level: Medium concern
+- Scam type: `unknown`
+- Signal: `credential_or_urgency_words`
+- Observed reasons: Displayed
+- Suggested safe actions: Displayed
+- Limitations: Displayed
+
+The user-facing result was consistent with the previously verified URL-analysis response.
+
+### Test B — Non-Web QR Code
+
+Input:
+
+`DRUSTI-AI-QR-TEST`
+
+Results:
+
+- QR content decoded: PASS
+- Non-web content identified: PASS
+- Non-web content not assessed as a website URL: PASS
+
+Observed message:
+
+"Non-web content. Not assessed as a website URL."
+
+### Test C — QR Analysis Consent
+
+- Consent checkbox available: PASS
+- Consent required before QR URL analysis: PASS
+- Analysis without checking consent: Blocked as confirmed by developer
+
+**QR acceptance conclusion:** All tracked QR camera, decoding, result-display, non-web handling and consent-enforcement tests passed on the Samsung device.
+
+This is acceptance of the QR workflow on the temporary APK, not acceptance of the full-featured SMS-monitoring release.
+
+## 6. Firebase Authentication and Navigation
+
+**Device:** Samsung Android phone  
+**Build:** Temporary signed release APK
+
+- Firebase sign-in: PASS
+- Home navigation: PASS
+- Link navigation: PASS
+- Email navigation: PASS
+- Settings navigation: PASS
+
+All five confirmed authentication/navigation checks passed.
+
+## 7. Normal User-Facing Link Analysis
+
+**Device:** Android emulator  
+**Workflow:** Normal Link tab, not developer-only API button
+
+The normal manual URL analysis result screen was displayed successfully.
+
+Observed output:
+
+- Risk level: Medium concern
+- Scam type: `unknown`
+- Signal: `credential_or_urgency_words`
+- Observed reasons: PASS
+- Detected signals: PASS
+- Suggested safe actions: PASS
+- Limitations: PASS
+
+**Normal Link result display: PASS**
+
+**Invalid URL handling (`not-a-valid-url`): NOT YET CONFIRMED**
+
+## 8. Normal Email Analysis
+
+**Device:** Android emulator  
+**Workflow:** Pasted Email analysis
+
+Observed result:
+
+- Risk level: High concern
+- Scam type: `credential_theft`
+- OTP request signal: PASS
+- Urgency pressure signal: PASS
+- URL-specific signal displayed: PASS
+- Observed reasons: PASS
+- Suggested safe actions: PASS
+- Limitations: PASS
+
+Observed signals:
+
+- `otp_request`
+- `urgency_pressure`
+- `credential_or_urgency_words`
+
+An observed reason identified an embedded link and described verification/urgency indicators in the URL.
+
+**Normal Email analysis result display: PASS**
+
+**Embedded URL-specific indicators displayed: PASS**
+
+**Direct proof of the internal URL detector function call: NOT SEPARATELY VERIFIED**
+
+**Controlled comparison with/without URL: NOT YET CONFIRMED**
+
+**Empty Email submission handling: NOT YET CONFIRMED**
+
+## 9. Safety Center and Independent Verification
+
+**Device:** Android emulator
+
+Confirmed interface elements:
+
+- Safety and Verification screen displayed: PASS
+- Independent verification guidance displayed: PASS
+- Official verification directory displayed: PASS
+- National Cyber Crime Reporting Portal entry displayed: PASS
+- RBI Complaint Management System entry displayed: PASS
+- Cybercrime reporting shortcut displayed: PASS
+- Sanchar Saathi / Chakshu entry displayed: PASS
+- 1930 helpline guidance displayed: PASS
+
+Displayed official domains included:
+
+- `cybercrime.gov.in`
+- `cms.rbi.org.in`
+- `sancharsaathi.gov.in`
+
+**External browser-opening checks for all four entries: NOT YET CONFIRMED**
+
+The directory's presence is verified, but the individual external-link actions must not be marked PASS until actually tested.
+
+## 10. Feedback / Report a Mistake
+
+Current implementation:
+
+- Feedback entry point available: PASS
+- Opens email application: PASS
+- Separate False Alarm / Missed Scam / App Problem category selector: NOT IMPLEMENTED
+
+Further confirmation required:
+
+- Prefilled email draft: NOT YET CONFIRMED
+- User-controlled Send action: NOT YET CONFIRMED
+- No automatic submission of private content: NOT YET CONFIRMED
+
+The MVP must require user approval for sending feedback. No hidden upload of raw user messages is permitted.
+
+## 11. English/Odia Language Interface
+
+**Device:** Android emulator
+
+Observed:
+
+- English interface displayed: PASS
+- Odia language option available: PASS
+- Odia option can be selected: PASS
+- Selected-language checkmark displayed: PASS
+- Full Settings screen translation: INCOMPLETE
+- Detailed Odia explanations: English fallback displayed
+- Odia-script scam analysis through frontend: NOT TESTED IN THIS SESSION
+
+The Settings screen remained largely in English after selecting Odia. The application explicitly described Odia interface headings as preliminary and backend explanations as using English fallback.
+
+**Conclusion:** Language selection works, but full Odia localization is incomplete.
+
+This does not establish whether the separate Odia risk-classification backend works.
+
+## 12. Android SMS Notification Listener
+
+**Device:** Android emulator  
+**SMS source:** Google Messages  
+**Execution date:** November 18, 2026
+
+Confirmed from `DrustiSMS` logcat:
+
+- Warning channel registered: PASS
+- Notification listener service created: PASS
+- Listener connected: PASS
+- Google Messages notification callback received: PASS
+- Ongoing notification skipped: PASS
+- Sensitive-content redaction detected: PASS
+- Protected notification safely skipped: PASS
+
+Observed log lines included:
+
+- `Listener connected`
+- `Notification received. Source=com.google.android.apps.messaging`
+- `Redaction detected=true`
+- `Skipped: Android protected sensitive notification content`
+
+Observed device behavior:
+
+- Google Messages SMS notification appeared: PASS
+- Separate Drusti AI fraud warning appeared: NOT OBSERVED
+- Tapping a Drusti AI warning: NOT TESTED
+- Readable notification text available: NO, for the redacted observations
+- End-to-end automatic SMS warning: NOT VERIFIED
+
+The listener infrastructure works, but the tested Google Messages notifications did not expose usable message text.
+
+These results must not be described as a successful automatic SMS fraud-warning demonstration.
+
+## 13. Previously Verified Backend Integration
+
+From the November 13 integration evidence:
+
+### SMS Text Analysis
+
+- Endpoint: `POST /api/analyze/text`
+- Input: Synthetic KYC/OTP scam
+- HTTP: 200
+- Risk: High
+- Scam type: `credential_theft`
+- Six-field response contract: PASS
+- Flutter parsing/display: PASS
+
+### Manual URL Analysis
+
+- Endpoint: `POST /api/analyze/url`
+- Input: `https://example.com/verify`
+- HTTP: 200
+- Risk: Medium
+- Scam type: `unknown`
+- Six-field response contract: PASS
+- Flutter parsing/display: PASS
+
+### Protected Verification
+
+- Endpoint: `GET /api/verification`
+- HTTP: 200 in previous verified testing
+
+These backend results do not replace physical-device automatic SMS-warning testing.
+
+## 14. Flutter Automated Checks
+
+**Flutter static analysis: PASS**
+
+Observed output:
+
+`No issues found! (ran in 1.2s)`
+
+Evidence:
+
+`docs/pratikshya/nov14_evidence/flutter_analyze.txt`
+
+**Flutter automated tests:** NOT YET CONFIRMED from saved November 14 evidence.
+
+The expected `flutter_test.txt` file was missing when checked.
+
+The specific file `test/day3_analysis_result_test.dart` was also reported absent at the expected path.
+
+A missing specific parser test file is not proof that existing Flutter tests fail.
+
+Run `flutter test` and record its actual result before updating this section.
+
+**Debug APK compilation:** Latest result not yet confirmed in the provided evidence.
+
+**Latest APK signing check:** Fresh log evidence pending; an earlier APK signature check passed.
+
+## 15. Google Play Protect Appeal
+
+**Execution date:** November 18, 2026
+
+- Full-featured APK SHA-256 calculated: PASS
+- Full APK contains notification listener: PASS
+- VirusTotal submission: COMPLETED
+- VirusTotal security vendor detections: 0/67
+- Google Play Protect appeal form: SUBMITTED
+- Google confirmation displayed: "Your email has been sent"
+- Appeal accepted: NOT CONFIRMED
+- Full APK installation unblocked: NOT CONFIRMED
+
+The appeal does not guarantee installation approval, nor does approval guarantee readable notification content from every messaging application.
+
+## 16. Remaining Limitations
+
+1. Full-featured APK installation previously blocked by Google Play Protect.
+2. Automatic Drusti AI SMS warning not observed in tested Google Messages notifications.
+3. Full Odia UI localization incomplete.
+4. Feedback category selector not implemented.
+5. Feedback draft/send privacy acceptance not fully confirmed.
+6. Individual Safety Center external links not fully verified.
+7. Invalid URL rejection test not fully confirmed.
+8. Direct proof of Email URL detector invocation not separately recorded.
+9. Latest Flutter automated test and release-verification logs remain to be finalized.
+
+## 17. Release Decision
+
+**Temporary listener-free APK:** Physical-device installation and tested QR/authentication/navigation flows PASS.
+
+**Full-featured APK:** NO-GO for unrestricted public distribution based on previously observed Play Protect blocking and unverified automatic SMS warning behavior.
+
+**November 14 development reporting:** Completed work can be documented and committed with clearly stated pending release issues.
+
+## 18. Security and Evidence Principles
+
+- No Firebase ID tokens in reports.
+- No signing passwords or private keystores committed.
+- No raw personal SMS or email contents stored in documentation.
+- No claim of universal SMS notification access.
+- No claim that a low risk level guarantees safety.
+- No fabricated QR scans or SMS alerts.
+- No claim of Google Play Protect approval without confirmation.

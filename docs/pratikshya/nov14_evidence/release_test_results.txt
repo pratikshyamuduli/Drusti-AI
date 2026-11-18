@@ -1,0 +1,210 @@
+
+DRUSTI AI — NOVEMBER 14 RELEASE AND FRONTEND TEST RESULTS
+Developer: Pratikshya Muduli
+Branch: app-frontend
+Historical task date: November 14, 2026
+Evidence updated through: November 18, 2026
+
+==================================================
+1. FULL-FEATURED RELEASE APK
+==================================================
+
+Package: org.drustiai.mobile
+Notification listener: PRESENT
+Signed release APK: GENERATED
+Previous APK signature verification: PASS
+Previous APK Signature Scheme v2: PASS
+Previous number of signers: 1
+
+SHA-256:
+A8A60E938EF8C94760A2ED600ED3C9BC2D502FC039D210E6A7648342DB55BEE8
+
+Google Play Protect installation:
+BLOCKED IN PREVIOUS SAMSUNG TESTS
+
+Full APK release acceptance:
+NOT VERIFIED
+
+==================================================
+2. TEMPORARY LISTENER-FREE APK
+==================================================
+
+Filename: Drusti-AI-Temporary-Test.apk
+Build: Signed release
+Notification listener: EXCLUDED
+Signature verification: PASS
+Samsung installation: PASS
+Firebase sign-in: PASS
+Home screen: PASS
+Home navigation: PASS
+Link navigation: PASS
+Email navigation: PASS
+Settings navigation: PASS
+Automatic SMS monitoring: DISABLED
+
+SHA-256:
+999F07A068E809328F532AF68B4FF31D3C3E9B54A416815124C24421DD6391D1
+
+==================================================
+3. SAMSUNG QR ACCEPTANCE
+==================================================
+
+QR camera scanning: PASS
+QR URL decoding: PASS
+Website identification: PASS
+QR URL analysis result display: PASS
+QR safe actions/reasons/limitations: PASS
+QR non-web decoding: PASS
+QR non-web handling: PASS
+QR consent enforcement: PASS
+
+Website test:
+https://example.com/verify
+
+Non-web test:
+DRUSTI-AI-QR-TEST
+
+Observed QR URL risk: Medium concern
+Observed scam type: unknown
+Observed signal: credential_or_urgency_words
+
+==================================================
+4. MANUAL LINK ANALYSIS — EMULATOR
+==================================================
+
+Normal Link analysis result displayed: PASS
+Risk: Medium concern
+Scam type: unknown
+Signal: credential_or_urgency_words
+Reasons: PASS
+Safe actions: PASS
+Limitations: PASS
+Invalid URL handling: NOT YET CONFIRMED
+
+==================================================
+5. MANUAL EMAIL ANALYSIS — EMULATOR
+==================================================
+
+Normal Email result displayed: PASS
+Risk: High concern
+Scam type: credential_theft
+OTP signal: PASS
+Urgency signal: PASS
+Embedded URL-specific signal displayed: PASS
+Observed reasons: PASS
+Safe actions: PASS
+Limitations: PASS
+
+Controlled with/without-URL comparison:
+NOT YET CONFIRMED
+
+Direct internal URL detector invocation:
+NOT SEPARATELY VERIFIED
+
+==================================================
+6. SAFETY CENTER
+==================================================
+
+Safety Center screen: PASS
+Independent verification guidance: PASS
+Official verification directory: PASS
+Cybercrime reporting information: PASS
+RBI complaint-management entry: PASS
+Sanchar Saathi entry: PASS
+1930 helpline guidance: PASS
+
+External link opening:
+NOT YET CONFIRMED
+
+==================================================
+7. FEEDBACK
+==================================================
+
+Feedback entry point: PASS
+Email application opens: PASS
+Feedback categories: NOT IMPLEMENTED
+User-controlled Send action: NOT YET CONFIRMED
+No silent content transmission: NOT YET CONFIRMED
+
+==================================================
+8. ENGLISH/ODIA
+==================================================
+
+English UI: PASS
+Odia language option: PASS
+Odia selection state: PASS
+Full Settings translation: INCOMPLETE
+Detailed Odia translation: ENGLISH FALLBACK
+Odia scam classification through frontend:
+NOT TESTED IN THIS SESSION
+
+==================================================
+9. ANDROID SMS LISTENER
+==================================================
+
+Warning channel registration: PASS
+Listener service created: PASS
+Listener connected: PASS
+Google Messages callback: PASS
+Ongoing notification filtering: PASS
+Sensitive-content redaction: PASS
+Protected-content skipping: PASS
+
+Google Messages SMS notification: PASS
+Drusti AI fraud warning: NOT OBSERVED
+Readable SMS content: UNAVAILABLE IN TESTED NOTIFICATIONS
+Automatic SMS warning: NOT VERIFIED
+
+Observed log:
+Redaction detected=true
+Skipped: Android protected sensitive notification content
+
+==================================================
+10. FLUTTER QA
+==================================================
+
+flutter analyze: PASS
+Observed output: No issues found! (ran in 1.2s)
+
+flutter test:
+NOT YET CONFIRMED FROM SAVED EVIDENCE
+
+Day 3-specific parser test file:
+ABSENT AT CHECKED PATH
+
+Fresh APK signature evidence:
+NOT YET CONFIRMED
+
+Final debug build result:
+NOT YET CONFIRMED
+
+==================================================
+11. PLAY PROTECT APPEAL
+==================================================
+
+Execution date: November 18, 2026
+VirusTotal result: 0/67 detections
+Google Play Protect appeal: SUBMITTED
+Confirmation: Your email has been sent
+Appeal approval: NOT CONFIRMED
+Full APK unblocked: NOT CONFIRMED
+
+==================================================
+12. RELEASE DECISION
+==================================================
+
+Temporary APK:
+INSTALLATION AND TESTED QR/AUTH/NAVIGATION PASS
+
+Full-featured APK:
+NO-GO FOR UNRESTRICTED DISTRIBUTION
+
+Automatic SMS monitoring:
+NOT VERIFIED END TO END
+
+QR acceptance:
+PASS ON TEMPORARY SAMSUNG BUILD
+
+==================================================
+END OF REPORT
+==================================================
