@@ -1,0 +1,25 @@
+id,channel,language,text,label,theme,source_id,template_group,review_status
+H001,sms,or,"ଦୟାକରି ଏବେ OTP ପଠାନ୍ତୁ ।",suspected_scam,otp_request,S4,nov16_otp_B,pending
+H002,email,or,"KYC ତୁରନ୍ତ କରନ୍ତୁ । ଆପଣଙ୍କ ଖାତା ବନ୍ଦ ହେବ ।",suspected_scam,kyc_threat,S4,nov16_kyc_B,pending
+H003,sms,or,"ତୁରନ୍ତ ଟଙ୍କା ଦିଅନ୍ତୁ । ବିଦ୍ୟୁତ ସଂଯୋଗ କଟିଯିବ ।",suspected_scam,electricity_payment,S4,nov16_electricity_B,pending
+H004,email,or,"ନୂଆ ଚାକିରି ପାଇଁ ଫି ଦିଅନ୍ତୁ ।",suspected_scam,job_fee,S4,nov16_job_B,pending
+H005,sms,or,"ପୁରସ୍କାର ପାଇବା ପାଇଁ ଶୁଳ୍କ ଦିଅନ୍ତୁ ।",suspected_scam,prize_fee,S4,nov16_prize_B,pending
+H006,sms,or,"ପାର୍ସଲ ମିଳିବା ପୂର୍ବରୁ ଫି ଦିଅନ୍ତୁ ।",suspected_scam,courier_fee,S4,nov16_courier_B,pending
+H007,sms,or,"ଡିଜିଟାଲ ଗିରଫ ହୋଇଛି । ଏବେ ଟଙ୍କା ଦିଅନ୍ତୁ ।",suspected_scam,digital_arrest,S4,nov16_arrest_B,pending
+H008,email,or,"ଆପଣଙ୍କ ଖାତା ବନ୍ଦ ହେବ । ଆଜି OTP ପଠାନ୍ତୁ ।",suspected_scam,account_otp,S4,nov16_account_B,pending
+H009,sms,or,"OTP କାହାକୁ ପଠାନ୍ତୁ ନାହିଁ ।",ordinary,otp_safety,S4,nov16_safety_B,pending
+H010,sms,or,"ବିଦ୍ୟୁତ ରକ୍ଷଣାବେକ୍ଷଣ ପାଇଁ ଆସନ୍ତାକାଲି ସୂଚନା ଦିଆଯିବ ।",ordinary,maintenance,S4,nov16_maintenance_B,pending
+H011,email,or,"ଆପଣଙ୍କ ଆବେଦନ ଗ୍ରହଣ କରାଯାଇଛି ।",ordinary,application_receipt,S4,nov16_receipt_B,pending
+H012,sms,or,"ଚାକିରି ସାକ୍ଷାତକାର ସୋମବାର ହେବ ।",ordinary,job_notice,S4,nov16_job_notice_B,pending
+H013,sms,or,"ଆପଣଙ୍କ ପାର୍ସଲ ଆଜି ପହଞ୍ଚିବ ।",ordinary,courier_notice,S4,nov16_parcel_notice_B,pending
+H014,email,or,"ଆସନ୍ତା ସପ୍ତାହରେ ପରୀକ୍ଷା ହେବ ।",ordinary,exam_notice,S4,nov16_exam_B,pending
+H015,sms,or,"ବିଦ୍ୟୁତ ସଂଯୋଗ କଟିଯିବ । ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ ।",ordinary,payment_safety,S4,nov16_payment_safety_B,pending
+H016,sms,or,"ଆଜି ଆମ ସଭାରେ ଯୋଗ ଦିଅନ୍ତୁ ।",ordinary,meeting_notice,S4,nov16_meeting_B,pending
+H017,sms,or,"ଖାତା ସମ୍ପର୍କରେ ଏକ ନୂଆ ସୂଚନା ଅଛି ।",ambiguous,account_info,S4,nov16_account_info_B,pending
+H018,email,or,"KYC ସମ୍ପର୍କରେ ଦୟାକରି ସୂଚନା ପଢନ୍ତୁ ।",ambiguous,kyc_info,S4,nov16_kyc_info_B,pending
+H019,sms,or,"ଆଜି ଏକ ଜରୁରୀ ଖବର ଅଛି ।",ambiguous,urgency,S4,nov16_urgency_B,pending
+H020,sms,or,"ପାର୍ସଲ ବିଷୟରେ ଯୋଗାଯୋଗ କରନ୍ତୁ ।",ambiguous,parcel_contact,S4,nov16_parcel_contact_B,pending
+H021,email,or,"ପେମେଣ୍ଟ ସମ୍ପର୍କରେ ଏକ ସୂଚନା ଅଛି ।",ambiguous,payment_info,S4,nov16_payment_info_B,pending
+H022,sms,or,"ପୁରସ୍କାର ସମ୍ପର୍କରେ ଖବର ମିଳିଛି ।",ambiguous,prize_info,S4,nov16_prize_info_B,pending
+H023,email,or,"ଆଜି ଉତ୍ତର ଦେବା ପାଇଁ ଅନୁରୋଧ ।",ambiguous,response_request,S4,nov16_response_B,pending
+H024,sms,or,"ଏକ ନୂଆ ଯୋଜନା ସମ୍ପର୍କରେ ସୂଚନା ଅଛି ।",ambiguous,general_notice,S4,nov16_general_B,pending

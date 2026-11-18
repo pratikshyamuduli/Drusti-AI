@@ -1,52 +1,138 @@
 
-"""
-Drusti AI — Conservative Odia Scam Indicators
-November 15, 2026
-Developer: Shakti Saranjana Pradhan
+"""Drusti AI — Conservative Odia Scam Indicators.
 
-Prototype only. Requires language review and
-Srusti's integration approval.
+November 16, 2026
+Owner: Shakti | Branch: ai-sh
 
-Does not modify the English SMS model.
+Rule-based prototype requiring fluent-Odia review and
+Srusti's approval before backend integration.
+
+Never treat a missing warning as proof of safety.
 """
 
 import re
 
 
 LIMITATIONS = (
-    "Limited Odia-script heuristic assessment using "
-    "synthetic examples. Not validated on real-world "
-    "Odia fraud data. A warning is not proof of fraud; "
-    "an unflagged message is not proof of safety."
+    "Limited rule-based assessment of selected Odia-script "
+    "patterns. Tested on synthetic examples only; not "
+    "validated for real-world Odia fraud detection. "
+    "An unflagged message is not proof of safety."
 )
 
-SAFE_ACTIONS = [
-    "Do not share OTPs, PINs or passwords.",
-    "Verify claims using independently located official channels.",
-    "Avoid paying through unverified instructions.",
-]
+GENERAL_ACTION = (
+    "Verify claims through independently located official channels."
+)
+
+SIGNAL_DETAILS = {
+    "odia_otp_disclosure_request": (
+        "The message appears to request disclosure of an OTP or PIN.",
+        "credential_theft",
+        "Do not share OTPs, PINs or passwords.",
+    ),
+    "odia_account_threat": (
+        "The message combines account restriction language "
+        "with urgency.",
+        "bank_impersonation",
+        "Check your account using the official bank app or website.",
+    ),
+    "odia_threat_payment": (
+        "The message combines a threatening claim "
+        "with a payment demand.",
+        "possible_payment_scam",
+        "Do not pay solely because of a threatening message.",
+    ),
+    "odia_job_advance_fee": (
+        "The message links a job opportunity with an upfront fee.",
+        "job_scam",
+        "Verify the employer independently before paying any fee.",
+    ),
+    "odia_prize_fee": (
+        "The message links a prize claim with an upfront fee.",
+        "prize_scam",
+        "Do not pay a fee to claim an unverified prize.",
+    ),
+    "odia_courier_fee": (
+        "The message links a parcel claim with a payment demand.",
+        "courier_impersonation",
+        "Check the shipment through the official courier website.",
+    ),
+    "odia_digital_arrest_payment": (
+        "The message combines a digital-arrest claim "
+        "with a payment demand.",
+        "possible_digital_arrest_scam",
+        "Do not transfer money in response to a digital-arrest threat.",
+    ),
+}
 
 
-def _result(risk, scam_type="unknown",
-            signals=None, reasons=None):
-    """Build the existing six-field response shape."""
+def _has_any(text, terms):
+    return any(term in text for term in terms)
+
+
+def _result(risk, signals=None):
+    signals = list(signals or [])
+    reasons = []
+    safe_actions = []
+    scam_type = "unknown"
+
+    for signal in signals:
+        reason, category, action = SIGNAL_DETAILS[signal]
+        reasons.append(reason)
+
+        if scam_type == "unknown":
+            scam_type = category
+
+        if action not in safe_actions:
+            safe_actions.append(action)
+
+    if GENERAL_ACTION not in safe_actions:
+        safe_actions.append(GENERAL_ACTION)
+
+    if not signals:
+        reasons = [
+            "No supported high-confidence Odia warning pattern was "
+            "identified. This does not establish that the message is safe."
+        ]
+
     return {
         "risk_level": risk,
         "scam_type": scam_type,
-        "signals": signals if signals is not None else [],
-        "reasons": reasons if reasons is not None else [],
-        "safe_actions": list(SAFE_ACTIONS),
+        "signals": signals,
+        "reasons": reasons,
+        "safe_actions": safe_actions,
         "limitations": LIMITATIONS,
     }
 
 
-def _has_any(text, terms):
-    """Return True when any listed phrase appears."""
-    return any(term in text for term in terms)
+def _request_without_prohibition(message, credential=False):
+    """Detect an explicit request, not a simple safety instruction."""
+    parts = re.split(r"[।.!?\n]+", message)
+
+    for part in parts:
+        if not part.strip():
+            continue
+
+        if credential and not _has_any(
+            part.lower(), ("otp", "pin", "ଓଟିପି")
+        ):
+            continue
+
+        if not _has_any(
+            part, ("ପଠାନ୍ତୁ", "ଦିଅନ୍ତୁ", "କୁହନ୍ତୁ")
+        ):
+            continue
+
+        if _has_any(part, ("ନାହିଁ", "ନକରନ୍ତୁ", "ମନା")):
+            continue
+
+        return True
+
+    return False
 
 
 def analyze_odia(text, source="sms"):
-    """Assess selected explicit Odia-script warning patterns."""
+    """Return the existing six-field analysis contract."""
 
     if source not in ("sms", "email"):
         raise ValueError("source must be sms or email")
@@ -60,128 +146,80 @@ def analyze_odia(text, source="sms"):
     message = " ".join(text.split())
 
     if not message:
-        return _result(
-            "unable_to_assess",
-            reasons=["The message is empty."],
-        )
+        result = _result("unable_to_assess")
+        result["reasons"] = ["The message is empty."]
+        return result
 
     if not re.search(r"[\u0B00-\u0B7F]", message):
-        return _result(
-            "unable_to_assess",
-            reasons=[
-                "No Odia-script content detected. "
-                "This module cannot assess the message."
-            ],
-        )
+        result = _result("unable_to_assess")
+        result["reasons"] = [
+            "No Odia-script content detected by this module."
+        ]
+        return result
 
     signals = []
-    reasons = []
-    scam_type = "unknown"
 
-    def add_signal(signal, reason, category):
-        nonlocal scam_type
+    def add(signal):
         if signal not in signals:
             signals.append(signal)
-            reasons.append(reason)
-        if scam_type == "unknown":
-            scam_type = category
 
-    otp = _has_any(
-        message.lower(), ("otp", "pin", "ଓଟିପି")
-    )
-
-    disclosure = _has_any(
-        message,
-        ("ପଠାନ୍ତୁ", "ଦିଅନ୍ତୁ", "କୁହନ୍ତୁ"),
-    )
-
-    prohibition = _has_any(
-        message,
-        ("ନାହିଁ", "କରନ୍ତୁ ନାହିଁ"),
-    )
+    lower_message = message.lower()
 
     threat = _has_any(
-        message,
-        ("ବନ୍ଦ ହେବ", "କଟିଯିବ", "ଗିରଫ"),
+        message, ("ବନ୍ଦ ହେବ", "କଟିଯିବ", "ଗିରଫ")
     )
 
     urgency = _has_any(
-        message,
-        ("ତୁରନ୍ତ", "ଏବେ", "ଆଜି"),
-    )
-
-    payment = _has_any(
-        message,
-        ("ଟଙ୍କା ଦିଅନ୍ତୁ", "ଫି ଦିଅନ୍ତୁ",
-         "ଶୁଳ୍କ ଦିଅନ୍ତୁ"),
+        message, ("ତୁରନ୍ତ", "ଏବେ", "ଆଜି")
     )
 
     account = _has_any(
-        message,
-        ("ଖାତା", "KYC", "kyc"),
+        lower_message, ("ଖାତା", "kyc")
     )
 
-    if otp and disclosure and not prohibition:
-        add_signal(
-            "odia_otp_disclosure_request",
-            "The Odia message appears to request "
-            "disclosure of an OTP or PIN.",
-            "credential_theft",
-        )
+    payment_phrases = (
+        "ଟଙ୍କା ଦିଅନ୍ତୁ",
+        "ଫି ଦିଅନ୍ତୁ",
+        "ଶୁଳ୍କ ଦିଅନ୍ତୁ",
+    )
+
+    payment_prohibitions = (
+        "ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ",
+        "ଫି ଦିଅନ୍ତୁ ନାହିଁ",
+        "ଶୁଳ୍କ ଦିଅନ୍ତୁ ନାହିଁ",
+    )
+
+    payment = (
+        _has_any(message, payment_phrases)
+        and not _has_any(message, payment_prohibitions)
+    )
+
+    otp_request = _request_without_prohibition(
+        message, credential=True
+    )
+
+    if otp_request:
+        add("odia_otp_disclosure_request")
 
     if account and threat and urgency:
-        add_signal(
-            "odia_account_threat",
-            "The message combines account restriction "
-            "language with urgency.",
-            "bank_impersonation",
-        )
+        add("odia_account_threat")
+
+    if "ଡିଜିଟାଲ" in message and "ଗିରଫ" in message and payment:
+        add("odia_digital_arrest_payment")
 
     if threat and payment:
-        add_signal(
-            "odia_threat_payment",
-            "The message combines a threatening "
-            "claim with a payment demand.",
-            "possible_payment_scam",
-        )
+        add("odia_threat_payment")
 
     if "ଚାକିରି" in message and payment:
-        add_signal(
-            "odia_job_advance_fee",
-            "The message links a job offer "
-            "with an upfront payment.",
-            "job_scam",
-        )
+        add("odia_job_advance_fee")
 
     if "ପୁରସ୍କାର" in message and payment:
-        add_signal(
-            "odia_prize_fee",
-            "The message links a prize claim "
-            "with an upfront payment.",
-            "prize_scam",
-        )
+        add("odia_prize_fee")
 
     if "ପାର୍ସଲ" in message and payment:
-        add_signal(
-            "odia_courier_fee",
-            "The message links a parcel "
-            "with a payment demand.",
-            "courier_impersonation",
-        )
+        add("odia_courier_fee")
 
     if signals:
-        return _result(
-            "high",
-            scam_type=scam_type,
-            signals=signals,
-            reasons=reasons,
-        )
+        return _result("high", signals)
 
-    return _result(
-        "unable_to_assess",
-        reasons=[
-            "No supported high-confidence Odia scam "
-            "pattern was identified. This does not "
-            "mean the message is safe."
-        ],
-    )
+    return _result("unable_to_assess")
