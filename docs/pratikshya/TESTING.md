@@ -866,3 +866,135 @@ The appeal does not guarantee installation approval, nor does approval guarantee
 - No claim that a low risk level guarantees safety.
 - No fabricated QR scans or SMS alerts.
 - No claim of Google Play Protect approval without confirmation.
+
+
+---
+
+
+---
+
+# November 16 Frontend Acceptance Testing — Final Results
+
+**Developer:** Pratikshya Muduli  
+**Branch:** `app-frontend`  
+**Development date:** November 16, 2026  
+**Final Android verification:** November 19, 2026  
+**Platform:** Android, Drusti AI Flutter application  
+**Evidence:** Manual Android testing and application screenshots
+
+## 1. Temporary Domain Matching — A01–A12
+
+| ID | Test | Result |
+|---|---|---|
+| A01 | Domain matching screen opens | PASS |
+| A02 | Consent initially OFF | PASS |
+| A03 | No hostname history without consent | PASS |
+| A04 | Enabling consent starts with empty history | PASS |
+| A05 | Manual URL hostname recorded | PASS |
+| A06 | Same hostname from QR matches manual source | PASS |
+| A07 | Different QR hostname remains separate | PASS |
+| A08 | Clear matching history works | PASS |
+| A09 | Opt-out clears matching history | PASS |
+| A10 | No hostname recording after opt-out | PASS |
+| A11 | Non-web QR content is not recorded | PASS |
+| A12 | Six-field analysis response preserved | PASS |
+
+**Summary:**
+
+- Tests executed: 12
+- Passed: 12
+- Failed: 0
+- Pass rate: 100%
+
+These are reported manual acceptance-test results, not automated unit-test counts.
+
+### Observed Matching Evidence
+
+Same-hostname test:
+
+- Hostname: `example.com`
+- Observed sources: `manual, qr`
+- Result: PASS
+
+Different-hostname test:
+
+- Hostname: `example.org`
+- Observed source: `qr`
+- `example.com` and `example.org` remained separate.
+- Result: PASS
+
+Consent, history-clearing, opt-out and non-web QR tests were also reported as PASS.
+
+## 2. Odia Analysis Result Testing
+
+### Suspicious Synthetic Odia Email
+
+- Input: Synthetic Odia-script message containing a KYC-related URL
+- Observed risk: `medium`
+- Observed scam type: `unknown`
+- Observed signal: `credential_or_urgency_words`
+- Reasons displayed: PASS
+- Safe actions displayed: PASS
+- Limitations displayed: PASS
+- Result rendering: PASS
+
+The medium concern was associated with structural URL warning indicators. No high-confidence Odia warning pattern was reported.
+
+### Harmless Synthetic Odia Email
+
+- Input: Synthetic school cultural-programme announcement
+- Observed risk: `unable_to_assess`
+- Observed scam type: `unknown`
+- Unsupported high-risk warning: Not observed
+- Conservative explanation displayed: PASS
+- Safe actions displayed: PASS
+- Limitations displayed: PASS
+- Result rendering: PASS
+
+**Conclusion:** Both tested messages produced conservative analysis result screens. The harmless message was not incorrectly marked high-risk.
+
+These synthetic messages require Shakti's approval before being described as Shakti-reviewed fixtures.
+
+## 3. Six-Field Response Contract
+
+The frontend continues to use the required analysis response fields:
+
+1. `risk_level`
+2. `scam_type`
+3. `signals`
+4. `reasons`
+5. `safe_actions`
+6. `limitations`
+
+**A12 result:** PASS, as reported in the Android acceptance testing.
+
+## 4. Feedback Functionality
+
+The updated feedback screen provides:
+
+- Four user-selectable feedback categories
+- Optional details field
+- Explicit confirmation checkbox
+- Email draft preparation
+- User-controlled recipient selection and sending
+- No automatic attachment of analyzed content
+
+The implementation was reviewed. Independent confirmation of successful email-app opening after the latest RadioGroup update is not included in the supplied test evidence.
+
+## 5. Known Limitations
+
+1. Hostname matching is temporary, consent-based and in-memory.
+2. Full URLs and raw messages are not stored in matching history.
+3. Persistent cryptographic fingerprint storage is not implemented.
+4. Matching hostnames do not prove a common fraud campaign.
+5. Full Odia translation and real-world detection accuracy are not established.
+6. Automatic SMS fraud-warning functionality remains unverified.
+7. The full-featured APK's earlier Play Protect installation restriction remains a separate release issue.
+
+## 6. Final Result
+
+**Domain matching: 12/12 PASS, 0 FAIL.**
+
+**Odia suspicious and harmless example result flows: Observed successfully.**
+
+The tested frontend behavior supports the temporary consent-based matching prototype and conservative Odia analysis display. It does not establish the deferred production features listed above.

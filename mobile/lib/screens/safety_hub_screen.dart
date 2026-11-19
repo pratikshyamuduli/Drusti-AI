@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'feedback_screen.dart';
+
 import '../services/drusti_api_service.dart';
 
 class SafetyHubScreen extends StatefulWidget {
@@ -45,34 +47,6 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
     } catch (_) {
       if (mounted) {
         _showMessage('Could not open the official website.');
-      }
-    }
-  }
-
-  Future<void> _composeFeedback() async {
-    // No support email is invented.
-    // The user must choose a recipient and approve sending.
-    const subject = 'Drusti AI - Feedback';
-    const body =
-        'Feedback category: \n'
-        'Incorrect detection / Missed scam / App problem / Suggestion\n\n'
-        'My feedback:\n\n'
-        'Please remove any private information before sending.';
-
-    final uri = Uri(
-      scheme: 'mailto',
-      queryParameters: {'subject': subject, 'body': body},
-    );
-
-    try {
-      final opened = await launchUrl(uri);
-
-      if (!opened && mounted) {
-        _showMessage('No email app is available.');
-      }
-    } catch (_) {
-      if (mounted) {
-        _showMessage('Could not open an email app.');
       }
     }
   }
@@ -199,11 +173,19 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
               'No message content is automatically attached.',
             ),
             const SizedBox(height: 10),
+
             OutlinedButton.icon(
-              onPressed: _composeFeedback,
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const FeedbackScreen(),
+                  ),
+                );
+              },
               icon: const Icon(Icons.feedback_outlined),
-              label: const Text('Prepare feedback email'),
+              label: const Text('Report a mistake or send feedback'),
             ),
+
             _sectionTitle('Help and user guide'),
             const Card(
               child: Padding(

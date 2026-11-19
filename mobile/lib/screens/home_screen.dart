@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../services/drusti_api_service.dart';
+import '../services/domain_match_session.dart';
 import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
 import 'analysis_result_screen.dart';
@@ -265,12 +266,18 @@ class _LinkTabState extends State<_LinkTab> {
 
       if (!mounted) return;
 
+      final matchMessage = DomainMatchSession.instance.recordSuccessfulUrl(
+        url: value,
+        source: 'manual',
+      );
+
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => AnalysisResultScreen(
             result: result,
             sourceLabel: 'Manual URL check',
             isOdia: widget.isOdia,
+            domainMatchMessage: matchMessage,
           ),
         ),
       );
@@ -441,12 +448,18 @@ class _QrTabState extends State<_QrTab> {
 
       if (!mounted) return;
 
+      final matchMessage = DomainMatchSession.instance.recordSuccessfulUrl(
+        url: _payload!,
+        source: 'qr',
+      );
+
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => AnalysisResultScreen(
             result: result,
             sourceLabel: 'QR URL check',
             isOdia: widget.isOdia,
+            domainMatchMessage: matchMessage,
           ),
         ),
       );
@@ -1017,6 +1030,9 @@ class _SettingsTab extends StatelessWidget {
   Future<void> _signOut(BuildContext context) async {
     try {
       await GoogleAuthService.instance.signOut();
+      // Erase temporary history and revoke matching
+      // consent after a successful sign-out.
+      DomainMatchSession.instance.setConsent(false);
     } catch (_) {
       if (!context.mounted) return;
 
@@ -1093,14 +1109,16 @@ class _SettingsTab extends StatelessWidget {
             );
           },
           icon: const Icon(Icons.history_outlined),
-          label: const Text('Domain matching preview'),
+          label: const Text('Temporary domain matching'),
         ),
 
         const SizedBox(height: 8),
 
         const Text(
-          'Prototype only: uses synthetic in-memory examples. '
-          'No real scan history or fingerprints are saved.',
+          'Optional exact-host matching between successful '
+          'manual URL and QR URL checks. Consent is required. '
+          'Only temporary in-memory hostnames are retained. '
+          'No SMS matching or secure fingerprints are implemented.',
         ),
 
         const SizedBox(height: 12),

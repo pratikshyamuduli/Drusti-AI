@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'safety_hub_screen.dart';
+
 import '../services/drusti_api_service.dart';
 
 class AnalysisResultScreen extends StatelessWidget {
@@ -8,11 +10,13 @@ class AnalysisResultScreen extends StatelessWidget {
     required this.result,
     required this.sourceLabel,
     required this.isOdia,
+    this.domainMatchMessage,
   });
 
   final DrustiAnalysisResult result;
   final String sourceLabel;
   final bool isOdia;
+  final String? domainMatchMessage;
 
   String _label(String english, String odia) {
     return isOdia ? odia : english;
@@ -106,6 +110,33 @@ class AnalysisResultScreen extends StatelessWidget {
               _label('Observed reasons', 'ଚିହ୍ନଟ ହୋଇଥିବା କାରଣ'),
               result.reasons,
             ),
+
+            if (domainMatchMessage != null) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Optional local domain matching',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(domainMatchMessage!),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'This is an exact-host observation '
+                        'from consented local checks, '
+                        'not proof of fraud.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+
             section(
               _label('Detected signals', 'ଚିହ୍ନଟ ସଙ୍କେତ'),
               result.signals,
@@ -141,6 +172,19 @@ class AnalysisResultScreen extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Done'),
             ),
+
+            OutlinedButton.icon(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SafetyHubScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.verified_user_outlined),
+              label: const Text('Verify through official sources'),
+            ),
+            const SizedBox(height: 12),
           ],
         ),
       ),

@@ -635,3 +635,108 @@ The full-featured Android APK installation blocker and automatic SMS warning lim
 The video storyboard and final PPT preparation were intentionally deferred until after November 18 tasks.
 
 The completed November 15 code and documentation are ready for GitHub review and commit.
+
+---
+
+
+---
+
+# Drusti AI — November 16 Development Progress Report
+
+**Date:** November 16, 2026  
+**Name:** Pratikshya Muduli  
+**Role:** Team Lead, Flutter Frontend and Android Integration  
+**GitHub Branch:** `app-frontend`
+
+## 1. Development Objectives
+
+The November 16 work focused on extending the consent-based domain-matching prototype, integrating manual URL and QR hostname observations, reviewing Odia analysis result handling, improving voluntary feedback and validating frontend privacy controls.
+
+## 2. Completed Work
+
+### A. Consent-Based Domain Matching
+
+1. Extended the earlier domain-history UI prototype to support actual hostnames from successful user-initiated manual URL and QR URL analyses.
+2. Implemented exact-hostname matching between supported input sources.
+3. Maintained explicit consent, disabled by default.
+4. Prevented hostname history collection without consent.
+5. Supported clearing temporary matching history.
+6. Cleared matching history when consent was disabled.
+7. Excluded non-web QR content from hostname history.
+8. Displayed matching information conservatively without claiming confirmed scam-campaign relationships.
+
+The matching history remains temporary and in-memory. No persistent HMAC-SHA-256 fingerprint database was implemented.
+
+### B. Odia Analysis Result Integration
+
+1. Verified that the Flutter result screen renders Odia section headings.
+2. Tested a synthetic suspicious Odia-script email containing a URL.
+3. Observed a medium-concern result with URL-related warning indicators.
+4. Tested a harmless synthetic Odia-script school announcement.
+5. Observed an `unable_to_assess` result without an unsupported high-risk warning.
+6. Confirmed that reasons, signals, safe actions and limitations were displayed.
+
+The Odia analysis remains conservative and rule-based. Full Odia translation of detailed explanations is not implemented.
+
+### C. Voluntary Feedback Improvements
+
+1. Added structured feedback categories:
+   - Incorrect detection
+   - Missed scam
+   - App problem
+   - Suggestion
+2. Included an optional details field with a 500-character limit.
+3. Required explicit confirmation before preparing an email draft.
+4. Implemented user-initiated email draft preparation.
+5. Kept recipient selection and final sending under user control.
+6. Avoided automatically attaching analyzed messages, scanned URLs or private content.
+
+The feedback feature does not automatically submit data to the backend.
+
+## 3. Testing Summary
+
+The A01–A12 temporary domain-matching acceptance tests were completed and reported as follows:
+
+- Total tests: 12
+- Passed: 12
+- Failed: 0
+
+Coverage included consent handling, manual URL recording, QR hostname matching, different-hostname separation, history clearing, opt-out, non-web QR handling and six-field API response compatibility.
+
+Additional Android result-flow observations:
+
+- Suspicious Odia-script email with embedded URL: Medium concern
+- Harmless Odia-script email: Unable to assess
+- Unsupported high-risk warning for harmless message: Not observed
+
+The detailed A01–A12 matrix is recorded in `TESTING.md`.
+
+Testing was completed during subsequent Android verification on November 19, 2026, rather than being represented as exclusively executed on November 16.
+
+## 4. Security and Privacy
+
+1. Domain matching requires explicit user consent.
+2. Consent is OFF by default.
+3. History contains normalized hostnames and source labels, not complete messages or URLs.
+4. History remains in application memory.
+5. Clear-history and opt-out controls remove the temporary records.
+6. QR destinations are not automatically opened.
+7. Feedback is prepared as an email draft rather than automatically transmitted.
+8. Firebase ID tokens and private credentials are not included in test documentation.
+
+## 5. Limitations and Deferred Work
+
+1. Persistent HMAC-SHA-256 scam fingerprint storage is not implemented.
+2. Exact-hostname matching is only an observed correlation, not proof of a shared fraud campaign.
+3. Automatic SMS notification fraud warnings remain unverified end to end.
+4. Full-featured APK installation was previously blocked by Google Play Protect.
+5. Complete Odia localization and real-world Odia fraud-detection validation remain incomplete.
+6. Final presentation and demo preparation remain separate tasks.
+
+## 6. Conclusion
+
+November 16 frontend development extended Drusti AI's consent-based domain matching, integrated conservative Odia analysis result handling and improved user-controlled feedback.
+
+The subsequent Android acceptance results reported 12/12 passing A01–A12 cases. The implementation preserves privacy boundaries and documents unfinished persistent fingerprinting, notification monitoring and localization capabilities.
+
+**November 16 development and reported acceptance testing: COMPLETED.**
