@@ -165,3 +165,42 @@ were not accessible for verification.
 
 The final hackathon demo will use the temporary
 APK without the SMS notification listener.
+
+## Odia Integration Verification
+
+Date: 19 November 2026
+
+Command: python -m pytest tests/test_odia_integration.py -v
+
+Working directory: backend/
+
+Result: 6 passed in 8.14s
+
+All six Odia integration checks passed:
+- Odia OTP SMS detection
+- Harmless Odia SMS handling
+- Odia email detection
+- English OTP detection
+- Authentication requirement
+- Odia message with embedded URL
+
+Status: Passed
+
+## Verification Directory — Source and Provenance Review
+
+| Official service | Official source | Last checked |
+|---|---|---|
+| National Cyber Crime Reporting Portal | https://cybercrime.gov.in/ | 13 November 2026 |
+| RBI Complaint Management System | https://cms.rbi.org.in/ | 13 November 2026 |
+
+Both entries link directly to their respective official portals. The directory provides independent verification and reporting destinations.
+
+## Privacy and Logging Review
+
+- Backend detector adapter documentation states that raw messages and tokens are not logged.
+- Reviewed application code showed no application-level logging of raw message contents.
+- Message content is not copied into the detector result.
+- Request-size limits and authentication protections are implemented.
+- Render/platform-level log retention and production data-retention behaviour have not been independently confirmed.
+
+**Status:** Application-level privacy review completed; infrastructure-level retention confirmation remains outside the verified evidence.
