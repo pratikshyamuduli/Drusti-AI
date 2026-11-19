@@ -998,3 +998,81 @@ The implementation was reviewed. Independent confirmation of successful email-ap
 **Odia suspicious and harmless example result flows: Observed successfully.**
 
 The tested frontend behavior supports the temporary consent-based matching prototype and conservative Odia analysis display. It does not establish the deferred production features listed above.
+
+---
+
+# November 17, 2026 — Frontend Acceptance Test Results
+
+**Developer:** Pratikshya Muduli  
+**Branch:** `app-frontend`  
+**Platform:** Flutter Android application  
+**Test date:** November 17, 2026
+
+## 1. Acceptance Test Matrix
+
+| Test ID | Test Description | Result |
+|---|---|---|
+| N17-01 | Five-tab navigation | PASS |
+| N17-02 | Firebase sign-out and verified sign-in | PASS |
+| N17-03 | Automatic SMS notification warning | BLOCKED / NOT VERIFIED |
+| N17-04 | Protected backend verification | PASS |
+| N17-05 | Authenticated URL API | PASS |
+| N17-06 | Authenticated SMS analysis API | PASS |
+| N17-07 | Test description not recorded | PASS |
+| N17-08 | Manual URL consent and analysis | PASS |
+| N17-09 | Invalid URL rejected safely | PASS |
+| N17-10 | QR URL scan and analysis | PASS |
+| N17-11 | Non-web QR handled safely | PASS |
+| N17-12 | Temporary matching and opt-out regression | PASS |
+| N17-13 | Suspicious email with consent | PASS |
+| N17-14 | Harmless English email | PASS |
+| N17-15 | Odia suspicious and harmless result flow | PASS |
+| N17-16 | Feedback category, confirmation and draft | PASS |
+| N17-17 | Official verification and reporting links | PASS |
+| N17-18 | Offline API failure and recovery | PASS |
+| N17-19 | QR cancellation | PASS |
+| N17-20 | Sign-out clears temporary matching state | PASS |
+| N17-21 | Larger-text accessibility smoke test | PASS |
+
+## 2. Test Summary
+
+| Result | Count |
+|---|---:|
+| PASS | 20 |
+| BLOCKED / NOT VERIFIED | 1 |
+| FAIL | 0 |
+| Total | 21 |
+
+**Reported passing rate:** 20/20 completed tests.
+
+N17-03 is excluded from the completed-test denominator because it remains blocked / not verified.
+
+## 3. Important Test Notes
+
+### N17-03 — Automatic SMS Notification Warning
+
+**Result: BLOCKED / NOT VERIFIED**
+
+The automatic SMS warning was not established as a successful end-to-end feature. Manual SMS analysis API success does not demonstrate that an incoming Android notification can be read, analyzed and followed by a separate Drusti AI warning.
+
+### N17-07
+
+The test ID was reported as PASS, but its test description was not included in the supplied results. The description should be added when confirmed.
+
+### N17-16 — Feedback
+
+The reported PASS covers feedback category selection, confirmation and draft preparation.
+
+The later changes involving recipient handling, email formatting and up to five image attachments require separate verification. They must not be inferred from this test result.
+
+### N17-18 — Offline API Failure and Recovery
+
+The offline API failure and recovery test was reported as PASS.
+
+A later screenshot showed the session-verification error instead of the intended network-specific message. The proposed error-message correction must be retested before marking that correction as verified.
+
+## 4. Final Acceptance Conclusion
+
+Twenty November 17 frontend acceptance tests were reported as passed. Automatic SMS notification warning remains blocked / not verified.
+
+These results represent the reported acceptance checks and do not establish universal Android notification access, successful automatic SMS warnings or production readiness of the full-featured APK.

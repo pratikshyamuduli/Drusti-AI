@@ -740,3 +740,73 @@ November 16 frontend development extended Drusti AI's consent-based domain match
 The subsequent Android acceptance results reported 12/12 passing A01–A12 cases. The implementation preserves privacy boundaries and documents unfinished persistent fingerprinting, notification monitoring and localization capabilities.
 
 **November 16 development and reported acceptance testing: COMPLETED.**
+
+---
+
+# November 17, 2026 — Frontend Development and Acceptance Report
+
+**Date:** November 17, 2026  
+**Name:** Pratikshya Muduli  
+**Role:** Team Lead — Flutter Frontend and Android Integration  
+**GitHub Branch:** `app-frontend`  
+**Project:** Drusti AI
+
+## 1. Development Objectives
+
+Complete the assigned Flutter frontend acceptance tests, verify authenticated analysis workflows, review user-facing safety and feedback features, and document remaining Android notification limitations.
+
+## 2. Completed Work
+
+The following frontend workflows were tested:
+
+1. Five-tab application navigation.
+2. Firebase sign-out and verified sign-in.
+3. Protected backend verification.
+4. Authenticated URL and SMS analysis APIs.
+5. Manual URL consent, analysis and invalid URL handling.
+6. QR URL scanning, non-web QR handling and cancellation.
+7. Temporary domain matching, consent, opt-out and history clearing.
+8. Suspicious and harmless English email analysis.
+9. Suspicious and harmless Odia result flows.
+10. Feedback categories, confirmation and feedback draft preparation.
+11. Official verification and reporting links.
+12. Offline API failure and recovery.
+13. Temporary matching state clearing after sign-out.
+14. Larger-text accessibility smoke testing.
+
+## 3. November 17 Test Summary
+
+- Total test IDs: 21
+- Passed: 20
+- Blocked / Not Verified: 1
+
+The detailed test matrix is recorded in `docs/pratikshya/TESTING.md`.
+
+## 4. Android Notification Limitation
+
+**N17-03 — Automatic SMS notification warning: BLOCKED / NOT VERIFIED**
+
+Automatic SMS warning functionality remains unverified. The successful manual SMS analysis API and Android notification-listener infrastructure must not be treated as proof of successful automatic notification-based fraud warnings.
+
+The previously observed Google Messages notification-content redaction and the installation restriction affecting the full-featured APK remain relevant limitations.
+
+## 5. Feedback and Offline Error Handling
+
+The November 17 feedback acceptance test covered feedback category selection, confirmation and draft preparation.
+
+Subsequent feedback improvements include a fixed recipient target, revised email content, a privacy note and support for selecting up to five images. These additional changes require their own final device verification and are not included in the N17-16 test claim.
+
+The offline workflow was reported as passing. A later test screenshot showed an authentication/session message where a network-specific message was expected. The proposed error-message correction requires a fresh test before being considered verified.
+
+## 6. Remaining Limitations
+
+1. Automatic SMS notification warning remains blocked / unverified.
+2. Latest offline authentication-network error wording requires retesting.
+3. Feedback image attachment and final sharing behavior require separate verification.
+4. Full-featured APK installation and notification behavior must be evaluated separately from the temporary listener-free build.
+
+## 7. November 17 Status
+
+**Frontend acceptance: 20 PASS; 1 BLOCKED / NOT VERIFIED.**
+
+The November 17 frontend acceptance results have been recorded. Automatic SMS notification warning functionality is not claimed as completed. Follow-up verification remains necessary for the separately identified feedback and offline-message improvements.

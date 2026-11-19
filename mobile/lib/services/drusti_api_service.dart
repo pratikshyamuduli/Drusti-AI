@@ -140,7 +140,16 @@ class DrustiApiService {
 
       // Token remains in memory; never log or display it.
       return token;
-    } on FirebaseAuthException {
+    } on FirebaseAuthException catch (error) {
+      // Distinguish internet failures from genuine session errors.
+      if (error.code == 'network-request-failed' ||
+          error.code == 'web-network-request-failed') {
+        throw const DrustiApiException(
+          'Network unavailable. Check your internet connection '
+          'and try again. No analysis was completed.',
+        );
+      }
+
       throw const DrustiApiException(
         'Could not verify your session. Sign in and try again.',
       );
