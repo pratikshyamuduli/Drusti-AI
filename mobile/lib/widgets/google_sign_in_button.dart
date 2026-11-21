@@ -63,11 +63,18 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
         onPressed: _loading ? null : _handleSignIn,
         icon: _loading
             ? const SizedBox(
-                width: 18,
-                height: 18,
+                width: 20,
+                height: 20,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Icon(Icons.account_circle_outlined),
+            : Image.asset(
+                'assets/images/google_logo.png',
+                width: 20,
+                height: 20,
+                semanticLabel: 'Google logo',
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.account_circle_outlined),
+              ),
         label: Text(_loading ? 'Signing in...' : 'Continue with Google'),
       ),
     );

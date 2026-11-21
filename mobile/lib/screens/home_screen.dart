@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../widgets/theme_mode_selector.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -1069,6 +1071,10 @@ class _SettingsTab extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 20),
+        Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        const ThemeModeSelector(),
         const SizedBox(height: 20),
         Text('Language', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),

@@ -1,10 +1,24 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+import '../widgets/drusti_logo.dart';
 import '../widgets/google_sign_in_button.dart';
+import '../widgets/pill_arrow_button.dart';
+import '../widgets/theme_mode_selector.dart';
 
 class AuthScreen extends StatefulWidget {
-  const AuthScreen({super.key});
+  const AuthScreen({
+    super.key,
+    this.startInRegisterMode = false,
+    this.onBackToIntro,
+  });
+
+  /// True right after the feature cards, so the user lands on Sign up.
+  final bool startInRegisterMode;
+
+  /// When set, a back arrow returns to the feature cards.
+  final VoidCallback? onBackToIntro;
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -15,9 +29,15 @@ class _AuthScreenState extends State<AuthScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  bool _isRegistering = false;
+  late bool _isRegistering;
   bool _isLoading = false;
   bool _obscurePassword = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _isRegistering = widget.startInRegisterMode;
+  }
 
   @override
   void dispose() {
@@ -132,134 +152,185 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final p = AppPalette.of(context);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Drusti AI')),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 430),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+    return PopScope(
+      // The system Back button returns to the feature cards when available.
+      canPop: widget.onBackToIntro == null,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          widget.onBackToIntro?.call();
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              // Top bar: pinned to the top of the screen.
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(
                   children: [
-                    Icon(
-                      Icons.shield_outlined,
-                      size: 76,
-                      color: colors.primary,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      _isRegistering
-                          ? 'Create your account'
-                          : 'Welcome to Drusti AI',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    if (widget.onBackToIntro != null)
+                      IconButton(
+                        tooltip: 'Back to features',
+                        onPressed: _isLoading ? null : widget.onBackToIntro,
+                        icon: const Icon(Icons.arrow_back),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Your AI-powered digital safety companion.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 32),
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      autofillHints: const [AutofillHints.email],
-                      decoration: const InputDecoration(
-                        labelText: 'Email address',
-                        prefixIcon: Icon(Icons.email_outlined),
-                      ),
-                      validator: _validateEmail,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      autofillHints: [
-                        _isRegistering
-                            ? AutofillHints.newPassword
-                            : AutofillHints.password,
-                      ],
-                      decoration: InputDecoration(
-                        labelText: 'Password',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          tooltip: _obscurePassword
-                              ? 'Show password'
-                              : 'Hide password',
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                      ),
-                      validator: _validatePassword,
-                    ),
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _isLoading ? null : _submit,
-                      child: Text(
-                        _isLoading
-                            ? 'Please wait...'
-                            : _isRegistering
-                            ? 'Create account'
-                            : 'Sign in',
-                      ),
-                    ),
-                    if (!_isRegistering) ...[
-                      const SizedBox(height: 8),
-                      TextButton(
-                        onPressed: _isLoading ? null : _resetPassword,
-                        child: const Text('Forgot password?'),
-                      ),
-                    ],
-                    const SizedBox(height: 12),
-                    const Row(
-                      children: [
-                        Expanded(child: Divider()),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12),
-                          child: Text('OR'),
-                        ),
-                        Expanded(child: Divider()),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    const GoogleSignInButton(),
-                    const SizedBox(height: 20),
-                    TextButton(
-                      onPressed: _isLoading
-                          ? null
-                          : () {
-                              setState(() {
-                                _isRegistering = !_isRegistering;
-                                _formKey.currentState?.reset();
-                              });
-                            },
-                      child: Text(
-                        _isRegistering
-                            ? 'Already have an account? Sign in'
-                            : "Don't have an account? Sign up",
-                      ),
-                    ),
+                    const Spacer(),
+                    const ThemeToggleButton(),
                   ],
                 ),
               ),
-            ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 430),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Center(child: DrustiLogo(size: 112)),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Drusti AI',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800,
+                                color: p.heading,
+                              ),
+                            ),
+                            Text(
+                              'Your digital eyes against fraud.',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 24),
+                            SegmentedButton<bool>(
+                              showSelectedIcon: false,
+                              expandedInsets: EdgeInsets.zero,
+                              segments: const [
+                                ButtonSegment(
+                                  value: true,
+                                  label: Text('Sign up'),
+                                ),
+                                ButtonSegment(
+                                  value: false,
+                                  label: Text('Log in'),
+                                ),
+                              ],
+                              selected: {_isRegistering},
+                              onSelectionChanged: _isLoading
+                                  ? null
+                                  : (values) {
+                                      setState(() {
+                                        _isRegistering = values.first;
+                                        _formKey.currentState?.reset();
+                                      });
+                                    },
+                            ),
+                            const SizedBox(height: 24),
+                            Text(
+                              _isRegistering
+                                  ? 'Create your account'
+                                  : 'Welcome back',
+                              style: theme.textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _isRegistering
+                                  ? 'Start checking links, QR codes and emails safely.'
+                                  : 'Sign in to continue your safety checks.',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: p.secondaryText,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            TextFormField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              autofillHints: const [AutofillHints.email],
+                              decoration: const InputDecoration(
+                                labelText: 'Email address',
+                                prefixIcon: Icon(Icons.email_outlined),
+                              ),
+                              validator: _validateEmail,
+                            ),
+                            const SizedBox(height: 16),
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: _obscurePassword,
+                              autofillHints: [
+                                _isRegistering
+                                    ? AutofillHints.newPassword
+                                    : AutofillHints.password,
+                              ],
+                              decoration: InputDecoration(
+                                labelText: 'Password',
+                                helperText: _isRegistering
+                                    ? 'At least 8 characters'
+                                    : null,
+                                prefixIcon: const Icon(Icons.lock_outline),
+                                suffixIcon: IconButton(
+                                  tooltip: _obscurePassword
+                                      ? 'Show password'
+                                      : 'Hide password',
+                                  onPressed: () {
+                                    setState(() {
+                                      _obscurePassword = !_obscurePassword;
+                                    });
+                                  },
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                  ),
+                                ),
+                              ),
+                              validator: _validatePassword,
+                            ),
+                            const SizedBox(height: 20),
+                            PillArrowButton(
+                              label: _isLoading
+                                  ? 'Please wait...'
+                                  : _isRegistering
+                                  ? 'Create account'
+                                  : 'Sign in',
+                              onPressed: _isLoading ? null : _submit,
+                            ),
+                            if (!_isRegistering) ...[
+                              const SizedBox(height: 8),
+                              TextButton(
+                                onPressed: _isLoading ? null : _resetPassword,
+                                child: const Text('Forgot password?'),
+                              ),
+                            ],
+                            const SizedBox(height: 12),
+                            const Row(
+                              children: [
+                                Expanded(child: Divider()),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text('or'),
+                                ),
+                                Expanded(child: Divider()),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            const GoogleSignInButton(),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

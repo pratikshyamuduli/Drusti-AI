@@ -6,13 +6,17 @@ import 'firebase_options.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/notification_setup_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/splash_screen.dart';
 import 'screens/verify_email_screen.dart';
+import 'services/app_settings.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await AppSettings.instance.load();
 
   runApp(const DrustiAIApp());
 }
@@ -22,19 +26,93 @@ class DrustiAIApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Drusti AI',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: const AuthGate(),
+    return ListenableBuilder(
+      listenable: AppSettings.instance,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Drusti AI',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: AppSettings.instance.themeMode,
+          home: const AppRoot(),
+        );
+      },
     );
   }
 }
 
-class AuthGate extends StatelessWidget {
-  const AuthGate({super.key});
+enum _Stage { splash, intro, gate }
+
+/// Splash -> feature cards (while signed out) -> authentication gate.
+class AppRoot extends StatefulWidget {
+  const AppRoot({super.key});
+
+  @override
+  State<AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<AppRoot> {
+  _Stage _stage = _Stage.splash;
+  bool _startWithSignUp = false;
+
+  void _afterSplash() {
+    // Show the feature cards on every fresh launch until the user signs in.
+    final signedOut = FirebaseAuth.instance.currentUser == null;
+
+    setState(() => _stage = signedOut ? _Stage.intro : _Stage.gate);
+  }
+
+  void _afterIntro() {
+    setState(() {
+      _startWithSignUp = true;
+      _stage = _Stage.gate;
+    });
+  }
+
+  void _backToIntro() {
+    setState(() => _stage = _Stage.intro);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget child = switch (_stage) {
+      _Stage.splash => SplashScreen(
+        key: const ValueKey('splash'),
+        onFinished: _afterSplash,
+      ),
+      _Stage.intro => OnboardingScreen(
+        key: const ValueKey('intro'),
+        onFinished: _afterIntro,
+      ),
+      _Stage.gate => AuthGate(
+        key: const ValueKey('gate'),
+        startWithSignUp: _startWithSignUp,
+        onBackToIntro: _backToIntro,
+      ),
+    };
+
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 400),
+      child: child,
+    );
+  }
+}
+
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key, this.startWithSignUp = false, this.onBackToIntro});
+
+  final bool startWithSignUp;
+  final VoidCallback? onBackToIntro;
+
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  // Once someone has signed in during this session, a later sign-out should
+  // land on "Log in", not "Sign up".
+  bool _signedInDuringSession = false;
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +134,14 @@ class AuthGate extends StatelessWidget {
         final user = snapshot.data;
 
         if (user == null) {
-          return const AuthScreen();
+          return AuthScreen(
+            startInRegisterMode:
+                widget.startWithSignUp && !_signedInDuringSession,
+            onBackToIntro: widget.onBackToIntro,
+          );
         }
+
+        _signedInDuringSession = true;
 
         if (!user.emailVerified) {
           return const VerifyEmailScreen();
