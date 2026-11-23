@@ -1,5 +1,16 @@
+// ignore_for_file: unused_element, unused_field
 import 'dart:convert';
 
+import '../services/language_settings.dart';
+
+import '../config/feature_flags.dart';
+import '../widgets/floating_nav_bar.dart';
+import '../widgets/email_check_view.dart';
+import '../widgets/home_dashboard.dart';
+import '../widgets/link_check_view.dart';
+import '../widgets/qr_check_view.dart';
+import '../widgets/settings_view.dart';
+import '../widgets/notification_protection_note.dart';
 import '../widgets/theme_mode_selector.dart';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,7 +35,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
-  bool _isOdia = false;
+  bool get _isOdia => LanguageSettings.instance.isOdia;
 
   static const _titles = [
     'Home',
@@ -42,43 +53,30 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      _HomeTab(onSafety: _openSafety),
-      _LinkTab(isOdia: _isOdia),
-      _QrTab(isOdia: _isOdia),
-      _EmailTab(isOdia: _isOdia),
-      _SettingsTab(
+      HomeDashboard(
+        onSafety: _openSafety,
+        onOpenTab: (index) => setState(() => _selectedIndex = index),
+      ),
+      LinkCheckView(isOdia: _isOdia),
+      QrCheckView(isOdia: _isOdia),
+      EmailCheckView(isOdia: _isOdia),
+      SettingsView(
         isOdia: _isOdia,
         onLanguageChanged: (value) {
-          setState(() => _isOdia = value);
+          LanguageSettings.instance.setOdia(value);
+          setState(() {});
         },
         onSafety: _openSafety,
       ),
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text('Drusti AI • ${_titles[_selectedIndex]}')),
       body: SafeArea(
         child: IndexedStack(index: _selectedIndex, children: pages),
       ),
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: FloatingNavBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          NavigationDestination(icon: Icon(Icons.link), label: 'Link'),
-          NavigationDestination(icon: Icon(Icons.qr_code_scanner), label: 'QR'),
-          NavigationDestination(icon: Icon(Icons.mail_outline), label: 'Email'),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            label: 'Settings',
-          ),
-        ],
+        onSelected: (index) => setState(() => _selectedIndex = index),
       ),
     );
   }
@@ -171,11 +169,7 @@ class _HomeTab extends StatelessWidget {
           'with anyone claiming to provide security support.',
         ),
         const SizedBox(height: 12),
-        const Text(
-          'SMS notification monitoring requires Android '
-          'notification access and readable message content. '
-          'Protected or hidden notifications may not be analyzed.',
-        ),
+        const NotificationProtectionNote(),
       ],
     );
   }
@@ -1098,9 +1092,11 @@ class _SettingsTab extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.notifications_outlined),
           title: const Text('Notification monitoring'),
-          subtitle: const Text(
-            'Managed through Android notification access. '
-            'Protected notification text may be unavailable.',
+          subtitle: Text(
+            kNotificationProtectionEnabled
+                ? 'Managed through Android notification access. '
+                      'Protected notification text may be unavailable.'
+                : 'Not included in this build. See the note on the Home tab.',
           ),
         ),
 

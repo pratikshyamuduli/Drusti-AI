@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Release builds do not include the notification listener service.
+        Google Play Protect blocks apps installed outside the Play Store
+        that declare notification-listener access. Debug and profile
+        builds keep the service for development and emulator demos.
+    -->
+    <application>
+        <service
+            android:name=".DrustiNotificationListener"
+            tools:node="remove" />
+    </application>
+
+</manifest>

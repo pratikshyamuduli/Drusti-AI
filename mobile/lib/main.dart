@@ -1,7 +1,10 @@
+import 'services/language_settings.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
+import 'config/feature_flags.dart';
 import 'firebase_options.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
@@ -11,12 +14,14 @@ import 'screens/splash_screen.dart';
 import 'screens/verify_email_screen.dart';
 import 'services/app_settings.dart';
 import 'theme/app_theme.dart';
+import 'l10n/tr_text.dart' show LanguageScope;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await AppSettings.instance.load();
+  await LanguageSettings.instance.load();
 
   runApp(const DrustiAIApp());
 }
@@ -35,6 +40,13 @@ class DrustiAIApp extends StatelessWidget {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: AppSettings.instance.themeMode,
+          builder: (context, child) => ListenableBuilder(
+            listenable: LanguageSettings.instance,
+            builder: (context, _) => LanguageScope(
+              isOdia: LanguageSettings.instance.isOdia,
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
           home: const AppRoot(),
         );
       },
@@ -161,7 +173,8 @@ class _AuthenticatedArea extends StatefulWidget {
 }
 
 class _AuthenticatedAreaState extends State<_AuthenticatedArea> {
-  bool _onboardingAcknowledged = false;
+  // Skip the notification setup screen in builds without the listener.
+  bool _onboardingAcknowledged = !kNotificationProtectionEnabled;
 
   @override
   Widget build(BuildContext context) {

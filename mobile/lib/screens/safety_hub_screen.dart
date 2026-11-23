@@ -192,8 +192,8 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
                 padding: EdgeInsets.all(16),
                 child: Text(
                   '1. Sign in using a verified Firebase account.\n\n'
-                  '2. Grant Android notification access only if '
-                  'you want supported SMS-app monitoring.\n\n'
+                  '2. SMS notification monitoring is optional and is not '
+                  'included in every build. See the note on the Home tab.\n\n'
                   '3. Paste a suspicious link into Check a Link.\n\n'
                   '4. Start a QR scan manually and review its content.\n\n'
                   '5. Paste an email subject and body for analysis.\n\n'
@@ -208,7 +208,8 @@ class _SafetyHubScreenState extends State<SafetyHubScreen> {
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Notification access: Drusti AI may examine '
+                  'Notification access (only in builds that include SMS '
+                  'notification protection): Drusti AI may examine '
                   'readable notifications from a supported SMS app '
                   'after permission is granted. It does not read '
                   'the complete SMS inbox or decrypt WhatsApp.\n\n'
