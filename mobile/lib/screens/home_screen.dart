@@ -50,16 +50,41 @@ class _HomeScreenState extends State<HomeScreen> {
         .push(MaterialPageRoute(builder: (_) => const SafetyHubScreen()));
   }
 
+  Widget _withGear(Widget page) {
+    // Home already has its own gear; Settings is the gear's destination.
+    if (_selectedIndex == 0 || _selectedIndex == 5) return page;
+
+    return Stack(
+      children: [
+        Positioned.fill(child: page),
+        Positioned(
+          top: 13,
+          right: 20,
+          child: IconButton(
+            tooltip: 'Settings',
+            onPressed: () => setState(() => _selectedIndex = 5),
+            icon: Icon(
+              Icons.settings_outlined,
+              color: AppPalette.of(context).accent,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
       HomeDashboard(
         onSafety: _openSafety,
         onOpenTab: (index) => setState(() => _selectedIndex = index),
+        onSettings: () => setState(() => _selectedIndex = 5),
       ),
       LinkCheckView(isOdia: _isOdia),
       QrCheckView(isOdia: _isOdia),
       EmailCheckView(isOdia: _isOdia),
+      SmsCheckView(isOdia: _isOdia),
       SettingsView(
         isOdia: _isOdia,
         onLanguageChanged: (value) {
@@ -67,12 +92,13 @@ class _HomeScreenState extends State<HomeScreen> {
           setState(() {});
         },
         onSafety: _openSafety,
+        onBack: () => setState(() => _selectedIndex = 0),
       ),
     ];
 
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: _selectedIndex, children: pages),
+        child: _withGear(IndexedStack(index: _selectedIndex, children: pages)),
       ),
       bottomNavigationBar: FloatingNavBar(
         selectedIndex: _selectedIndex,

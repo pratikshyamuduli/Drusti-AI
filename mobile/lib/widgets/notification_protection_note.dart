@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/feature_flags.dart';
 import '../theme/app_theme.dart';
+import '../l10n/tr_text.dart';
 
 class NotificationProtectionNote extends StatelessWidget {
   const NotificationProtectionNote({super.key});
@@ -68,8 +69,6 @@ class NotificationProtectionNote extends StatelessWidget {
               'and Google Play Protect blocks apps installed outside the '
               'Play Store that ask for notification access.',
             ),
-            const SizedBox(height: 8),
-            const Text('Link, QR and email checks work without it.'),
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,

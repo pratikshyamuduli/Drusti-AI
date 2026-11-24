@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'safety_hub_screen.dart';
 
 import '../services/drusti_api_service.dart';
+import '../l10n/tr_text.dart';
 
 class AnalysisResultScreen extends StatelessWidget {
   const AnalysisResultScreen({
@@ -97,7 +98,9 @@ class AnalysisResultScreen extends StatelessWidget {
                             riskText,
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
-                          Text('Possible type: ${result.scamType}'),
+                          Text(
+                            '${context.tr('Possible type')}: ${result.scamType}',
+                          ),
                         ],
                       ),
                     ),

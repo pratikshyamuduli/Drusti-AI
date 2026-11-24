@@ -285,6 +285,33 @@ class DrustiApiService {
     }
   }
 
+  static Future<DrustiAnalysisResult> analyzeSms({required String text}) async {
+    final value = text.trim();
+
+    // Backend limit is 12,000 bytes and Odia uses 3 bytes per letter,
+    // so keep SMS well below the 5,000-character server limit.
+    if (value.isEmpty || value.length > 1500) {
+      throw const DrustiApiException(
+        'Enter SMS text within the allowed length limit.',
+      );
+    }
+
+    final data = await _post('/api/analyze/text', {
+      'source': 'sms',
+      'text': value,
+      'subject': '',
+      'sender': '',
+    });
+
+    try {
+      return DrustiAnalysisResult.fromJson(data);
+    } catch (_) {
+      throw const DrustiApiException(
+        'Unable to assess: unexpected server response.',
+      );
+    }
+  }
+
   static Future<List<OfficialService>> getOfficialServices() async {
     final token = await _getToken();
 

@@ -4,8 +4,9 @@ import 'package:flutter/material.dart' hide Text;
 import '../l10n/tr_text.dart';
 
 import '../config/admin_access.dart';
-import '../config/feature_flags.dart';
 import '../screens/domain_history_preview_screen.dart';
+import '../screens/feedback_screen.dart';
+import '../screens/info_screens.dart';
 import '../services/domain_match_session.dart';
 import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
@@ -19,11 +20,13 @@ class SettingsView extends StatelessWidget {
     required this.isOdia,
     required this.onLanguageChanged,
     required this.onSafety,
+    this.onBack,
   });
 
   final bool isOdia;
   final ValueChanged<bool> onLanguageChanged;
   final VoidCallback onSafety;
+  final VoidCallback? onBack;
 
   Future<void> _signOut(BuildContext context) async {
     try {
@@ -53,13 +56,23 @@ class SettingsView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       children: [
         RiseIn(
-          child: Text(
-            'Settings',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w900,
-              color: p.heading,
-            ),
+          child: Row(
+            children: [
+              if (onBack != null)
+                IconButton(
+                  tooltip: 'Back',
+                  onPressed: onBack,
+                  icon: Icon(Icons.arrow_back, color: p.heading),
+                ),
+              Text(
+                'Settings',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                  color: p.heading,
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),
@@ -143,10 +156,22 @@ class SettingsView extends StatelessWidget {
         const SizedBox(height: 22),
         RiseIn(
           delayMs: 120,
-          child: _Group(
-            title: 'Appearance',
-            children: const [
-              Padding(padding: EdgeInsets.all(14), child: ThemeModeSelector()),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 8),
+                child: Text(
+                  'APPEARANCE',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1,
+                    color: p.secondaryText,
+                  ),
+                ),
+              ),
+              const ThemeModeSelector(),
             ],
           ),
         ),
@@ -213,11 +238,55 @@ class SettingsView extends StatelessWidget {
               ),
               _Divider(color: p.border),
               _Tile(
-                icon: Icons.notifications_outlined,
-                title: 'Notification monitoring',
-                subtitle: kNotificationProtectionEnabled
-                    ? 'Managed through Android notification access'
-                    : 'Not in this build. See the note on Home',
+                icon: Icons.flag_outlined,
+                title: 'Report a mistake',
+                subtitle: 'Wrong result or missed scam? Tell us.',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const FeedbackScreen(),
+                    ),
+                  );
+                },
+              ),
+              _Divider(color: p.border),
+              _Tile(
+                icon: Icons.help_outline,
+                title: 'Help and user guide',
+                subtitle: 'How to use Drusti AI',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const HelpGuideScreen(),
+                    ),
+                  );
+                },
+              ),
+              _Divider(color: p.border),
+              _Tile(
+                icon: Icons.lock_outline,
+                title: 'Privacy and permissions',
+                subtitle: 'Camera, notifications and online analysis',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PrivacyScreen(),
+                    ),
+                  );
+                },
+              ),
+              _Divider(color: p.border),
+              _Tile(
+                icon: Icons.info_outline,
+                title: 'About Drusti AI',
+                subtitle: 'Our purpose and team',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AboutScreen(),
+                    ),
+                  );
+                },
               ),
             ],
           ),

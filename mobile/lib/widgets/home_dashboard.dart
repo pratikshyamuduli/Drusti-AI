@@ -1,3 +1,11 @@
+// ignore_for_file: unused_element
+import '../screens/feedback_screen.dart';
+import '../screens/analysis_result_screen.dart';
+import '../services/domain_match_session.dart';
+import '../services/drusti_api_service.dart';
+import '../services/language_settings.dart';
+import 'check_ui.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -11,28 +19,29 @@ import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import 'drusti_logo.dart';
 import 'notification_protection_note.dart';
-import 'theme_mode_selector.dart';
 
 /// The Home tab: greeting, quick actions, tips and official help.
 ///
 /// [onOpenTab] switches the bottom navigation tab
-/// (1 = Link, 2 = QR, 3 = Email).
+/// (1 = Link, 2 = QR, 3 = Email, 4 = SMS).
 class HomeDashboard extends StatelessWidget {
   const HomeDashboard({
     super.key,
     required this.onSafety,
     required this.onOpenTab,
+    required this.onSettings,
   });
 
   final VoidCallback onSafety;
   final ValueChanged<int> onOpenTab;
+  final VoidCallback onSettings;
 
   String _greeting() {
     final hour = DateTime.now().hour;
 
-    if (hour < 12) return 'GOOD MORNING';
-    if (hour < 17) return 'GOOD AFTERNOON';
-    return 'GOOD EVENING';
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
   }
 
   String _name() {
@@ -92,18 +101,18 @@ class HomeDashboard extends StatelessWidget {
         _Rise(
           child: Row(
             children: [
-              const DrustiLogo(size: 44),
+              const DrustiLogo(size: 50),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'DRUSTI AI',
+                      'Drusti AI',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
+                        letterSpacing: 0.3,
                         color: p.heading,
                       ),
                     ),
@@ -114,11 +123,15 @@ class HomeDashboard extends StatelessWidget {
                   ],
                 ),
               ),
-              const ThemeToggleButton(),
+              IconButton(
+                tooltip: 'Settings',
+                onPressed: onSettings,
+                icon: Icon(Icons.settings_outlined, color: p.accent),
+              ),
             ],
           ),
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 12),
         _Rise(
           delayMs: 60,
           child: Column(
@@ -129,9 +142,9 @@ class HomeDashboard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 0.6,
+                  letterSpacing: 0.2,
                   color: p.secondaryText,
                 ),
               ),
@@ -139,7 +152,7 @@ class HomeDashboard extends StatelessWidget {
               Text(
                 'What should we check for you?',
                 style: TextStyle(
-                  fontSize: 30,
+                  fontSize: 24,
                   fontWeight: FontWeight.w900,
                   height: 1.1,
                   color: p.heading,
@@ -148,135 +161,28 @@ class HomeDashboard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        _Rise(delayMs: 120, child: _SearchBar(onTap: () => onOpenTab(1))),
-        const SizedBox(height: 28),
+        const SizedBox(height: 12),
+        const _Rise(delayMs: 120, child: _QuickLinkCheck()),
+        const SizedBox(height: 26),
         const _Rise(child: _SectionTitle('Safety tips')),
-        const SizedBox(height: 12),
-        const _Rise(child: _TipsCarousel()),
-        const SizedBox(height: 28),
-        const _Rise(child: _SectionTitle('Quick checks')),
-        const SizedBox(height: 12),
-        _Rise(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                _QuickChip(
-                  icon: Icons.link,
-                  label: 'Link',
-                  onTap: () => onOpenTab(1),
-                ),
-                _QuickChip(
-                  icon: Icons.qr_code_scanner,
-                  label: 'QR',
-                  onTap: () => onOpenTab(2),
-                ),
-                _QuickChip(
-                  icon: Icons.mail_outline,
-                  label: 'Email',
-                  onTap: () => onOpenTab(3),
-                ),
-                _QuickChip(
-                  icon: Icons.shield_outlined,
-                  label: 'Safety Hub',
-                  onTap: onSafety,
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 28),
-        const _Rise(child: _SectionTitle('Tools', trailing: '3 checks')),
-        const SizedBox(height: 12),
-        _Rise(
-          child: SizedBox(
-            height: 200,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: [
-                _ToolCard(
-                  icon: Icons.link,
-                  title: 'Link analysis',
-                  subtitle: 'Check a suspicious URL',
-                  filled: true,
-                  onTap: () => onOpenTab(1),
-                ),
-                const SizedBox(width: 14),
-                _ToolCard(
-                  icon: Icons.qr_code_scanner,
-                  title: 'QR safety',
-                  subtitle: 'Review a code before opening it',
-                  filled: false,
-                  onTap: () => onOpenTab(2),
-                ),
-                const SizedBox(width: 14),
-                _ToolCard(
-                  icon: Icons.mail_outline,
-                  title: 'Email check',
-                  subtitle: 'Paste a message, see the signs',
-                  filled: false,
-                  onTap: () => onOpenTab(3),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 28),
-        _Rise(child: _FeaturedCard(onTap: onSafety)),
-        const SizedBox(height: 28),
-        const _Rise(
-          child: _SectionTitle('Official help', trailing: '3 channels'),
-        ),
         const SizedBox(height: 4),
-        _Rise(
-          child: Text(
-            'Opened from the app — never from a link in a message.',
-            style: TextStyle(fontSize: 14, color: p.secondaryText),
-          ),
-        ),
-        const SizedBox(height: 12),
-        _Rise(
-          child: _OfficialCard(
-            icon: Icons.policy_outlined,
-            title: 'National Cyber Crime Portal',
-            subtitle: 'cybercrime.gov.in',
-            pill: 'Opens website',
-            colors: const [Color(0xFF0F766E), Color(0xFF087E8B)],
-            onTap: () => _openOfficial(context, 'https://cybercrime.gov.in/'),
-          ),
-        ),
+        const _Rise(child: _TipsCarousel()),
         const SizedBox(height: 14),
         _Rise(
-          child: _OfficialCard(
-            icon: Icons.phone_android,
-            title: 'Sanchar Saathi / Chakshu',
-            subtitle: 'sancharsaathi.gov.in',
-            pill: 'Opens website',
-            colors: const [Color(0xFF087E8B), Color(0xFF0B2838)],
-            onTap: () =>
-                _openOfficial(context, 'https://sancharsaathi.gov.in/'),
-          ),
-        ),
-        const SizedBox(height: 14),
-        _Rise(
-          child: _OfficialCard(
-            icon: Icons.support_agent,
-            title: 'Helpline 1930',
-            subtitle: 'Urgent financial cyber fraud help in India',
-            pill: 'More in Safety Hub',
-            colors: const [Color(0xFF065F46), Color(0xFF0F766E)],
+          child: _FeaturedCard(
             onTap: onSafety,
+            onOpen: (url) => _openOfficial(context, url),
+          ),
+        ),
+        const SizedBox(height: 30),
+        _Rise(
+          child: _FeedbackCard(
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const FeedbackScreen())),
           ),
         ),
         const SizedBox(height: 24),
-        const _Rise(
-          child: Text(
-            'Never share passwords, OTPs or payment PINs '
-            'with anyone claiming to provide security support.',
-          ),
-        ),
-        const SizedBox(height: 12),
         const _Rise(child: NotificationProtectionNote()),
       ],
     );
@@ -357,10 +263,9 @@ class _PressableState extends State<_Pressable> {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.title, {this.trailing});
+  const _SectionTitle(this.title);
 
   final String title;
-  final String? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -373,18 +278,13 @@ class _SectionTitle extends StatelessWidget {
           child: Text(
             title.toUpperCase(),
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 21,
               fontWeight: FontWeight.w900,
               letterSpacing: 0.8,
               color: p.heading,
             ),
           ),
         ),
-        if (trailing != null)
-          Text(
-            trailing!,
-            style: TextStyle(fontSize: 14, color: p.secondaryText),
-          ),
       ],
     );
   }
@@ -485,7 +385,14 @@ class _TipsCarouselState extends State<_TipsCarousel> {
     ),
   ];
 
-  final _controller = PageController(viewportFraction: 0.9);
+  static const _art = [
+    'assets/images/tip_otp.webp',
+    'assets/images/tip_link.webp',
+    'assets/images/tip_bank.webp',
+    'assets/images/tip_call.webp',
+  ];
+
+  final _controller = PageController();
   Timer? _timer;
   int _index = 0;
 
@@ -520,83 +427,81 @@ class _TipsCarouselState extends State<_TipsCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: 176,
+          height: 214,
           child: PageView.builder(
             controller: _controller,
-            padEnds: false,
             itemCount: _tips.length,
             onPageChanged: (i) => setState(() => _index = i),
             itemBuilder: (context, i) {
               final tip = _tips[i];
 
               return Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Container(
-                  clipBehavior: Clip.antiAlias,
-                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: tip.colors,
-                    ),
-                  ),
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        right: -8,
-                        bottom: -14,
-                        child: Icon(
-                          tip.icon,
-                          size: 96,
-                          color: Colors.white.withValues(alpha: 0.14),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 116,
+                      height: 116,
+                      child: Transform.scale(
+                        scale: i == 3 ? 1.3 : 1.0,
+                        child: Image.asset(
+                          _art[i],
+                          fit: BoxFit.contain,
+                          gaplessPlayback: true,
+                          errorBuilder: (context, error, stack) {
+                            debugPrint('Tip animation failed to load: $error');
+
+                            return Icon(tip.icon, size: 80, color: p.accent);
+                          },
                         ),
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            tip.marker,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.4,
-                              color: Colors.white.withValues(alpha: 0.85),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            tip.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                              height: 1.15,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            tip.body,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white.withValues(alpha: 0.92),
-                            ),
-                          ),
-                        ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      tip.marker,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.4,
+                        color: p.accent,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 6),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        tip.title,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          height: 1.2,
+                          color: p.heading,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      tip.body,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.35,
+                        color: p.secondaryText,
+                      ),
+                    ),
+                  ],
                 ),
               );
             },
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -791,7 +696,7 @@ class _RingsPainter extends CustomPainter {
 
       canvas.drawCircle(
         center,
-        30 + 32 * phase,
+        16 + 18 * phase,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
@@ -805,9 +710,10 @@ class _RingsPainter extends CustomPainter {
 }
 
 class _FeaturedCard extends StatefulWidget {
-  const _FeaturedCard({required this.onTap});
+  const _FeaturedCard({required this.onTap, required this.onOpen});
 
   final VoidCallback onTap;
+  final ValueChanged<String> onOpen;
 
   @override
   State<_FeaturedCard> createState() => _FeaturedCardState();
@@ -833,13 +739,49 @@ class _FeaturedCardState extends State<_FeaturedCard>
     super.dispose();
   }
 
+  Widget _helpChip(IconData icon, String label, VoidCallback onTap) {
+    return Expanded(
+      child: _Pressable(
+        onTap: onTap,
+        pressedScale: 0.94,
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 14, color: Colors.white),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return _Pressable(
       onTap: widget.onTap,
       pressedScale: 0.98,
       child: Container(
-        height: 190,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
@@ -852,10 +794,10 @@ class _FeaturedCardState extends State<_FeaturedCard>
         child: Stack(
           children: [
             Positioned(
-              right: -6,
-              top: 14,
-              width: 130,
-              height: 130,
+              right: 10,
+              top: 6,
+              width: 76,
+              height: 76,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -865,7 +807,7 @@ class _FeaturedCardState extends State<_FeaturedCard>
                   AnimatedBuilder(
                     animation: _controller,
                     builder: (context, child) {
-                      final bob = math.sin(_controller.value * 2 * math.pi) * 4;
+                      final bob = math.sin(_controller.value * 2 * math.pi) * 3;
 
                       return Transform.translate(
                         offset: Offset(0, bob),
@@ -874,7 +816,7 @@ class _FeaturedCardState extends State<_FeaturedCard>
                     },
                     child: const Icon(
                       Icons.shield_outlined,
-                      size: 64,
+                      size: 38,
                       color: Colors.white,
                     ),
                   ),
@@ -882,9 +824,10 @@ class _FeaturedCardState extends State<_FeaturedCard>
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 110, 20),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -905,27 +848,57 @@ class _FeaturedCardState extends State<_FeaturedCard>
                       ),
                     ),
                   ),
-                  const Spacer(),
-                  const Text(
-                    'Verify independently',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w900,
-                      height: 1.1,
-                      color: Colors.white,
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 70),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Verify independently',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            height: 1.1,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Use official channels, never the link in a message.',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.white.withValues(alpha: 0.92),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Use official channels, never the link in a message.',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white.withValues(alpha: 0.92),
-                    ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      _helpChip(
+                        Icons.policy_outlined,
+                        'Cyber Crime',
+                        () => widget.onOpen('https://cybercrime.gov.in/'),
+                      ),
+                      const SizedBox(width: 8),
+                      _helpChip(
+                        Icons.phone_android,
+                        'Sanchar Saathi',
+                        () => widget.onOpen('https://sancharsaathi.gov.in/'),
+                      ),
+                      const SizedBox(width: 8),
+                      _helpChip(
+                        Icons.support_agent,
+                        'Helpline 1930',
+                        widget.onTap,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -1031,6 +1004,290 @@ class _OfficialCard extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------
+// Link check right on Home: paste, tick consent, tap the arrow
+// ------------------------------------------------------------
+
+class _QuickLinkCheck extends StatefulWidget {
+  const _QuickLinkCheck();
+
+  @override
+  State<_QuickLinkCheck> createState() => _QuickLinkCheckState();
+}
+
+class _QuickLinkCheckState extends State<_QuickLinkCheck> {
+  final _controller = TextEditingController();
+
+  bool _consent = false;
+  bool _loading = false;
+  String? _message;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _analyze() async {
+    if (_loading) return;
+
+    final value = _controller.text.trim();
+    final uri = Uri.tryParse(value);
+
+    if (value.isEmpty ||
+        value.length > 2048 ||
+        uri == null ||
+        !uri.hasAuthority ||
+        uri.host.isEmpty ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
+      setState(() {
+        _message = 'Enter a valid http:// or https:// URL.';
+      });
+      return;
+    }
+
+    if (!_consent) {
+      setState(() {
+        _message = 'Approve sending this URL for online analysis first.';
+      });
+      return;
+    }
+
+    FocusScope.of(context).unfocus();
+
+    setState(() {
+      _loading = true;
+      _message = null;
+    });
+
+    try {
+      final result = await DrustiApiService.analyzeUrl(
+        url: value,
+        source: 'manual',
+      );
+
+      if (!mounted) return;
+
+      final matchMessage = DomainMatchSession.instance.recordSuccessfulUrl(
+        url: value,
+        source: 'manual',
+      );
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AnalysisResultScreen(
+            result: result,
+            sourceLabel: 'Manual URL check',
+            isOdia: LanguageSettings.instance.isOdia,
+            domainMatchMessage: matchMessage,
+          ),
+        ),
+      );
+    } on DrustiApiException catch (error) {
+      if (mounted) setState(() => _message = error.message);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _message = 'Unable to assess now. Please try again later.';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.only(left: 16, right: 6),
+          decoration: BoxDecoration(
+            color: p.inputBackground,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: p.border),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.search, color: p.accent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  controller: _controller,
+                  enabled: !_loading,
+                  keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.go,
+                  onSubmitted: (_) => _analyze(),
+                  maxLength: 2048,
+                  style: TextStyle(fontSize: 16, color: p.heading),
+                  decoration: InputDecoration(
+                    hintText: context.tr('Paste a link to check…'),
+                    counterText: '',
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                ),
+              ),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _controller,
+                builder: (context, value, _) {
+                  if (value.text.isEmpty || _loading) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return IconButton(
+                    tooltip: 'Clear',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      setState(() {
+                        _controller.clear();
+                        _message = null;
+                      });
+                    },
+                    icon: Icon(Icons.close, size: 20, color: p.secondaryText),
+                  );
+                },
+              ),
+              const SizedBox(width: 4),
+              Material(
+                color: p.primaryButton,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: _loading ? null : _analyze,
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: Center(
+                      child: _loading
+                          ? SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: p.onPrimaryButton,
+                              ),
+                            )
+                          : Icon(Icons.arrow_forward, color: p.onPrimaryButton),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: _loading ? null : () => setState(() => _consent = !_consent),
+          child: Row(
+            children: [
+              Checkbox(
+                value: _consent,
+                visualDensity: VisualDensity.compact,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                onChanged: _loading
+                    ? null
+                    : (value) => setState(() => _consent = value ?? false),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(
+                    'I agree to send this URL to the Drusti AI backend '
+                    'for analysis.',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      height: 1.3,
+                      color: p.secondaryText,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (_message != null) ...[
+          const SizedBox(height: 8),
+          ErrorBanner(_message!),
+        ],
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------
+// Feedback card: goes straight to the Report a mistake screen
+// ------------------------------------------------------------
+
+class _FeedbackCard extends StatelessWidget {
+  const _FeedbackCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return _Pressable(
+      onTap: onTap,
+      pressedScale: 0.98,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: p.border),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFFDC2626).withValues(alpha: 0.12),
+              ),
+              child: const Icon(Icons.flag, size: 22, color: Color(0xFFDC2626)),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Report a mistake',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: p.heading,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Wrong result or missed scam? Tell us.',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13, color: p.secondaryText),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: p.secondaryText),
           ],
         ),
       ),

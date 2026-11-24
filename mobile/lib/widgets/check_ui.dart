@@ -1,3 +1,5 @@
+import '../services/language_settings.dart';
+
 import 'package:flutter/material.dart' hide Text;
 
 import '../l10n/tr_text.dart';
@@ -251,6 +253,264 @@ class InfoNote extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Small language switch for screens shown before sign-in.
+class LanguageToggleButton extends StatelessWidget {
+  const LanguageToggleButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: LanguageSettings.instance,
+      builder: (context, _) {
+        final isOdia = LanguageSettings.instance.isOdia;
+
+        return TextButton.icon(
+          onPressed: () => LanguageSettings.instance.setOdia(!isOdia),
+          icon: const Icon(Icons.translate, size: 18),
+          label: Text(isOdia ? 'English' : 'ଓଡ଼ିଆ'),
+        );
+      },
+    );
+  }
+}
+
+/// Page shell for screens opened from Settings: back arrow, tab-style header,
+/// then the content rising in one by one.
+class SubPage extends StatelessWidget {
+  const SubPage({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+    this.gap = 14,
+    this.headerGap = 16,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final List<Widget> children;
+  final double gap;
+  final double headerGap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        scrolledUnderElevation: 0,
+        titleSpacing: 0,
+        title: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 21,
+            fontWeight: FontWeight.w900,
+            color: p.heading,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 20),
+            child: Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.secondaryButton,
+                border: Border.all(color: p.accent.withValues(alpha: 0.35)),
+              ),
+              child: Icon(icon, size: 22, color: p.accent),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+          children: [
+            RiseIn(
+              child: Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 16,
+                  height: 1.35,
+                  color: p.secondaryText,
+                ),
+              ),
+            ),
+            SizedBox(height: headerGap),
+            for (var i = 0; i < children.length; i++) ...[
+              RiseIn(delayMs: 60 + i * 50, child: children[i]),
+              SizedBox(height: gap),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Rounded card matching the tabs.
+class SoftCard extends StatelessWidget {
+  const SoftCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return Container(
+      width: double.infinity,
+      clipBehavior: Clip.antiAlias,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: p.border),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Small uppercase label above a block, like the Settings groups.
+class LabeledSection extends StatelessWidget {
+  const LabeledSection({super.key, required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 8),
+          child: Text(
+            title.toUpperCase(),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1,
+              color: p.secondaryText,
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+/// A tappable row with an icon circle, used inside a TileGroup.
+class ActionTile extends StatelessWidget {
+  const ActionTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final IconData? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.secondaryButton,
+              ),
+              child: Icon(icon, size: 22, color: p.accent),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: p.heading,
+                    ),
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle!,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.3,
+                        color: p.secondaryText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (trailing != null) Icon(trailing, color: p.accent, size: 22),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Several ActionTiles in one card with dividers.
+class TileGroup extends StatelessWidget {
+  const TileGroup({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+
+    return SoftCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0)
+              Divider(height: 1, thickness: 1, indent: 70, color: p.border),
+            children[i],
+          ],
+        ],
+      ),
     );
   }
 }

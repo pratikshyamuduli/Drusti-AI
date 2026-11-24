@@ -1,5 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/tr_text.dart';
+import '../widgets/check_ui.dart' show LanguageToggleButton;
 
 import '../theme/app_theme.dart';
 import '../widgets/drusti_logo.dart';
@@ -50,11 +53,11 @@ class _AuthScreenState extends State<AuthScreen> {
     final email = value?.trim() ?? '';
 
     if (email.isEmpty) {
-      return 'Please enter your email address.';
+      return context.tr('Please enter your email address.');
     }
 
     if (!email.contains('@') || !email.contains('.')) {
-      return 'Please enter a valid email address.';
+      return context.tr('Please enter a valid email address.');
     }
 
     return null;
@@ -62,11 +65,11 @@ class _AuthScreenState extends State<AuthScreen> {
 
   String? _validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter your password.';
+      return context.tr('Please enter your password.');
     }
 
     if (_isRegistering && value.length < 8) {
-      return 'Use at least 8 characters.';
+      return context.tr('Use at least 8 characters.');
     }
 
     return null;
@@ -173,11 +176,12 @@ class _AuthScreenState extends State<AuthScreen> {
                   children: [
                     if (widget.onBackToIntro != null)
                       IconButton(
-                        tooltip: 'Back to features',
+                        tooltip: context.tr('Back to features'),
                         onPressed: _isLoading ? null : widget.onBackToIntro,
                         icon: const Icon(Icons.arrow_back),
                       ),
                     const Spacer(),
+                    const LanguageToggleButton(),
                     const ThemeToggleButton(),
                   ],
                 ),
@@ -255,9 +259,9 @@ class _AuthScreenState extends State<AuthScreen> {
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
                               autofillHints: const [AutofillHints.email],
-                              decoration: const InputDecoration(
-                                labelText: 'Email address',
-                                prefixIcon: Icon(Icons.email_outlined),
+                              decoration: InputDecoration(
+                                labelText: context.tr('Email address'),
+                                prefixIcon: const Icon(Icons.email_outlined),
                               ),
                               validator: _validateEmail,
                             ),
@@ -271,15 +275,15 @@ class _AuthScreenState extends State<AuthScreen> {
                                     : AutofillHints.password,
                               ],
                               decoration: InputDecoration(
-                                labelText: 'Password',
+                                labelText: context.tr('Password'),
                                 helperText: _isRegistering
-                                    ? 'At least 8 characters'
+                                    ? context.tr('At least 8 characters')
                                     : null,
                                 prefixIcon: const Icon(Icons.lock_outline),
                                 suffixIcon: IconButton(
                                   tooltip: _obscurePassword
-                                      ? 'Show password'
-                                      : 'Hide password',
+                                      ? context.tr('Show password')
+                                      : context.tr('Hide password'),
                                   onPressed: () {
                                     setState(() {
                                       _obscurePassword = !_obscurePassword;

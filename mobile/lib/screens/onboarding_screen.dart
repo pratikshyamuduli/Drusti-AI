@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/tr_text.dart';
+import '../widgets/check_ui.dart' show LanguageToggleButton;
 
 import '../theme/app_theme.dart';
 import '../widgets/drusti_logo.dart';
@@ -175,6 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         ),
                       ),
                       const Spacer(),
+                      const LanguageToggleButton(),
                       const ThemeToggleButton(),
                       if (!_isLast)
                         TextButton(
@@ -236,9 +240,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                 padding: EdgeInsets.zero,
                                 shape: const CircleBorder(),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.arrow_back,
-                                semanticLabel: 'Previous card',
+                                semanticLabel: context.tr('Previous card'),
                               ),
                             ),
                             const SizedBox(width: 12),

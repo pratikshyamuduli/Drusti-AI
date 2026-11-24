@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/tr_text.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
   const VerifyEmailScreen({super.key});
@@ -87,8 +89,8 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'We sent a verification link to '
-                    '${user?.email ?? "your email address"}.',
+                    '${context.tr('We sent a verification link to')} '
+                    '${user?.email ?? context.tr('your email address')}',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),

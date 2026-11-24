@@ -1,5 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+
+import '../l10n/tr_text.dart';
+
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../services/google_auth_service.dart';

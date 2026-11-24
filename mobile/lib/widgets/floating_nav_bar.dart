@@ -20,7 +20,7 @@ class FloatingNavBar extends StatelessWidget {
     (Icons.link, Icons.link, 'Link'),
     (Icons.qr_code_scanner, Icons.qr_code_scanner, 'QR'),
     (Icons.mail_outline, Icons.mail, 'Email'),
-    (Icons.settings_outlined, Icons.settings, 'Settings'),
+    (Icons.sms_outlined, Icons.sms, 'SMS'),
   ];
 
   @override
@@ -47,7 +47,7 @@ class FloatingNavBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              for (var i = 0; i < _items.length; i++)
+              for (final i in const [1, 2, 0, 3, 4])
                 Expanded(
                   child: _NavItem(
                     icon: i == selectedIndex ? _items[i].$2 : _items[i].$1,

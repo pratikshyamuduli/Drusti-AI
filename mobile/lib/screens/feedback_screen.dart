@@ -1,8 +1,11 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:image_picker/image_picker.dart';
+
+import '../l10n/tr_text.dart';
+import '../widgets/check_ui.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
@@ -39,16 +42,18 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     super.dispose();
   }
 
-  // Select images from the phone gallery.
+  void _toast(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> _pickImages() async {
     if (_isPickingImages) return;
 
     final remaining = _maxImages - _images.length;
 
     if (remaining <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('You can attach a maximum of 5 images.')),
-      );
+      _toast('You can attach a maximum of 5 images.');
       return;
     }
 
@@ -71,22 +76,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       });
 
       if (selectedImages.length > availableSlots) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Only the available image slots were filled. Maximum: 5.',
-            ),
-          ),
-        );
+        _toast('Only the available image slots were filled. Maximum: 5.');
       }
     } catch (e) {
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not select images. Please try again.'),
-        ),
-      );
+      _toast('Could not select images. Please try again.');
     } finally {
       if (mounted) {
         setState(() {
@@ -96,14 +90,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
   }
 
-  // Remove a selected image.
   void _removeImage(int index) {
     setState(() {
       _images.removeAt(index);
     });
   }
 
-  // Open an email draft with the fixed recipient and attachments.
   Future<void> _prepareFeedback() async {
     if (!_confirmed || _isPreparingEmail) return;
 
@@ -131,27 +123,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       await FlutterEmailSender.send(email);
 
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Email composer opened. Please review and send your feedback.',
-          ),
-        ),
-      );
+      _toast('Email composer opened. Please review and send your feedback.');
     } on FlutterEmailSenderNotAvailableException {
       if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'No compatible email application is available on this device.',
-          ),
-        ),
-      );
+      _toast('No compatible email application is available on this device.');
     } catch (e) {
       if (!mounted) return;
-
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not prepare feedback email: $e')),
       );
@@ -166,147 +143,129 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Report a mistake')),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const Text('Choose your feedback type.'),
+    return SubPage(
+      icon: Icons.flag_outlined,
+      title: 'Report a mistake',
+      subtitle: 'Wrong result or missed scam? Tell us.',
+      gap: 10,
+      children: [
+        RadioGroup<String>(
+          groupValue: _category,
+          onChanged: (value) {
+            if (value == null) return;
 
-          const SizedBox(height: 12),
-
-          RadioGroup<String>(
-            groupValue: _category,
-            onChanged: (value) {
-              if (value == null) return;
-
-              setState(() {
-                _category = value;
-                _confirmed = false;
-              });
-            },
-            child: Column(
-              children: [
-                for (final category in _categories)
-                  RadioListTile<String>(title: Text(category), value: category),
-              ],
+            setState(() {
+              _category = value;
+              _confirmed = false;
+            });
+          },
+          child: Column(
+            children: [
+              for (final category in _categories)
+                RadioListTile<String>(
+                  title: Text(category),
+                  value: category,
+                  dense: true,
+                  visualDensity: VisualDensity.compact,
+                  contentPadding: EdgeInsets.zero,
+                ),
+            ],
+          ),
+        ), // RadioGroup
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _details,
+              maxLines: 3,
+              maxLength: 500,
+              buildCounter: (
+                context, {
+                required currentLength,
+                required isFocused,
+                required maxLength,
+              }) => null,
+              decoration: InputDecoration(
+                labelText: context.tr('Optional details'),
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+              ),
             ),
-          ),
-
-          const SizedBox(height: 16),
-
-          TextField(
-            controller: _details,
-            maxLines: 4,
-            maxLength: 500,
-            decoration: const InputDecoration(
-              labelText: 'Optional details',
-              hintText:
-                  'Describe the issue without sharing private information.',
-              border: OutlineInputBorder(),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          const Text(
-            "Please don't include personal information, OTPs, "
-            'passwords and account numbers in this form.',
-            style: TextStyle(fontSize: 13, color: Colors.orangeAccent),
-          ),
-
-          const SizedBox(height: 20),
-
-          const Text(
-            'Attach images (optional)',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
-
-          const SizedBox(height: 6),
-
-          Text(
-            'You can attach up to $_maxImages images. '
-            '${_images.length}/$_maxImages selected.',
-          ),
-
-          const SizedBox(height: 12),
-
-          OutlinedButton.icon(
-            onPressed: _images.length < _maxImages && !_isPickingImages
-                ? _pickImages
-                : null,
-            icon: _isPickingImages
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.add_photo_alternate_outlined),
-            label: Text(
-              _isPickingImages ? 'Selecting images...' : 'Add images',
-            ),
-          ),
-
-          if (_images.isNotEmpty) ...[
-            const SizedBox(height: 12),
-
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (int i = 0; i < _images.length; i++)
-                  Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.file(
-                          File(_images[i].path),
-                          width: 95,
-                          height: 95,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-
-                      Positioned(
-                        top: 3,
-                        right: 3,
-                        child: IconButton(
-                          onPressed: () => _removeImage(i),
-                          icon: const Icon(Icons.close),
-                          color: Colors.white,
-                          style: IconButton.styleFrom(
-                            backgroundColor: Colors.black54,
-                            minimumSize: const Size(28, 28),
-                            padding: EdgeInsets.zero,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-              ],
+            const SizedBox(height: 8),
+            const InfoNote(
+              'No personal information, OTPs, passwords or account numbers.',
             ),
           ],
-
-          const SizedBox(height: 20),
-
-          CheckboxListTile(
-            value: _confirmed,
-            onChanged: _isPreparingEmail
-                ? null
-                : (value) {
-                    setState(() {
-                      _confirmed = value ?? false;
-                    });
-                  },
-            title: const Text(
-              'I reviewed the feedback and agree to prepare the email.',
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: _images.length < _maxImages && !_isPickingImages
+                    ? _pickImages
+                    : null,
+                icon: _isPickingImages
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.add_photo_alternate_outlined),
+                label: Text(
+                  '${context.tr('Add images')} (${_images.length}/$_maxImages)',
+                ),
+              ),
             ),
-            controlAffinity: ListTileControlAffinity.leading,
-          ),
-
-          const SizedBox(height: 16),
-
-          FilledButton.icon(
+            if (_images.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (int i = 0; i < _images.length; i++)
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.file(
+                            File(_images[i].path),
+                            width: 80,
+                            height: 80,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                          top: 3,
+                          right: 3,
+                          child: IconButton(
+                            onPressed: () => _removeImage(i),
+                            icon: const Icon(Icons.close),
+                            color: Colors.white,
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.black54,
+                              minimumSize: const Size(26, 26),
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+        ConsentTile(
+          value: _confirmed,
+          onChanged: _isPreparingEmail
+              ? null
+              : (value) => setState(() => _confirmed = value),
+          text: 'I reviewed the feedback and agree to prepare the email.',
+        ),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
             onPressed: _confirmed && !_isPreparingEmail
                 ? _prepareFeedback
                 : null,
@@ -323,18 +282,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   : 'Prepare feedback email',
             ),
           ),
-
-          const SizedBox(height: 18),
-
-          const Text(
-            'The email will be addressed to drustiai.app@gmail.com. '
-            'Review the recipient, sender account, subject, body and '
-            'attachments before pressing Send.\n\n'
-            'No analyzed SMS, URL or email text is attached automatically. '
-            'Only images selected by you are included.',
-          ),
-        ],
-      ),
+        ),
+        const InfoNote(
+          'Opens an email to drustiai.app@gmail.com. '
+          'Only images you choose are attached.',
+        ),
+      ],
     );
   }
 }
