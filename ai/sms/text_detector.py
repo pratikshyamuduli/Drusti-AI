@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = ROOT / "ai" / "sms" / "sms_model.joblib"
 
 LIMITATIONS = (
-    "Automated warning only; not proof of fraud or safety. "
-    "The ML baseline was trained on English spam data, "
-    "not validated Indian fraud or Odia data."
+    "This is an automated warning only and is not proof of fraud or safety. "
+    "The ML baseline was trained on English spam data and has not been "
+    "validated on Indian fraud or Odia data."
 )
 
 SAFE_ACTIONS = [
