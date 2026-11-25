@@ -96,11 +96,17 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
 
+    // True only while the tab screen itself is visible (nothing opened on top).
+    final onTop = ModalRoute.of(context)?.isCurrent ?? true;
+
     return PopScope(
-      // Only the Home tab (index 0) may close the app.
-      canPop: _selectedIndex == 0,
+      // Home tab may close the app. Any other tab goes back to Home.
+      // Screens opened on top (About, Feedback, Explore features...) are
+      // never touched, so they just return to the previous screen.
+      canPop: !onTop || _selectedIndex == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
+        if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
         setState(() => _selectedIndex = 0);
       },
       child: Scaffold(
