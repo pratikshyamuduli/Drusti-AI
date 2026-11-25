@@ -489,11 +489,10 @@ def analyze_text(text, source, subject=""):
         )
 
         model_note = (
-            "English ML model unavailable or "
-            "unable to predict."
-            if probability is None
-            else "English spam model applied."
-        )
+    "English ML model unavailable or unable to predict."
+    if probability is None
+    else ""
+)
 
     # Strong warning rules take priority.
     if high_matches:
@@ -550,6 +549,6 @@ def analyze_text(text, source, subject=""):
         signals=signals,
         reasons=reasons,
         limitations=(
-            f"{LIMITATIONS} {model_note}"
-        ),
+    f"{LIMITATIONS} {model_note}".strip()
+)
     )
