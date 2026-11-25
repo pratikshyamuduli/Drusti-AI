@@ -175,20 +175,30 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TextField(
-              controller: _details,
-              maxLines: 3,
-              maxLength: 500,
-              buildCounter: (
-                context, {
-                required currentLength,
-                required isFocused,
-                required maxLength,
-              }) => null,
-              decoration: InputDecoration(
-                labelText: context.tr('Optional details'),
-                floatingLabelBehavior: FloatingLabelBehavior.always,
-              ),
+            Stack(
+              children: [
+                TextField(
+                  controller: _details,
+                  maxLines: 3,
+                  maxLength: 500,
+                  buildCounter: (
+                    context, {
+                    required currentLength,
+                    required isFocused,
+                    required maxLength,
+                  }) => null,
+                  decoration: InputDecoration(
+                    labelText: context.tr('Optional details'),
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    contentPadding: const EdgeInsets.fromLTRB(16, 16, 48, 16),
+                  ),
+                ),
+                Positioned(
+                  top: 4,
+                  right: 4,
+                  child: ClearButton(controller: _details),
+                ),
+              ],
             ),
             const SizedBox(height: 8),
             const InfoNote(

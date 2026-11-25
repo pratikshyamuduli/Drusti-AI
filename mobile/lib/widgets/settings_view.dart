@@ -251,6 +251,19 @@ class SettingsView extends StatelessWidget {
               ),
               _Divider(color: p.border),
               _Tile(
+                icon: Icons.explore_outlined,
+                title: 'Explore features',
+                subtitle: 'Tap a card to learn what it does',
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const FeatureGuideScreen(),
+                    ),
+                  );
+                },
+              ),
+              _Divider(color: p.border),
+              _Tile(
                 icon: Icons.help_outline,
                 title: 'Help and user guide',
                 subtitle: 'How to use Drusti AI',

@@ -378,6 +378,99 @@ const Map<String, String> kOdiaStrings = {
       'Drusti AI ସହ ସୁରକ୍ଷିତ ରହିବାର ସରଳ ପଦକ୍ଷେପ।',
   'Spot the same website across your link and QR checks.':
       'ଆପଣଙ୍କ ଲିଙ୍କ୍ ଓ QR ଯାଞ୍ଚରେ ସମାନ ୱେବ୍‌ସାଇଟ୍ ଚିହ୍ନଟ କରନ୍ତୁ।',
+  // ---- Onboarding card pictures ----
+  'EXAMPLE': 'ଉଦାହରଣ',
+  'Medium concern — suspicious indicators observed':
+      'ମଧ୍ୟମ ଚିନ୍ତା — ସନ୍ଦେହଜନକ ସଙ୍କେତ ଦେଖାଗଲା',
+  'Urgent pressure to act now': 'ଏବେ କାମ କରିବାକୁ ଜରୁରୀ ଚାପ',
+  'Asks for an OTP or PIN': 'OTP କିମ୍ବା PIN ମାଗେ',
+  'Cannot verify': 'ଯାଞ୍ଚ କରିହେଲା ନାହିଁ',
+  'Who actually sent this message': 'ଏହି ମେସେଜ୍ ପ୍ରକୃତରେ କିଏ ପଠାଇଲା',
+  'Official sources': 'ସରକାରୀ ସୂତ୍ର',
+  'Cyber Crime Reporting Portal': 'ସାଇବର କ୍ରାଇମ୍ ରିପୋର୍ଟିଂ ପୋର୍ଟାଲ୍',
+  'RBI Complaint Management System': 'RBI ଅଭିଯୋଗ ପରିଚାଳନା ବ୍ୟବସ୍ଥା',
+  'Curated by Drusti AI': 'Drusti AI ଦ୍ୱାରା ବଛାଯାଇଛି',
+  'Links inside the message': 'ମେସେଜ୍ ଭିତରର ଲିଙ୍କ୍',
+  'Never used for verification': 'ଯାଞ୍ଚ ପାଇଁ କେବେ ବ୍ୟବହାର ହୁଏ ନାହିଁ',
+  'QR scan': 'QR ସ୍କାନ୍',
+  'Link check': 'ଲିଙ୍କ୍ ଯାଞ୍ଚ',
+  'Same host': 'ସମାନ ହୋଷ୍ଟ',
+  'Same exact host in both': 'ଦୁଇଟିରେ ଠିକ୍ ସମାନ ହୋଷ୍ଟ',
+  'Kept in memory only, with your permission':
+      'କେବଳ ଆପଣଙ୍କ ଅନୁମତିରେ, ମେମୋରୀରେ ରହେ',
+  'QR codes never open on their own': 'QR କୋଡ୍ ନିଜେ ନିଜେ ଖୋଲେ ନାହିଁ',
+  'Off until you allow it': 'ଆପଣ ଅନୁମତି ନ ଦେବା ପର୍ଯ୍ୟନ୍ତ ବନ୍ଦ',
+  'Nothing is sent until you agree':
+      'ଆପଣ ସମ୍ମତ ନ ହେବା ପର୍ଯ୍ୟନ୍ତ କିଛି ପଠାଯାଏ ନାହିଁ',
+  'Seen in more than one kind of check. This is only a hint, not proof of a scam.':
+      'ଏକାଧିକ ପ୍ରକାରର ଯାଞ୍ଚରେ ଦେଖାଗଲା। ଏହା କେବଳ ଏକ ସଙ୍କେତ, ଠକେଇର ପ୍ରମାଣ ନୁହେଁ।',
+  'Seen only once so far. A match appears when the same host shows up in a second kind of check.': 'ଏପର୍ଯ୍ୟନ୍ତ କେବଳ ଥରେ ଦେଖାଗଲା। ସମାନ ହୋଷ୍ଟ ଦ୍ୱିତୀୟ ପ୍ରକାରର ଯାଞ୍ଚରେ ଦେଖାଗଲେ ମିଳନ ଦେଖାଯିବ।',
+  'OK': 'ଠିକ୍ ଅଛି',
+  'Turn on Temporary domain matching in Settings to spot the same website across your link and QR checks.': 'ଆପଣଙ୍କ ଲିଙ୍କ୍ ଓ QR ଯାଞ୍ଚରେ ସମାନ ୱେବସାଇଟ୍ ଚିହ୍ନିବା ପାଇଁ ସେଟିଂସରେ ଅସ୍ଥାୟୀ ଡୋମେନ୍ ମିଳନ ଚାଲୁ କରନ୍ତୁ।',
+  'Explore features': 'ବୈଶିଷ୍ଟ୍ୟ ଜାଣନ୍ତୁ',
+  'Tap a card to learn what it does':
+      "ଏହା କ'ଣ କରେ ଜାଣିବାକୁ କାର୍ଡରେ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+  // ---- Explore features: screen ----
+  'What it does': 'ଏହା କଣ କରେ',
+  'How it works': 'ଏହା କିପରି କାମ କରେ',
+  'Got it': 'ବୁଝିଲି',
+
+  // ---- Explore features: diagram labels ----
+  'Paste link': 'ଲିଙ୍କ୍ ପେଷ୍ଟ୍',
+  'We check': 'ଆମେ ଯାଞ୍ଚ କରୁ',
+  'See result': 'ଫଳାଫଳ ଦେଖନ୍ତୁ',
+  'Scan': 'ସ୍କାନ୍',
+  'See inside': 'ଭିତରେ ଦେଖନ୍ତୁ',
+  'You decide': 'ଆପଣ ନିଷ୍ପତ୍ତି ନିଅନ୍ତି',
+  'Paste email': 'ଇମେଲ୍ ପେଷ୍ଟ୍',
+  'See reasons': 'କାରଣ ଦେଖନ୍ତୁ',
+  'Paste SMS': 'SMS ପେଷ୍ଟ୍',
+  'A link': 'ଏକ ଲିଙ୍କ୍',
+  'A QR code': 'ଏକ QR କୋଡ୍',
+  'Same site?': 'ସମାନ ସାଇଟ୍?',
+  'A message': 'ଏକ ମେସେଜ୍',
+  'Official site': 'ସରକାରୀ ସାଇଟ୍',
+  'You verify': 'ଆପଣ ଯାଞ୍ଚ କରନ୍ତି',
+  'Choose a type': 'ପ୍ରକାର ବାଛନ୍ତୁ',
+  'Add details': 'ବିବରଣୀ ଦିଅନ୍ତୁ',
+  'Send email': 'ଇମେଲ୍ ପଠାନ୍ତୁ',
+  'SMS arrives': 'SMS ଆସେ',
+  'Warning shown': 'ଚେତାବନୀ ଦେଖାଯାଏ',
+
+  // ---- Link check ----
+  'Paste a website address and Drusti AI looks at how the address is built to find warning signs. It never opens the website for you.': 'ଏକ ୱେବସାଇଟ୍ ଠିକଣା ପେଷ୍ଟ୍ କରନ୍ତୁ, Drusti AI ଠିକଣାଟି କିପରି ତିଆରି ହୋଇଛି ଦେଖି ସତର୍କତା ସଙ୍କେତ ଖୋଜେ। ଏହା ଆପଣଙ୍କ ପାଇଁ ୱେବସାଇଟ୍ କେବେ ଖୋଲେ ନାହିଁ।',
+  'A message says "Your account is blocked. Click this link to fix it." Paste that link here before you tap it.': 'ଏକ ମେସେଜ୍ କହେ "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବ୍ଲକ୍ ହୋଇଛି। ଏହାକୁ ଠିକ୍ କରିବାକୁ ଏହି ଲିଙ୍କ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ।" ଟ୍ୟାପ୍ କରିବା ପୂର୍ବରୁ ସେହି ଲିଙ୍କ୍ ଏଠାରେ ପେଷ୍ଟ୍ କରନ୍ତୁ।',
+
+  // ---- QR scan ----
+  'Scan a QR code and see what is inside it first. No website opens on its own, so you stay in control. You can also pick a QR picture from your gallery and use the torch in the dark.': 'ଏକ QR କୋଡ୍ ସ୍କାନ୍ କରି ପ୍ରଥମେ ଭିତରେ କଣ ଅଛି ଦେଖନ୍ତୁ। କୌଣସି ୱେବସାଇଟ୍ ନିଜେ ଖୋଲେ ନାହିଁ, ତେଣୁ ନିୟନ୍ତ୍ରଣ ଆପଣଙ୍କ ହାତରେ ରହେ। ଆପଣ ଗ୍ୟାଲେରୀରୁ QR ଛବି ବାଛିପାରିବେ ଏବଂ ଅନ୍ଧକାରରେ ଟର୍ଚ୍ଚ ବ୍ୟବହାର କରିପାରିବେ।',
+  'A QR sticker on a shop counter looks suspicious. Scan it here to see the real link before you decide anything.': 'ଦୋକାନ କାଉଣ୍ଟରରେ ଥିବା ଏକ QR ଷ୍ଟିକର୍ ସନ୍ଦେହଜନକ ଲାଗୁଛି। କିଛି ନିଷ୍ପତ୍ତି ନେବା ପୂର୍ବରୁ ଆସଲ ଲିଙ୍କ୍ ଦେଖିବାକୁ ଏଠାରେ ସ୍କାନ୍ କରନ୍ତୁ।',
+
+  // ---- Email check ----
+  'Paste the email text, and the sender if you know it. Drusti AI looks for scam signs like false urgency, requests for passwords or risky links. Remove passwords and OTPs before pasting.': 'ଇମେଲ୍ ପାଠ୍ୟ ପେଷ୍ଟ୍ କରନ୍ତୁ, ପ୍ରେରକ ଜଣା ଥିଲେ ତାହା ମଧ୍ୟ। Drusti AI ମିଥ୍ୟା ଜରୁରୀକାଳୀନତା, ପାସୱାର୍ଡ ମାଗିବା କିମ୍ବା ବିପଜ୍ଜନକ ଲିଙ୍କ୍ ଭଳି ଠକେଇ ସଙ୍କେତ ଖୋଜେ। ପେଷ୍ଟ୍ କରିବା ପୂର୍ବରୁ ପାସୱାର୍ଡ ଓ OTP ହଟାନ୍ତୁ।',
+  'An email says "You won a prize! Send your bank details to claim it." Paste it here and see why it is risky.': 'ଏକ ଇମେଲ୍ କହେ "ଆପଣ ପୁରସ୍କାର ଜିତିଛନ୍ତି! ଦାବି କରିବାକୁ ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ବିବରଣୀ ପଠାନ୍ତୁ।" ଏହାକୁ ଏଠାରେ ପେଷ୍ଟ୍ କରନ୍ତୁ ଏବଂ ଏହା କାହିଁକି ବିପଜ୍ଜନକ ଦେଖନ୍ତୁ।',
+
+  // ---- SMS check ----
+  'Paste an SMS you received. Drusti AI looks for scam signs and tells you what to do next. It only checks the text you paste. It does not read your messages by itself.': 'ଆପଣ ପାଇଥିବା ଏକ SMS ପେଷ୍ଟ୍ କରନ୍ତୁ। Drusti AI ଠକେଇ ସଙ୍କେତ ଖୋଜେ ଏବଂ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପ କହେ। ଏହା କେବଳ ଆପଣ ପେଷ୍ଟ୍ କରିଥିବା ପାଠ୍ୟ ଯାଞ୍ଚ କରେ। ଏହା ନିଜେ ଆପଣଙ୍କ ମେସେଜ୍ ପଢ଼େ ନାହିଁ।',
+  'An SMS says "Your KYC expires today. Call this number now." Paste it here before you call anyone.': 'ଏକ SMS କହେ "ଆପଣଙ୍କ KYC ଆଜି ସମାପ୍ତ ହେଉଛି। ଏବେ ଏହି ନମ୍ବରକୁ କଲ୍ କରନ୍ତୁ।" କାହାକୁ କଲ୍ କରିବା ପୂର୍ବରୁ ଏହାକୁ ଏଠାରେ ପେଷ୍ଟ୍ କରନ୍ତୁ।',
+
+  // ---- Domain matching ----
+  'Only if you allow it, Drusti AI remembers website names for a short time while the app is open. Only the name is kept, never your messages. If the same website shows up in a link and a QR code, we tell you. It is off by default.': 'କେବଳ ଆପଣ ଅନୁମତି ଦେଲେ, ଆପ୍ ଖୋଲା ଥିବା ବେଳେ Drusti AI ଅଳ୍ପ ସମୟ ପାଇଁ ୱେବସାଇଟ୍ ନାମ ମନେ ରଖେ। କେବଳ ନାମ ରଖାଯାଏ, ଆପଣଙ୍କ ମେସେଜ୍ ନୁହେଁ। ଯଦି ସମାନ ୱେବସାଇଟ୍ ଏକ ଲିଙ୍କ୍ ଓ QR କୋଡ୍ ଉଭୟରେ ଦେଖାଯାଏ, ଆମେ ଆପଣଙ୍କୁ କହୁ। ଏହା ଡିଫଲ୍ଟ ଭାବରେ ବନ୍ଦ ଥାଏ।',
+  'You check a link, and later scan a QR code that leads to the same website. The app points out that it has seen it before.': 'ଆପଣ ଏକ ଲିଙ୍କ୍ ଯାଞ୍ଚ କରନ୍ତି, ପରେ ସମାନ ୱେବସାଇଟ୍‌କୁ ନେଉଥିବା ଏକ QR କୋଡ୍ ସ୍କାନ୍ କରନ୍ତି। ଆପ୍ କହେ ଯେ ଏହାକୁ ପୂର୍ବରୁ ଦେଖିଛି।',
+
+  // ---- Official sources ----
+  'A list of real government and bank websites and helplines. Use it to check things yourself instead of trusting a message. You can also report fraud on the 1930 helpline.': 'ପ୍ରକୃତ ସରକାରୀ ଓ ବ୍ୟାଙ୍କ ୱେବସାଇଟ୍ ଏବଂ ହେଲ୍ପଲାଇନ୍‌ର ଏକ ତାଲିକା। ମେସେଜ୍ ଉପରେ ଭରସା ନକରି ନିଜେ ଯାଞ୍ଚ କରିବାକୁ ଏହା ବ୍ୟବହାର କରନ୍ତୁ। ଆପଣ 1930 ହେଲ୍ପଲାଇନ୍‌ରେ ମଧ୍ୟ ଠକେଇ ରିପୋର୍ଟ କରିପାରିବେ।',
+  'A message says it is from your bank. Do not tap its link. Open the official website from this list and check there.': 'ଏକ ମେସେଜ୍ କହେ ଏହା ଆପଣଙ୍କ ବ୍ୟାଙ୍କରୁ ଆସିଛି। ଏହାର ଲିଙ୍କ୍‌ରେ ଟ୍ୟାପ୍ କରନ୍ତୁ ନାହିଁ। ଏହି ତାଲିକାରୁ ସରକାରୀ ୱେବସାଇଟ୍ ଖୋଲି ସେଠାରେ ଯାଞ୍ଚ କରନ୍ତୁ।',
+
+  // ---- Report a mistake ----
+  'Tell the team if Drusti AI gave a wrong result or missed a scam. The app opens an email for you to read and send. Nothing is sent until you press send.': 'Drusti AI ଭୁଲ ଫଳାଫଳ ଦେଲେ କିମ୍ବା କୌଣସି ଠକେଇ ଛାଡ଼ିଦେଲେ ଦଳକୁ କୁହନ୍ତୁ। ଆପ୍ ଆପଣଙ୍କୁ ପଢ଼ିବା ଓ ପଠାଇବା ପାଇଁ ଏକ ଇମେଲ୍ ଖୋଲେ। ଆପଣ ପଠାନ୍ତୁ ଦବାଇବା ପର୍ଯ୍ୟନ୍ତ କିଛି ପଠାଯାଏ ନାହିଁ।',
+  'A real message was marked as risky. Report it so the team can make the app better.': 'ଏକ ପ୍ରକୃତ ମେସେଜ୍‌କୁ ବିପଜ୍ଜନକ ଚିହ୍ନିତ କରାଗଲା। ଦଳ ଆପ୍‌କୁ ଭଲ କରିପାରିବା ପାଇଁ ଏହାକୁ ରିପୋର୍ଟ କରନ୍ତୁ।',
+
+  // ---- SMS notification protection ----
+  'In special builds of the app, Drusti AI can look at the notification of a new SMS and warn you if it looks like a scam, without you pasting anything.': 'ଆପ୍‌ର ବିଶେଷ ସଂସ୍କରଣରେ, ନୂଆ SMS ର ବିଜ୍ଞପ୍ତି ଦେଖି ଏହା ଠକେଇ ପରି ଲାଗିଲେ Drusti AI ଆପଣଙ୍କୁ ସତର୍କ କରିପାରେ, ଆପଣଙ୍କୁ କିଛି ପେଷ୍ଟ୍ କରିବାକୁ ପଡ଼େ ନାହିଁ।',
+  'A new SMS arrives saying "Your account will be blocked. Click here." You get a warning straight away.': 'ଏକ ନୂଆ SMS ଆସେ ଯେଉଁଥିରେ ଲେଖାଥାଏ "ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବ୍ଲକ୍ ହେବ। ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ।" ଆପଣ ତୁରନ୍ତ ଏକ ଚେତାବନୀ ପାଆନ୍ତି।',
+  "Why can't I see it in the app?": 'ଏହାକୁ ଆପ୍‌ରେ କାହିଁକି ଦେଖିପାରୁନାହିଁ?',
+  'This feature is not part of the app you installed. Reading notifications needs a special permission on your phone, so we keep it out of the regular app. It is only in special builds. This way the app you use asks for fewer permissions and your messages stay private.': 'ଏହି ବୈଶିଷ୍ଟ୍ୟ ଆପଣ ଇନଷ୍ଟଲ୍ କରିଥିବା ଆପ୍‌ର ଅଂଶ ନୁହେଁ। ବିଜ୍ଞପ୍ତି ପଢ଼ିବା ପାଇଁ ଆପଣଙ୍କ ଫୋନ୍‌ରେ ଏକ ବିଶେଷ ଅନୁମତି ଦରକାର, ତେଣୁ ଆମେ ଏହାକୁ ସାଧାରଣ ଆପ୍‌ରୁ ବାହାରେ ରଖିଛୁ। ଏହା କେବଳ ବିଶେଷ ସଂସ୍କରଣରେ ଅଛି। ଏହିପରି ଆପଣ ବ୍ୟବହାର କରୁଥିବା ଆପ୍ କମ୍ ଅନୁମତି ମାଗେ ଏବଂ ଆପଣଙ୍କ ମେସେଜ୍ ଗୋପନ ରହେ।',
+  'For now, copy the SMS and paste it in the SMS tab. Drusti AI only checks what you paste.': 'ବର୍ତ୍ତମାନ ପାଇଁ, SMS କପି କରି SMS ଟାବ୍‌ରେ ପେଷ୍ଟ୍ କରନ୍ତୁ। Drusti AI କେବଳ ଆପଣ ପେଷ୍ଟ୍ କରିଥିବା ପାଠ୍ୟ ଯାଞ୍ଚ କରେ।',
 };
 
 final Map<String, String> _lookup = {

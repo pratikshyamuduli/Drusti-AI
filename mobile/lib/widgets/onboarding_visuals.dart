@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
+import '../l10n/tr_text.dart';
 import '../theme/app_theme.dart';
 
 /// Maps [t] from the range [a]..[b] onto 0..1 (clamped).
@@ -690,12 +691,16 @@ class _NodeChip extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: p.accent),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: p.heading,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: p.heading,
+              ),
             ),
           ),
         ],

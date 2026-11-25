@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide Text;
 
 import 'safety_hub_screen.dart';
+import 'domain_history_preview_screen.dart';
 
 import '../services/drusti_api_service.dart';
 import '../l10n/tr_text.dart';
@@ -175,17 +176,64 @@ class AnalysisResultScreen extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Done'),
             ),
-
-            OutlinedButton.icon(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const SafetyHubScreen(),
+            const SizedBox(height: 14),
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
                   ),
-                );
-              },
-              icon: const Icon(Icons.verified_user_outlined),
-              label: const Text('Verify through official sources'),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const DomainHistoryPreviewScreen(),
+                    ),
+                  );
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.history_outlined, size: 20),
+                    SizedBox(width: 8),
+                    Flexible(child: Text('Temporary domain matching')),
+                    SizedBox(width: 4),
+                    Icon(Icons.chevron_right_rounded, size: 22),
+                  ],
+                ),
+              ),
+            ),
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SafetyHubScreen(),
+                    ),
+                  );
+                },
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(Icons.verified_user_outlined, size: 20),
+                    SizedBox(width: 8),
+                    Flexible(child: Text('Verify through official sources')),
+                    SizedBox(width: 4),
+                    Icon(Icons.chevron_right_rounded, size: 22),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 12),
           ],

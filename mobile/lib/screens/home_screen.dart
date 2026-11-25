@@ -96,13 +96,23 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ];
 
-    return Scaffold(
-      body: SafeArea(
-        child: _withGear(IndexedStack(index: _selectedIndex, children: pages)),
-      ),
-      bottomNavigationBar: FloatingNavBar(
-        selectedIndex: _selectedIndex,
-        onSelected: (index) => setState(() => _selectedIndex = index),
+    return PopScope(
+      // Only the Home tab (index 0) may close the app.
+      canPop: _selectedIndex == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        setState(() => _selectedIndex = 0);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: _withGear(
+            IndexedStack(index: _selectedIndex, children: pages),
+          ),
+        ),
+        bottomNavigationBar: FloatingNavBar(
+          selectedIndex: _selectedIndex,
+          onSelected: (index) => setState(() => _selectedIndex = index),
+        ),
       ),
     );
   }

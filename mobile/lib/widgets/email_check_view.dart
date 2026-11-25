@@ -109,6 +109,7 @@ class _EmailCheckViewState extends State<EmailCheckView> {
               hintText: context.tr('Subject (optional)'),
               counterText: '',
               prefixIcon: const Icon(Icons.subject),
+              suffixIcon: ClearButton(controller: _subject, enabled: !_loading),
             ),
           ),
         ),
@@ -124,22 +125,33 @@ class _EmailCheckViewState extends State<EmailCheckView> {
               hintText: context.tr('Claimed sender (optional)'),
               counterText: '',
               prefixIcon: const Icon(Icons.person_outline),
+              suffixIcon: ClearButton(controller: _sender, enabled: !_loading),
             ),
           ),
         ),
         const SizedBox(height: 12),
         RiseIn(
           delayMs: 160,
-          child: TextField(
-            controller: _body,
-            enabled: !_loading,
-            minLines: 6,
-            maxLines: 10,
-            maxLength: 5000,
-            decoration: InputDecoration(
-              hintText: context.tr('Paste the email message here'),
-              alignLabelWithHint: true,
-            ),
+          child: Stack(
+            children: [
+              TextField(
+                controller: _body,
+                enabled: !_loading,
+                minLines: 6,
+                maxLines: 10,
+                maxLength: 5000,
+                decoration: InputDecoration(
+                  hintText: context.tr('Paste the email message here'),
+                  alignLabelWithHint: true,
+                  contentPadding: const EdgeInsets.fromLTRB(16, 16, 48, 16),
+                ),
+              ),
+              Positioned(
+                top: 4,
+                right: 4,
+                child: ClearButton(controller: _body, enabled: !_loading),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 14),
@@ -278,16 +290,26 @@ class _SmsCheckViewState extends State<SmsCheckView> {
         const SizedBox(height: 24),
         RiseIn(
           delayMs: 80,
-          child: TextField(
-            controller: _text,
-            enabled: !_loading,
-            minLines: 6,
-            maxLines: 10,
-            maxLength: 1500,
-            decoration: InputDecoration(
-              hintText: context.tr('Paste the SMS here'),
-              alignLabelWithHint: true,
-            ),
+          child: Stack(
+            children: [
+              TextField(
+                controller: _text,
+                enabled: !_loading,
+                minLines: 6,
+                maxLines: 10,
+                maxLength: 1500,
+                decoration: InputDecoration(
+                  hintText: context.tr('Paste the SMS here'),
+                  alignLabelWithHint: true,
+                  contentPadding: const EdgeInsets.fromLTRB(16, 16, 48, 16),
+                ),
+              ),
+              Positioned(
+                top: 4,
+                right: 4,
+                child: ClearButton(controller: _text, enabled: !_loading),
+              ),
+            ],
           ),
         ),
         Align(

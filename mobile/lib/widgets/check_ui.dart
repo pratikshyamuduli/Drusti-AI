@@ -112,12 +112,9 @@ class ConsentTile extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.fromLTRB(8, 10, 14, 10),
           decoration: BoxDecoration(
-            color: value ? p.secondaryButton : p.card,
+            color: p.card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: value ? p.accent : p.border,
-              width: value ? 1.5 : 1,
-            ),
+            border: Border.all(color: p.border),
           ),
           child: Row(
             children: [
@@ -130,11 +127,7 @@ class ConsentTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   text,
-                  style: TextStyle(
-                    fontSize: 15,
-                    height: 1.3,
-                    color: value ? p.onSecondaryButton : p.heading,
-                  ),
+                  style: TextStyle(fontSize: 15, height: 1.3, color: p.heading),
                 ),
               ),
             ],
@@ -511,6 +504,41 @@ class TileGroup extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Small "X" that clears one text box. Only visible while the box has text.
+class ClearButton extends StatelessWidget {
+  const ClearButton({
+    super.key,
+    required this.controller,
+    this.enabled = true,
+    this.onCleared,
+  });
+
+  final TextEditingController controller;
+  final bool enabled;
+  final VoidCallback? onCleared;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        if (value.text.isEmpty) return const SizedBox.shrink();
+        return IconButton(
+          tooltip: 'Clear',
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.close_rounded, size: 20),
+          onPressed: enabled
+              ? () {
+                  controller.clear();
+                  onCleared?.call();
+                }
+              : null,
+        );
+      },
     );
   }
 }

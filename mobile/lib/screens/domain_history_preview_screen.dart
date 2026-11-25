@@ -35,6 +35,27 @@ class _DomainHistoryPreviewScreenState
     }
   }
 
+  void _showInfo(String host, List<String> sources) {
+    final matched = sources.length >= 2;
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(host),
+        content: Text(
+          '${matched ? context.tr('Seen in more than one kind of check. This is only a hint, not proof of a scam.') : context.tr('Seen only once so far. A match appears when the same host shows up in a second kind of check.')}'
+          '\n\n${context.tr('Observed in')}: ${sources.join(", ")}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(context.tr('OK')),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _noteBox() {
     const amber = Color(0xFFF59E0B);
 
@@ -129,6 +150,7 @@ class _DomainHistoryPreviewScreenState
                           trailing: entry.value.length >= 2
                               ? Icons.check_circle_outline
                               : Icons.info_outline,
+                          onTap: () => _showInfo(entry.key, entry.value),
                         ),
                     ],
                   ),

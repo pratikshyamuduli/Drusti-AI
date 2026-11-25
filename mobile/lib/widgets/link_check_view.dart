@@ -132,10 +132,20 @@ class _LinkCheckViewState extends State<LinkCheckView> {
               hintText: 'https://example.com',
               counterText: '',
               prefixIcon: const Icon(Icons.link),
-              suffixIcon: IconButton(
-                tooltip: 'Paste',
-                icon: const Icon(Icons.content_paste),
-                onPressed: _loading ? null : _paste,
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ClearButton(
+                    controller: _controller,
+                    enabled: !_loading,
+                    onCleared: () => setState(() => _message = null),
+                  ),
+                  IconButton(
+                    tooltip: 'Paste',
+                    icon: const Icon(Icons.content_paste),
+                    onPressed: _loading ? null : _paste,
+                  ),
+                ],
               ),
             ),
           ),
