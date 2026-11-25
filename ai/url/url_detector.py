@@ -16,10 +16,9 @@ from urllib.parse import urlsplit
 MAX_URL_LENGTH = 2048
 
 LIMITATIONS = (
-    "URL structure provides indicators only. "
-    "Results do not prove fraud or guarantee safety. "
-    "Website content, reputation and ownership "
-    "were not checked."
+    "This result is based on URL details only. "
+    "It cannot confirm if a website is safe or a scam. "
+    "The website itself was not checked."
 )
 
 SAFE_ACTIONS = [
