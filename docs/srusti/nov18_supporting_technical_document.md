@@ -1,11 +1,9 @@
-# DRUSTI AI — SUPPORTING TECHNICAL DOCUMENT
+# DRUSTI AI — TECHNICAL DOCUMENT
 
 **Project:** Drusti AI — Your Digital Eyes Against Fraud  
 **Technical Coordinator:** Srusti Swarupa Mohapatra  
 **Role:** Backend Development and API Integration  
 **Branch:** `app-backend`  
-**Assigned Work Date:** November 18, 2026  
-**Document Status:** Technical draft — final team approval pending
 
 ## 1. Project Overview
 
@@ -229,4 +227,3 @@ The final application demonstration will focus on verified working workflows whi
 Final technical acceptance remains subject to unresolved production authentication, model-artifact and detector-quality checks.
 
 **Prepared by:** Srusti Swarupa Mohapatra  
-**Final Review:** Pending team approval
