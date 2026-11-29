@@ -64,21 +64,8 @@ This is a review of warning-message translations, not an evaluation of Odia scam
 
 The existing localization test passed in the earlier documented development run. A separate November 14 localization rerun should be recorded if performed.
 
-## 6. SMS/Email Combined QA
 
-**Test data:** `docs/shakti/day4_sms_email_cases.csv`
-
-**Runner:** `ai/sms/day4_combined_qa.py`
-
-**Evidence:** `docs/shakti/evidence/nov14_combined_qa.txt`
-
-**Status:** Pending final result confirmation.
-
-The combined QA review covers suspicious SMS messages, ordinary notifications, email subject analysis, false-positive handling, empty inputs, and Odia-language limitations.
-
-Actual observed results must be recorded from the runner output. Synthetic scenarios must not be presented as real-world accuracy measurements.
-
-## 7. QR Payload Review
+## 6. QR Payload Review
 
 **Fixture file:** `docs/shakti/qr_payload_review.csv`
 
@@ -94,7 +81,7 @@ QR payload fixture review: PASS
 Result: 6/6 synthetic fixtures passed.
 Limitation: Fixture classification only; Flutter camera scanning and backend routing were not tested by this script.
 
-## 8. Integration Coordination
+## 7. Integration Coordination
 
 **SMS/Email detector:** Shakti
 **URL analysis:** Debashree
@@ -114,7 +101,7 @@ The existing detector maintains this contract.
 
 Live authenticated API and combined text/URL integration results require separate team verification.
 
-## 9. Responsible AI Limitations
+## 8. Responsible AI Limitations
 
 - The ML baseline was trained on English SMS spam data.
 - Odia interface translation review does not establish Odia scam-classification accuracy.
@@ -124,7 +111,7 @@ Live authenticated API and combined text/URL integration results require separat
 - Email analysis uses manually submitted text and subject information.
 - QR decoding does not establish whether a destination is trustworthy.
 - All outputs are warnings and recommendations, not definitive fraud judgments.
-## 10. Verified Combined Email and URL Integration
+## 9. Verified Combined Email and URL Integration
 
 **Date:** November 14, 2026
 **Verification performed by:** Srusti
