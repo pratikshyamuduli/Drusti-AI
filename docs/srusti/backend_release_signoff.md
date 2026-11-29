@@ -74,7 +74,7 @@ The final demonstration uses `Drusti-AI-Temporary-Test.apk`.
 
 This APK excludes the SMS notification listener.
 
-Automatic SMS notification monitoring and system-level fraud alerts were not successfully demonstrated and must not be described as working features.
+Automatic SMS notification monitoring and system-level fraud alerts were not successfully demonstrated because blocked by Google Play Protect restrictions.
 
 ## 7. Outstanding Items
 
