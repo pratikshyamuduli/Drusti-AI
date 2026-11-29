@@ -1,4 +1,4 @@
-# Drusti AI — November 17 SMS/Email Regression Evidence
+# Drusti AI â€” November 17 SMS/Email Regression Evidence
 
 **Date:** November 17, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -183,7 +183,7 @@ The repeated synthetic Odia audit produced:
 |---|---:|
 | True positives | 8 |
 | False positives | 0 |
-| Binary true negatives — no high alert | 8 |
+| Binary true negatives â€” no high alert | 8 |
 | False negatives | 0 |
 | Unable to assess | 16 |
 

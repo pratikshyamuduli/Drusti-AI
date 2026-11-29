@@ -1,9 +1,9 @@
 
-# Drusti AI — Day 3 Progress Report
+# Drusti AI â€” Day 3 Progress Report
 
-**Date:** November 13, 2026  
-**Name:** Shakti  
-**Role:** SMS/Email AI/ML Developer  
+**Date:** November 13, 2026
+**Name:** Shakti
+**Role:** SMS/Email AI/ML Developer
 **GitHub Branch:** `ai-sh`
 
 ## Today's Assigned Tasks

@@ -1,4 +1,4 @@
-# Drusti AI — Day 4 Bilingual and Combined QA Report
+# Drusti AI â€” Day 4 Bilingual and Combined QA Report
 
 **Date:** November 14, 2026
 **Developer:** Shakti

@@ -1,4 +1,4 @@
-# Drusti AI — November 16 Odia Risk Evaluation
+# Drusti AI â€” November 16 Odia Risk Evaluation
 
 **Date:** November 16, 2026
 **Owner:** Shakti
@@ -16,7 +16,7 @@ Evaluate the revised conservative Odia scam-risk rules using fictional examples 
 - Suspected scam: 8
 - Ordinary: 8
 - Ambiguous: 8
-- Source: S4 — Team-created synthetic data
+- Source: S4 â€” Team-created synthetic data
 - Template-group overlap: 0
 - Fluent-Odia review: Pending
 
@@ -38,13 +38,13 @@ Evaluate the revised conservative Odia scam-risk rules using fictional examples 
 - H001: OTP disclosure request correctly triggered `odia_otp_disclosure_request`.
 - H002: KYC/account threat triggered `odia_account_threat`.
 - H003: Electricity payment threat triggered `odia_threat_payment`.
-- H004–H006: Job, prize and courier payment scenarios triggered their respective warning signals.
+- H004â€“H006: Job, prize and courier payment scenarios triggered their respective warning signals.
 - H007: Digital-arrest payment scenario triggered `odia_digital_arrest_payment` and `odia_threat_payment`.
 - H008: Account/OTP scenario triggered both OTP disclosure and account-threat signals.
 - H009: OTP safety advice did not trigger a high-risk warning.
 - H010: Electricity maintenance notice did not trigger a high-risk warning.
 - H015: Payment safety advice did not trigger a high-risk warning.
-- H017–H024: All ambiguous examples returned `unable_to_assess`.
+- H017â€“H024: All ambiguous examples returned `unable_to_assess`.
 
 ## Evaluation Interpretation
 

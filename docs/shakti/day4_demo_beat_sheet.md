@@ -1,4 +1,4 @@
-# Drusti AI — Three-Minute Demo Beat Sheet
+# Drusti AI â€” Three-Minute Demo Beat Sheet
 
 **Date:** November 14, 2026
 **Prepared by:** Shakti
@@ -11,7 +11,7 @@ Show how Drusti AI helps users recognize suspicious digital messages through exp
 
 **Total target duration:** 3 minutes
 
-## 0:00–0:20 — Problem Introduction
+## 0:00â€“0:20 â€” Problem Introduction
 
 **Visual:** Drusti AI logo, application opening screen, and problem statement.
 
@@ -19,7 +19,7 @@ Show how Drusti AI helps users recognize suspicious digital messages through exp
 
 "Digital scams often arrive through ordinary-looking messages, suspicious links, and QR codes. People may face fake KYC warnings, OTP requests, and impersonation attempts. Drusti AI is designed to help users recognize these warning signs before taking action."
 
-## 0:20–0:45 — Solution Overview
+## 0:20â€“0:45 â€” Solution Overview
 
 **Visual:** Main application screen and available analysis options.
 
@@ -27,7 +27,7 @@ Show how Drusti AI helps users recognize suspicious digital messages through exp
 
 "Drusti AI is an explainable scam-risk warning system. It analyzes submitted content and provides a risk level, reasons for concern, and recommended safety actions. Its goal is to support safer decisions, not to declare that every suspicious message is definitely fraudulent."
 
-## 0:45–1:20 — SMS Scam Detection
+## 0:45â€“1:20 â€” SMS Scam Detection
 
 **Visual:** SMS analysis screen.
 
@@ -41,7 +41,7 @@ Please share your OTP immediately.
 
 **Show:** Risk level, explanation, and safe actions.
 
-## 1:20–1:45 — Email Analysis
+## 1:20â€“1:45 â€” Email Analysis
 
 **Visual:** Email analysis screen.
 
@@ -55,7 +55,7 @@ Please share your OTP immediately.
 
 **Show:** Email subject, message, and warning result.
 
-## 1:45–2:10 — QR and URL Awareness
+## 1:45â€“2:10 â€” QR and URL Awareness
 
 **Visual:** QR scanner or decoded QR payload review, using whichever functionality the frontend team has successfully verified.
 
@@ -67,7 +67,7 @@ Please share your OTP immediately.
 
 **Important:** Do not claim end-to-end QR risk detection unless the frontend and URL-module integration has been confirmed.
 
-## 2:10–2:35 — English/Odia Warnings
+## 2:10â€“2:35 â€” English/Odia Warnings
 
 **Visual:** English/Odia warning text in the application, if the frontend has been verified.
 
@@ -79,7 +79,7 @@ Please share your OTP immediately.
 
 **Important:** Translation support must not be described as validated Odia-language ML scam detection.
 
-## 2:35–3:00 — Impact and Closing
+## 2:35â€“3:00 â€” Impact and Closing
 
 **Visual:** Drusti AI summary screen, safety recommendations, logo, and tagline.
 

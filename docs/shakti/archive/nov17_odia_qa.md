@@ -1,4 +1,4 @@
-# Drusti AI — November 17 Odia Release QA
+# Drusti AI â€” November 17 Odia Release QA
 
 **Date:** November 17, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -44,7 +44,7 @@ The following results were obtained by executing:
 |---|---:|
 | True Positives (TP) | 8 |
 | False Positives (FP) | 0 |
-| True Negatives (TN — ordinary messages without a high alert) | 8 |
+| True Negatives (TN â€” ordinary messages without a high alert) | 8 |
 | False Negatives (FN) | 0 |
 | Total binary-scored cases | 16 |
 | Ambiguous cases excluded from binary scoring | 8 |
@@ -82,7 +82,7 @@ No missed high-risk warning was observed among these eight previously evaluated 
 
 ## 5. Ordinary Synthetic Case Review
 
-Cases H009–H016 represented ordinary synthetic messages.
+Cases H009â€“H016 represented ordinary synthetic messages.
 
 All eight returned:
 
@@ -97,7 +97,7 @@ They do not establish that all legitimate Odia messages will avoid false-positiv
 
 ## 6. Ambiguous Synthetic Case Review
 
-Cases H017–H024 represented ambiguous synthetic messages.
+Cases H017â€“H024 represented ambiguous synthetic messages.
 
 All eight returned:
 

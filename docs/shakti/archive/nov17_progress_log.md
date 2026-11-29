@@ -1,4 +1,4 @@
-# Drusti AI — November 17 Daily Development Progress Log
+# Drusti AI â€” November 17 Daily Development Progress Log
 
 **Date:** November 17, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -39,7 +39,7 @@
 | Total audit records | 30 |
 | True Positives | 8 |
 | False Positives | 0 |
-| Binary True Negatives — no high alert | 8 |
+| Binary True Negatives â€” no high alert | 8 |
 | False Negatives | 0 |
 | Unable-to-assess outputs in repeated cases | 16 |
 

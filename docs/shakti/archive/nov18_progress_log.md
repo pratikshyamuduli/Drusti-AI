@@ -1,8 +1,8 @@
-# Drusti AI — Daily Progress Report
+# Drusti AI â€” Daily Progress Report
 
-**Date:** November 18, 2026  
-**Name:** Shakti Saranjana Pradhan  
-**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis  
+**Date:** November 18, 2026
+**Name:** Shakti Saranjana Pradhan
+**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis
 **GitHub Branch:** `ai-sh`
 
 ## 1. Today's Assigned Tasks
@@ -92,7 +92,7 @@ Manually checked the existing Odia warning translations and detection-rule wordi
 
 The review covered clarity, readability, meaning, consistency with English warning messages, and suitability for the current prototype.
 
-**Result: PASS — Developer-performed Odia language review completed.**
+**Result: PASS â€” Developer-performed Odia language review completed.**
 
 No wording corrections were identified.
 
@@ -170,7 +170,7 @@ The complete suite includes the individual regression tests, so their counts mus
 
 `D61C334672442D2DF6CF2074328988F922BFBDB9F145D31CD62364FE7CEDC37B`
 
-**Result: PASS — CHECKSUM MATCHED**
+**Result: PASS â€” CHECKSUM MATCHED**
 
 No model retraining or replacement was performed.
 
@@ -215,7 +215,7 @@ Srusti reported the following work on the `app-backend` branch:
 | Backend regression failures | 0 |
 | Functional differences in compared Odia module | None reported |
 
-**Backend automated integration status: PASS — Reported by Srusti.**
+**Backend automated integration status: PASS â€” Reported by Srusti.**
 
 Srusti confirmed that no changes to Shakti's Odia reference module were required for the tested integration.
 
@@ -238,7 +238,7 @@ The GitHub `ai-sh` branch was checked, and all four files were verified.
 3. `docs/shakti/nov17_model_document_section.md`
 4. `docs/shakti/nov17_progress_log.md`
 
-**Verification result: PASS — All four files available on GitHub.**
+**Verification result: PASS â€” All four files available on GitHub.**
 
 ### Verified November 17 Commit
 
@@ -288,8 +288,8 @@ Sent Srusti a confirmation message containing:
 | Localization regression | 1 passed | PASS |
 | Complete SMS-module regression | 118 passed | PASS |
 | Model SHA-256 verification | Matched | PASS |
-| Backend Odia integration — Srusti's report | 6 passed | REPORTED PASS |
-| Complete backend regression — Srusti's report | 43 passed | REPORTED PASS |
+| Backend Odia integration â€” Srusti's report | 6 passed | REPORTED PASS |
+| Complete backend regression â€” Srusti's report | 43 passed | REPORTED PASS |
 | November 17 GitHub evidence | Four files verified | PASS |
 
 **Local SMS-module regression failures: 0.**

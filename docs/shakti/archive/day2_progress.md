@@ -1,11 +1,11 @@
-# Drusti AI — Day 2 Progress Report
+# Drusti AI â€” Day 2 Progress Report
 
-**Date:** November 12, 2026  
-**Team Member:** Shakti  
-**Role:** SMS/Email AI Detection  
-**GitHub Repository:** https://github.com/pratikshyamuduli/Drusti-AI  
-**Working Branch:** `ai-sh`  
-**Project Phase:** MVP Development — Day 2
+**Date:** November 12, 2026
+**Team Member:** Shakti
+**Role:** SMS/Email AI Detection
+**GitHub Repository:** https://github.com/pratikshyamuduli/Drusti-AI
+**Working Branch:** `ai-sh`
+**Project Phase:** MVP Development â€” Day 2
 
 ---
 
@@ -65,9 +65,9 @@ The rules are preliminary warning indicators, not proof that a message is fraudu
 
 Integrated the Day 1 English SMS spam baseline with the new detector.
 
-**Model version:** `sms-baseline-v0.1`  
-**Algorithm:** TF-IDF + Logistic Regression  
-**Training dataset:** UCI SMS Spam Collection  
+**Model version:** `sms-baseline-v0.1`
+**Algorithm:** TF-IDF + Logistic Regression
+**Training dataset:** UCI SMS Spam Collection
 **Model artifact:** `ai/sms/sms_model.joblib`
 
 The original baseline achieved approximately **97.97% accuracy on held-out English SMS data**.
@@ -210,19 +210,19 @@ The local `sms_model.joblib` artifact was reused from Day 1 and is intentionally
 
 ## 4. Problems Encountered and Solutions
 
-**Problem 1 — Electricity warning test failed**
+**Problem 1 â€” Electricity warning test failed**
 
 The original rule did not recognize the word `disconnected`.
 
 **Solution:** Updated the electricity detection regex and reran the test suite successfully.
 
-**Problem 2 — Odia message returned `unable_to_assess`**
+**Problem 2 â€” Odia message returned `unable_to_assess`**
 
 The English SMS model has not been validated for Odia-language classification.
 
 **Resolution:** Confirmed this is intentional fallback behavior rather than a software error. Odia-specific scam detection remains future work.
 
-**Problem 3 — Model file unavailable through GitHub**
+**Problem 3 â€” Model file unavailable through GitHub**
 
 The `.joblib` file is intentionally ignored by Git.
 
@@ -246,7 +246,7 @@ The `.joblib` file is intentionally ignored by Git.
 - Support FastAPI integration and resolve detector-related issues if they occur.
 - Participate in end-to-end MVP testing when the backend integration is ready.
 
-## 7. November 13 — Planned Tasks
+## 7. November 13 â€” Planned Tasks
 
 1. Coordinate with Srusti on backend integration progress.
 2. Test SMS and email analysis through the FastAPI endpoint.
@@ -258,13 +258,13 @@ The `.joblib` file is intentionally ignored by Git.
 
 The SMS/email detector implementation, automated testing, synthetic demonstration, model-sharing preparation, and backend handoff documentation have been completed.
 
-**Final automated tests:** 27 passed  
-**Synthetic demonstrations:** 7 produced intended results  
-**Model shared privately:** Yes  
-**Backend integration:** Pending Srusti's implementation and verification  
+**Final automated tests:** 27 passed
+**Synthetic demonstrations:** 7 produced intended results
+**Model shared privately:** Yes
+**Backend integration:** Pending Srusti's implementation and verification
 **Final GitHub commit/push:** Pending at the time of this report
 
 ---
 
-**Prepared by:** Shakti  
+**Prepared by:** Shakti
 **Date:** November 12, 2026

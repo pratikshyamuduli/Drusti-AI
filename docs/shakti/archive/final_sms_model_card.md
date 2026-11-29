@@ -1,4 +1,4 @@
-# Drusti AI — Final SMS/Email Model Card
+# Drusti AI â€” Final SMS/Email Model Card
 
 **Date:** November 14, 2026
 **Developer:** Shakti
@@ -240,4 +240,4 @@ Any blocking issue discovered during integration should be documented and coordi
 
 **Prepared by:** Shakti
 **Date:** November 14, 2026
-**Project:** Drusti AI — Odisha AI Hackathon 2026
+**Project:** Drusti AI â€” Odisha AI Hackathon 2026

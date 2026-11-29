@@ -1,4 +1,4 @@
-# Drusti AI — Day 4 SMS/Email Demo Samples
+# Drusti AI â€” Day 4 SMS/Email Demo Samples
 
 **Date:** November 14, 2026
 **Developer:** Shakti
@@ -14,7 +14,7 @@ All examples are fictional. No private user messages, real OTPs, or personal cre
 
 ## 2. Demo Scenarios
 
-### Scenario 1 — Ordinary Appointment SMS
+### Scenario 1 â€” Ordinary Appointment SMS
 
 **Source:** SMS
 
@@ -28,7 +28,7 @@ Your appointment is at 10 AM tomorrow.
 
 **Demo explanation:** An ordinary-looking message should not automatically be treated as fraudulent.
 
-### Scenario 2 — Suspicious OTP Request
+### Scenario 2 â€” Suspicious OTP Request
 
 **Source:** SMS
 
@@ -44,7 +44,7 @@ Please share your OTP immediately.
 
 **Demo explanation:** The message asks the recipient to disclose an OTP. Drusti AI highlights the warning sign and recommends not sharing sensitive credentials.
 
-### Scenario 3 — Fake KYC Warning
+### Scenario 3 â€” Fake KYC Warning
 
 **Source:** SMS
 
@@ -60,7 +60,7 @@ KYC incomplete. Your account will be blocked.
 
 **Demo explanation:** The message combines a KYC claim with a threat of account restriction.
 
-### Scenario 4 — Digital Arrest Impersonation
+### Scenario 4 â€” Digital Arrest Impersonation
 
 **Source:** SMS
 
@@ -76,7 +76,7 @@ You are under digital arrest. Contact us.
 
 **Demo explanation:** Drusti AI identifies the suspicious digital-arrest claim and advises independent verification.
 
-### Scenario 5 — Electricity Disconnection Threat
+### Scenario 5 â€” Electricity Disconnection Threat
 
 **Source:** SMS
 
@@ -92,7 +92,7 @@ Electricity will be disconnected tonight.
 
 **Demo explanation:** The detector highlights the electricity disconnection threat as a warning sign.
 
-### Scenario 6 — Email Subject Warning
+### Scenario 6 â€” Email Subject Warning
 
 **Source:** Email
 
@@ -112,13 +112,13 @@ Contact our office immediately.
 
 **Demo explanation:** The detector evaluates the submitted email subject together with the body and can identify warning signs in the subject.
 
-### Scenario 7 — Odia Message
+### Scenario 7 â€” Odia Message
 
 **Source:** SMS
 
 **Message:**
 
-ଆପଣଙ୍କ ଖାତା ଯାଞ୍ଚ କରନ୍ତୁ
+à¬†à¬ªà¬£à¬™à­à¬• à¬–à¬¾à¬¤à¬¾ à¬¯à¬¾à¬žà­à¬š à¬•à¬°à¬¨à­à¬¤à­
 
 **Purpose:** Demonstrate responsible handling of Odia-language input.
 

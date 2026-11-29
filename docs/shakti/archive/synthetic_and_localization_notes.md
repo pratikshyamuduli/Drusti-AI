@@ -1,8 +1,8 @@
 # Synthetic Scam Examples and Localization Notes
 
-**Project:** Drusti AI  
-**Developer:** Shakti  
-**Date:** November 11, 2026  
+**Project:** Drusti AI
+**Developer:** Shakti
+**Date:** November 11, 2026
 **GitHub Branch:** `ai-sh`
 
 ## 1. Objective
@@ -49,9 +49,9 @@ All examples are invented for the Drusti AI project. No private user SMS message
 | `test_labels_are_valid` | PASSED |
 | `test_synthetic_messages_are_not_empty` | PASSED |
 
-**Total Tests:** 4  
-**Passed:** 4  
-**Failed:** 0  
+**Total Tests:** 4
+**Passed:** 4
+**Failed:** 0
 **Execution Time:** 0.43 seconds
 
 **Status:** Synthetic dataset structure validation completed successfully.
@@ -90,7 +90,7 @@ The localization file contains initial warning-message drafts intended for use i
 
 **Result:** PASSED
 
-**Tests Passed:** 1  
+**Tests Passed:** 1
 **Tests Failed:** 0
 
 **Status:** Localization automated test completed successfully.
@@ -106,9 +106,9 @@ The project source register is maintained at:
 `data/source_register.csv`
 
 **Sources:**
-- S1: UCI SMS Spam Collection — baseline training dataset.
-- S2: FTC phishing guidance — reference for scam warning signs.
-- S3: Indian cybercrime guidance — CERT-In and National Cyber Crime Reporting Portal.
+- S1: UCI SMS Spam Collection â€” baseline training dataset.
+- S2: FTC phishing guidance â€” reference for scam warning signs.
+- S3: Indian cybercrime guidance â€” CERT-In and National Cyber Crime Reporting Portal.
 - S4: Team-created synthetic SMS examples.
 
 External guidance sources are used for understanding scam patterns and user-safety recommendations. They are not treated as labeled training datasets.

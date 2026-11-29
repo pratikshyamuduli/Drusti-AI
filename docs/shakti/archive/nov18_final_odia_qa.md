@@ -1,8 +1,8 @@
-# Drusti AI — November 18 Final Odia and Bilingual QA
+# Drusti AI â€” November 18 Final Odia and Bilingual QA
 
-**Date:** November 18, 2026  
-**Name:** Shakti Saranjana Pradhan  
-**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis  
+**Date:** November 18, 2026
+**Name:** Shakti Saranjana Pradhan
+**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis
 **GitHub Branch:** `ai-sh`
 
 ## 1. Objective
@@ -57,7 +57,7 @@ The existing evaluation dataset contains 24 synthetic Odia messages:
 |---|---:|
 | True positives | 8 |
 | False positives | 0 |
-| True negatives — ordinary cases without high alerts | 8 |
+| True negatives â€” ordinary cases without high alerts | 8 |
 | False negatives | 0 |
 | Unable to assess | 16 |
 
@@ -73,7 +73,7 @@ The November 17 audit repeated these cases and added six diagnostic probes. It w
 
 The following three representative cases were manually reviewed on November 18.
 
-### Case H001 — Suspicious OTP Request
+### Case H001 â€” Suspicious OTP Request
 
 **Expected category:** `suspected_scam`
 
@@ -96,7 +96,7 @@ The message appears to request disclosure of an OTP or PIN.
 
 The detector correctly identified a supported suspicious OTP-disclosure pattern and generated a corresponding high-risk warning.
 
-### Case H009 — Ordinary Message
+### Case H009 â€” Ordinary Message
 
 **Expected category:** `ordinary`
 
@@ -118,7 +118,7 @@ The detector did not generate an unsupported high-risk warning for this ordinary
 
 The `unable_to_assess` result is intentional and does not mean that the message has been verified as safe.
 
-### Case H017 — Ambiguous Message
+### Case H017 â€” Ambiguous Message
 
 **Expected category:** `ambiguous`
 

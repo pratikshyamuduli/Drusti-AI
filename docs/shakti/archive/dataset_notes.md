@@ -1,10 +1,10 @@
-# SMS Dataset Notes — Drusti AI
+# SMS Dataset Notes â€” Drusti AI
 
-**Project:** Drusti AI  
-**Developer:** Shakti  
-**Role:** AI/ML — SMS and Email Scam Detection  
-**Development Date:** November 11, 2026  
-**GitHub Branch:** `ai-sh`  
+**Project:** Drusti AI
+**Developer:** Shakti
+**Role:** AI/ML â€” SMS and Email Scam Detection
+**Development Date:** November 11, 2026
+**GitHub Branch:** `ai-sh`
 **Model Version:** `sms-baseline-v0.1`
 
 ---
@@ -25,7 +25,7 @@ The current model distinguishes between ordinary (`ham`) and unwanted (`spam`) S
 |---|---|
 | Dataset Name | SMS Spam Collection |
 | Publisher | UCI Machine Learning Repository |
-| Original Dataset Creators | Tiago Almeida and José Hidalgo |
+| Original Dataset Creators | Tiago Almeida and JosÃ© Hidalgo |
 | Dataset Source | https://archive.ics.uci.edu/dataset/228/sms%2Bspam%2Bcollection |
 | DOI | https://doi.org/10.24432/C5CC84 |
 | Dataset Language | English |
@@ -83,8 +83,8 @@ The dataset is imbalanced because ordinary messages significantly outnumber spam
 
 The training script cleaned the dataset before model training.
 
-**Original Examples:** 5,572  
-**Cleaned Examples:** 5,157  
+**Original Examples:** 5,572
+**Cleaned Examples:** 5,157
 **Records Removed During Cleaning:** 415
 
 The initial inspection identified 403 exact duplicate message texts.
@@ -110,7 +110,7 @@ The training pipeline includes:
 | Testing | 1,032 |
 | **Total** | **5,157** |
 
-**Training Percentage:** Approximately 80%  
+**Training Percentage:** Approximately 80%
 **Testing Percentage:** Approximately 20%
 
 ## 5. Baseline Machine Learning Model
@@ -189,7 +189,7 @@ The model was evaluated on 1,032 held-out test messages.
 - 13 ordinary messages were incorrectly flagged as spam.
 - 8 spam messages were incorrectly classified as ham.
 
-**Total Correct Predictions:** 1,011  
+**Total Correct Predictions:** 1,011
 **Total Incorrect Predictions:** 21
 
 These are preliminary results for the English SMS spam baseline. They do not establish equivalent performance on Indian fraud messages, Odia messages, or unseen real-world scam scenarios.
@@ -198,7 +198,7 @@ These are preliminary results for the English SMS spam baseline. They do not est
 
 **Dataset:** SMS Spam Collection
 
-**Creators:** Tiago Almeida and José Hidalgo
+**Creators:** Tiago Almeida and JosÃ© Hidalgo
 
 **Publisher:** UCI Machine Learning Repository
 
@@ -220,13 +220,13 @@ The project uses additional authoritative resources to understand phishing patte
 
 These resources are used as guidance, not as labeled SMS training datasets.
 
-### S1 — UCI SMS Spam Collection
+### S1 â€” UCI SMS Spam Collection
 
 **URL:** https://archive.ics.uci.edu/dataset/228/sms%2Bspam%2Bcollection
 
 **Purpose:** Baseline SMS classification model training.
 
-### S2 — Federal Trade Commission (FTC)
+### S2 â€” Federal Trade Commission (FTC)
 
 **Resource:** How To Recognize and Avoid Phishing Scams
 
@@ -236,7 +236,7 @@ These resources are used as guidance, not as labeled SMS training datasets.
 
 **Limitation:** General phishing guidance; not an Indian labeled SMS dataset.
 
-### S3 — CERT-In
+### S3 â€” CERT-In
 
 **Resource:** Digital Safety Compass Handbook
 
@@ -246,7 +246,7 @@ These resources are used as guidance, not as labeled SMS training datasets.
 
 **Limitation:** Guidance material; not a labeled SMS dataset.
 
-### S4 — Team-Created Synthetic SMS Examples
+### S4 â€” Team-Created Synthetic SMS Examples
 
 **File:** `data/synthetic_sms_examples.csv`
 
@@ -254,7 +254,7 @@ These resources are used as guidance, not as labeled SMS training datasets.
 
 **Limitation:** Invented examples are not verified real-world fraud reports.
 
-### S5 — National Cyber Crime Reporting Portal
+### S5 â€” National Cyber Crime Reporting Portal
 
 **URL:** https://cybercrime.gov.in/
 
@@ -322,8 +322,8 @@ The automated test verifies only the conditions implemented in the localization 
 
 `python -m pytest ai/sms/ -v`
 
-**Python Version:** 3.12.10  
-**pytest Version:** 9.2.0  
+**Python Version:** 3.12.10
+**pytest Version:** 9.2.0
 **Execution Time:** 2.23 seconds
 
 ### Test Results
@@ -395,7 +395,7 @@ The following principles are followed:
 - [ ] Validate performance on more representative Indian scam examples.
 - [ ] Confirm final GitHub documentation commit and push.
 
-## 15. Next Development Tasks — November 12
+## 15. Next Development Tasks â€” November 12
 
 1. Develop a reusable `analyze_text()` function.
 2. Combine baseline SMS classification with India-specific scam-pattern signals.

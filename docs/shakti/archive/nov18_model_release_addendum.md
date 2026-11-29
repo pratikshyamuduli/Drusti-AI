@@ -1,9 +1,9 @@
-# Drusti AI — November 18 Model Release Addendum
+# Drusti AI â€” November 18 Model Release Addendum
 
-**Date:** November 18, 2026  
-**Name:** Shakti Saranjana Pradhan  
-**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis  
-**GitHub Branch:** `ai-sh`  
+**Date:** November 18, 2026
+**Name:** Shakti Saranjana Pradhan
+**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis
+**GitHub Branch:** `ai-sh`
 **Model Version:** `sms-baseline-v0.1`
 
 ## 1. Purpose
@@ -83,7 +83,7 @@ The existing trained model artifact was verified using SHA-256.
 
 `D61C334672442D2DF6CF2074328988F922BFBDB9F145D31CD62364FE7CEDC37B`
 
-**Verification status:** PASS — CHECKSUM MATCHED
+**Verification status:** PASS â€” CHECKSUM MATCHED
 
 The local model artifact matched the previously documented reference checksum.
 
@@ -133,7 +133,7 @@ These include:
 
 The November 18 regression review included false-positive protections for ordinary OTP safety advice and scheduled electricity-maintenance notices.
 
-**Result:** PASS — Existing regression tests completed without failures.
+**Result:** PASS â€” Existing regression tests completed without failures.
 
 The warning rules are intended to identify supported indicators of possible scams.
 
@@ -296,8 +296,8 @@ The November 18 work focused on final verification and documentation rather than
 |---|---|
 | English SMS regression | PASS |
 | India-specific scam-rule regression | PASS |
-| Complete SMS-module regression | PASS — 118 tests |
-| Model checksum verification | PASS — MATCH |
+| Complete SMS-module regression | PASS â€” 118 tests |
+| Model checksum verification | PASS â€” MATCH |
 | Representative Odia manual review | PASS |
 | Bilingual JSON syntax | PASS |
 | Model retraining | Not performed |

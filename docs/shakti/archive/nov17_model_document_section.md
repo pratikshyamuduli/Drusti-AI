@@ -1,4 +1,4 @@
-# Drusti AI — SMS/Email and Odia Detection: Supporting Technical Section
+# Drusti AI â€” SMS/Email and Odia Detection: Supporting Technical Section
 
 **Prepared by:** Shakti Saranjana Pradhan
 **Date:** November 17, 2026
@@ -67,7 +67,7 @@ Actual November 16 results:
 |---|---|
 | True positives | 8 |
 | False positives | 0 |
-| Binary true negatives — no high alert | 8 |
+| Binary true negatives â€” no high alert | 8 |
 | False negatives | 0 |
 | Unable to assess | 16 |
 

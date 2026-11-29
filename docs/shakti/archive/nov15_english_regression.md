@@ -1,4 +1,4 @@
-# Drusti AI — November 15 English SMS/Email Regression Review
+# Drusti AI â€” November 15 English SMS/Email Regression Review
 
 **Date:** November 15, 2026
 **Developer:** Shakti

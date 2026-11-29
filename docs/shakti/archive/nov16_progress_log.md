@@ -1,4 +1,4 @@
-# Drusti AI — Daily Development Progress Report
+# Drusti AI â€” Daily Development Progress Report
 
 **Date:** November 16, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -55,7 +55,7 @@
 | Total synthetic evaluation cases | 24 |
 | True Positives (TP) | 8 |
 | False Positives (FP) | 0 |
-| True Negatives (TN — binary no-high-alert definition) | 8 |
+| True Negatives (TN â€” binary no-high-alert definition) | 8 |
 | False Negatives (FN) | 0 |
 | Unable to Assess | 16 |
 | High-Risk Results | 8 |
@@ -121,7 +121,7 @@ The complete SMS-module suite includes the individual tests listed above; these 
 4. Verify the full-project test suite if not already completed.
 5. Complete the November 16 GitHub commit and push.
 
-## 6. Tomorrow's Tasks — November 17
+## 6. Tomorrow's Tasks â€” November 17
 
 - [ ] Recheck Odia risk detection and harmless-message protections.
 - [ ] Review held-out evaluation findings and limitations.

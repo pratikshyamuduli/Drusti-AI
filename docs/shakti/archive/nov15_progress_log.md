@@ -1,4 +1,4 @@
-# Drusti AI — Daily Progress Report
+# Drusti AI â€” Daily Progress Report
 
 **Date:** November 15, 2026
 **Name:** Shakti
@@ -88,10 +88,10 @@ Final test execution and verification have been completed. Exact final test coun
 
 Prepared the following November 15 documentation:
 
-- `nov15_odia_synthetic_cases.csv` — Synthetic Odia dataset.
-- `nov15_odia_review.md` — Dataset review and prototype observations.
-- `nov15_english_regression.md` — English SMS/Email regression findings.
-- `nov15_progress_log.md` — Daily progress summary.
+- `nov15_odia_synthetic_cases.csv` â€” Synthetic Odia dataset.
+- `nov15_odia_review.md` â€” Dataset review and prototype observations.
+- `nov15_english_regression.md` â€” English SMS/Email regression findings.
+- `nov15_progress_log.md` â€” Daily progress summary.
 
 The hackathon abstract is being handled separately through private team collaboration and will not be included in the GitHub commit.
 
@@ -118,7 +118,7 @@ The hackathon abstract is being handled separately through private team collabor
 | Full-project regression verification | Completed |
 | English detector and training-code integrity check | Completed |
 
-## Next Steps — November 16
+## Next Steps â€” November 16
 
 - Refine Odia signal combinations and harmless-message protections.
 - Evaluate template-separated synthetic Odia examples.

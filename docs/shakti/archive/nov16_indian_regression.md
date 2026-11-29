@@ -1,4 +1,4 @@
-# Drusti AI — November 16 Indian SMS/Email Regression Review
+# Drusti AI â€” November 16 Indian SMS/Email Regression Review
 
 **Date:** November 16, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -117,4 +117,4 @@ The complete SMS-module test suite finished with **89 passed and 0 failed**.
 
 The tested OTP, electricity, KYC, email, explainability, and six-field response behaviors remained compatible with the existing implementation.
 
-**Final Status:** PASS — Regression testing completed. Backend integration review remains subject to Srusti's approval.
+**Final Status:** PASS â€” Regression testing completed. Backend integration review remains subject to Srusti's approval.

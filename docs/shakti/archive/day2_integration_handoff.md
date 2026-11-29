@@ -1,10 +1,10 @@
-# Drusti AI — Day 2 SMS/Email Detector Integration Handoff
+# Drusti AI â€” Day 2 SMS/Email Detector Integration Handoff
 
-**Date:** November 12, 2026  
-**Team Member:** Shakti  
-**Role:** SMS and Email AI/ML Detection  
-**GitHub Repository:** https://github.com/pratikshyamuduli/Drusti-AI  
-**Working Branch:** `ai-sh`  
+**Date:** November 12, 2026
+**Team Member:** Shakti
+**Role:** SMS and Email AI/ML Detection
+**GitHub Repository:** https://github.com/pratikshyamuduli/Drusti-AI
+**Working Branch:** `ai-sh`
 **Integration Owner:** Srusti (FastAPI Backend)
 
 ---
@@ -164,7 +164,7 @@ Therefore, pulling the `ai-sh` branch does not automatically provide the trained
 
 Two supported approaches are available:
 
-**Option A — Regenerate the model**
+**Option A â€” Regenerate the model**
 
 Obtain the appropriately attributed UCI SMS Spam Collection dataset, place it at:
 
@@ -178,7 +178,7 @@ python ai/sms/train_model.py
 
 This generates the model locally.
 
-**Option B — Trusted private transfer**
+**Option B â€” Trusted private transfer**
 
 Transfer `sms_model.joblib` through an approved private method, place it at the expected path, and verify its SHA-256 checksum.
 
@@ -314,6 +314,6 @@ Odia-specific detection and human-reviewed testing remain future work.
 
 ---
 
-**Handoff prepared by:** Shakti  
-**Date:** November 12, 2026  
+**Handoff prepared by:** Shakti
+**Date:** November 12, 2026
 **Status:** Detector implementation and demo verified; final test confirmation and backend integration pending.

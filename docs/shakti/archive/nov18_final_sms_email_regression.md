@@ -1,9 +1,9 @@
-# Drusti AI — November 18 Final SMS/Email Regression Report
+# Drusti AI â€” November 18 Final SMS/Email Regression Report
 
-**Date:** November 18, 2026  
-**Name:** Shakti Saranjana Pradhan  
-**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis  
-**GitHub Branch:** `ai-sh`  
+**Date:** November 18, 2026
+**Name:** Shakti Saranjana Pradhan
+**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis
+**GitHub Branch:** `ai-sh`
 **Model Version:** `sms-baseline-v0.1`
 
 ## 1. Objective
@@ -208,7 +208,7 @@ The Odia prototype is separate from the trained English SMS spam-classification 
 |---|---:|
 | True positives | 8 |
 | False positives | 0 |
-| Binary true negatives — ordinary, no high alert | 8 |
+| Binary true negatives â€” ordinary, no high alert | 8 |
 | False negatives | 0 |
 | Unable to assess | 16 |
 
@@ -285,8 +285,8 @@ The successful Python SMS/Email regression tests do not independently establish 
 | Text detector regression | PASS |
 | Day 3 regression | PASS |
 | Localization regression | PASS |
-| Complete SMS-module regression | PASS — 118 tests |
-| Model SHA-256 verification | PASS — MATCH |
+| Complete SMS-module regression | PASS â€” 118 tests |
+| Model SHA-256 verification | PASS â€” MATCH |
 | Model retraining | Not performed |
 | Odia rule-based prototype | Existing implementation |
 | Srusti backend integration approval | Pending separate confirmation |

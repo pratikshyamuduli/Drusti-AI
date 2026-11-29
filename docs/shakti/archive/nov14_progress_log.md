@@ -1,8 +1,8 @@
-# Drusti AI — November 14 Progress Log
+# Drusti AI â€” November 14 Progress Log
 
-**Date:** November 14, 2026  
-**Developer:** Shakti  
-**Role:** SMS/Email AI/ML Developer  
+**Date:** November 14, 2026
+**Developer:** Shakti
+**Role:** SMS/Email AI/ML Developer
 **GitHub Branch:** `ai-sh`
 
 ## Assigned Tasks
@@ -55,7 +55,7 @@
 
 No additional SMS/Email detector changes are currently required.
 
-## Next Day Plan — November 15
+## Next Day Plan â€” November 15
 
 - Support final integration checks.
 - Assist with demo video and presentation.

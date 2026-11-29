@@ -1,9 +1,9 @@
-# Drusti AI — November 18 SMS/Email and Odia Release Handoff
+# Drusti AI â€” November 18 SMS/Email and Odia Release Handoff
 
-**Date:** November 18, 2026  
-**Name:** Shakti Saranjana Pradhan  
-**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis  
-**GitHub Branch:** `ai-sh`  
+**Date:** November 18, 2026
+**Name:** Shakti Saranjana Pradhan
+**Role:** SMS/Email AI/ML Developer and Odia Risk Analysis
+**GitHub Branch:** `ai-sh`
 **Release Stage:** Final QA and Release Freeze
 
 ## 1. Purpose
@@ -38,10 +38,10 @@ These results verify the covered local Python behavior, not the complete Android
 
 ## 3. English SMS Model Verification
 
-**Model:** `sms-baseline-v0.1`  
-**Dataset:** UCI SMS Spam Collection  
-**Feature extraction:** TF-IDF  
-**Algorithm:** Logistic Regression  
+**Model:** `sms-baseline-v0.1`
+**Dataset:** UCI SMS Spam Collection
+**Feature extraction:** TF-IDF
+**Algorithm:** Logistic Regression
 **Artifact:** `ai/sms/sms_model.joblib`
 
 ### Previously Documented Evaluation
@@ -66,7 +66,7 @@ They must not be presented as real-world financial fraud-detection or Odia scam-
 
 `D61C334672442D2DF6CF2074328988F922BFBDB9F145D31CD62364FE7CEDC37B`
 
-**Result:** PASS — CHECKSUM MATCHED.
+**Result:** PASS â€” CHECKSUM MATCHED.
 
 The existing local model artifact matched the documented reference.
 
@@ -150,7 +150,7 @@ Previously documented evaluation results:
 |---|---:|
 | True positives | 8 |
 | False positives | 0 |
-| True negatives — ordinary cases without high alerts | 8 |
+| True negatives â€” ordinary cases without high alerts | 8 |
 | False negatives | 0 |
 | Unable to assess | 16 |
 
@@ -207,9 +207,9 @@ No detection-rule changes were required.
 | JSON syntax validation | PASS |
 | English and Odia sections present | PASS |
 | Matching translation keys in supplied JSON | PASS |
-| Automated localization regression | PASS — 1 test |
-| Manual review of Odia warning strings | PASS — Shakti |
-| Manual review of Odia rule wording | PASS — Shakti |
+| Automated localization regression | PASS â€” 1 test |
+| Manual review of Odia warning strings | PASS â€” Shakti |
+| Manual review of Odia rule wording | PASS â€” Shakti |
 | Odia wording corrections required | None identified |
 | Independent linguistic approval | Not separately confirmed |
 
@@ -239,7 +239,7 @@ Local Python SMS/Email regression results do not independently establish working
 
 ## 10. Team Handoff Responsibilities
 
-### Srusti — Backend Integration
+### Srusti â€” Backend Integration
 
 Requested confirmation:
 
@@ -250,7 +250,7 @@ Requested confirmation:
 
 **Status:** Pending confirmation.
 
-### Pratikshya — Team Lead and Android Release
+### Pratikshya â€” Team Lead and Android Release
 
 Requested confirmation:
 
@@ -260,7 +260,7 @@ Requested confirmation:
 
 **Status:** Pending confirmation.
 
-### Debashree — URL/XAI Integration
+### Debashree â€” URL/XAI Integration
 
 Coordination requirements:
 
@@ -270,7 +270,7 @@ Coordination requirements:
 
 **Status:** Pending confirmation.
 
-### Shakti — SMS/Email and Odia AI/ML
+### Shakti â€” SMS/Email and Odia AI/ML
 
 Completed:
 
@@ -291,12 +291,12 @@ Completed:
 | Item | Status |
 |---|---|
 | India-specific SMS/Email regression | PASS |
-| Complete SMS-module regression | PASS — 118 tests |
+| Complete SMS-module regression | PASS â€” 118 tests |
 | Model SHA-256 verification | PASS |
 | Three representative Odia cases | PASS |
 | Bilingual JSON syntax | PASS |
-| Odia warning-string manual review | PASS — Shakti |
-| Odia rule-wording manual review | PASS — Shakti |
+| Odia warning-string manual review | PASS â€” Shakti |
+| Odia rule-wording manual review | PASS â€” Shakti |
 | Separate automated 24-case contract result | Awaiting recorded result |
 | Separate automated key-parity result | Awaiting recorded result |
 | Independent linguistic approval | Not separately confirmed |

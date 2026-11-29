@@ -1,4 +1,4 @@
-# Drusti AI — November 15 Odia Synthetic Dataset Review
+# Drusti AI â€” November 15 Odia Synthetic Dataset Review
 
 **Date:** November 15, 2026
 **Name:** Shakti Saranjana Pradhan
@@ -16,7 +16,7 @@ The dataset includes suspicious, ordinary, and ambiguous messages to help identi
 
 **File:** `docs/shakti/nov15_odia_synthetic_cases.csv`
 
-**Source:** S4 — Team-created synthetic messages.
+**Source:** S4 â€” Team-created synthetic messages.
 
 All examples are fictional and intended for development and testing. No real personal SMS, account credentials, or private financial information is included.
 
@@ -31,7 +31,7 @@ All examples are fictional and intended for development and testing. No real per
 | CSV headers | Correct |
 | Unique message IDs | True |
 | Missing fields | 0 |
-| Message IDs | O001–O024 |
+| Message IDs | O001â€“O024 |
 | CSV structure | Verified |
 
 The dataset contains the following fields:
@@ -132,7 +132,7 @@ The November 15 synthetic Odia dataset has passed structural verification with *
 The dataset is ready for language review and preliminary rule-development testing. It is not yet linguistically approved or independently validated.
 
 **Final status:** Dataset preparation and structural verification completed; linguistic review and technical validation pending.
-## 11. November 15 — Odia Rule Prototype Evaluation
+## 11. November 15 â€” Odia Rule Prototype Evaluation
 
 **Evaluation type:** Synthetic development-set inspection
 **Total cases:** 24
