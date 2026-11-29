@@ -4,7 +4,7 @@
 **Role:** Backend & AI/ML Integration Lead  
 **GitHub Branch:** `app-backend`  
 **Date:** November 15, 2026  
-**Project:** Drusti AI - Revised MVP
+**Project:** Drusti AI 
 
 ## 1. Existing API Contract
 
@@ -337,4 +337,4 @@ The following decisions apply to the revised MVP:
 - Backend and Flutter end-to-end verification.
 - Additional security hardening and release regression testing.
 
-**Final decision:** The revised feature interface and security boundaries are documented and suitable for continued development. The reviewed offline reference designs may proceed to further integration testing, but production readiness and final feature acceptance remain subject to implementation, privacy verification and regression results.
+**Final decision:** The feature interface and security boundaries are documented and suitable for continued development. The reviewed offline reference designs may proceed to further integration testing, but production readiness and final feature acceptance remain subject to implementation, privacy verification and regression results.
