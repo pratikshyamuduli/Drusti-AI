@@ -128,19 +128,4 @@ JSON examples:
 - Legitimate third-party destinations may differ from the claimed sender domain.
 - Brand similarity and official ownership checks are not implemented.
 
-## 10. Requested review
 
-Srusti should review:
-
-1. `analyze_url()` compatibility.
-2. URL extraction behavior.
-3. Sender-domain clue wording.
-4. Six-field response consistency.
-5. Test results and invalid-input behavior.
-6. Combined SMS/email integration approach.
-
-## 11. Review status
-
-**Pending Srusti approval.**
-
-No backend API fields have been changed.

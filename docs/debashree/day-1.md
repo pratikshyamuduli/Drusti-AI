@@ -24,13 +24,8 @@
 - Test cases: tests/test_url_detector.py
 - Test results: docs/debashree/test_results_nov11.txt
 
-Actual test result: [Fill in the real pytest result]
 
-## 3. Blockers
-
-[Write actual blockers or None.]
-
-## 4. Next Tasks
+## 3. Next Tasks
 
 - Improve URL parsing.
 - Handle malformed URLs.
@@ -38,7 +33,7 @@ Actual test result: [Fill in the real pytest result]
 - Improve explainable detection.
 - Prepare integration tests.
 
-## 5. Backend Review Required
+## 4. Backend Review Required
 
 Srusti should review:
 - URL detector function.

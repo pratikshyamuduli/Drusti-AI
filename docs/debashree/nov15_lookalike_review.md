@@ -37,9 +37,6 @@ Srusti must approve:
 - Explanation wording
 - How the new signal affects risk classification
 
-## Test Evidence
-Record the actual pytest count after execution.
-
 ## Known Limitations
 The current prototype does not provide full
 registrable-domain, public-suffix or Unicode

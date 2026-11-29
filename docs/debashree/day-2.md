@@ -37,11 +37,7 @@ Test evidence location:
 - `docs/debashree/url_day2_samples.json`
 - `docs/debashree/day2_integration_handoff.md`
 
-## 4. Blockers
-
-Replace this line with actual blockers, or write **None** if there are no blockers.
-
-## 5. Tomorrow's Tasks — November 13
+## 4. Tomorrow's Tasks — November 13
 
 - Verify QR-decoded URLs using the existing `analyze_url()` function.
 - Evaluate URL detection using representative test cases.
@@ -49,17 +45,7 @@ Replace this line with actual blockers, or write **None** if there are no blocke
 - Coordinate URL and SMS/email integration with Srusti.
 - Test invalid inputs and integration failure scenarios.
 
-## 6. Approval Required
-
-Srusti to review:
-
-- URL detection rules and risk thresholds.
-- XAI signals and explanations.
-- SMS/email link extraction.
-- Sender-domain mismatch behavior.
-- Test results and backend integration compatibility.
-
-## 7. Limitations
+## 5. Limitations
 
 - URL analysis is heuristic and does not prove fraud or safety.
 - No webpage fetching or DNS reputation checking is performed.
@@ -67,4 +53,4 @@ Srusti to review:
 - No official-domain impersonation claims are made without independently verified records.
 - Legitimate third-party destinations may differ from the claimed sender domain.
 
-**Review Status:** Pending Srusti's approval.
+

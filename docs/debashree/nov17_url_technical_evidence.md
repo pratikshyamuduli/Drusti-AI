@@ -57,5 +57,3 @@ D05: `/password` path
 D06: Deep subdomain
 D07: Percent-encoded ordinary path
 
-**Actual observations:**
-Individual observed risk levels,

@@ -34,6 +34,4 @@ Do not infer verified fraud from suspicious appearance.
 - Warning signals are indicators, not proof of fraud.
 - Low risk does not guarantee safety.
 
-## Approval Required
-Srusti must review and approve any proposed
-threshold, signal-policy or scoring changes.
+

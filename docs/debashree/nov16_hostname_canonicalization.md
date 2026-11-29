@@ -51,5 +51,4 @@ they share a public suffix.
 No changes to production scoring thresholds,
 FastAPI routes or the existing six-field response.
 
-## Reviewer
-Srusti — approval pending.
+

@@ -38,13 +38,6 @@ Do not replace actual output with expected output.
 - Lookalike claims require an approved official entry.
 - Unknown hosts should not trigger invented authority claims.
 
-## Pending Approval
-Srusti must approve:
-1. Official-domain directory entries.
-2. Lookalike warning policy.
-3. Any new risk-scoring behavior.
-4. Backend integration.
-
 ## Known Limits
 The reference is not a complete Unicode
 confusable-domain detector.
